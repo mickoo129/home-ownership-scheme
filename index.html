@@ -1,0 +1,1998 @@
+<!doctype html>
+<html lang="zh-Hant-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>居屋全程指南</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700&family=Noto+Sans+HK:wght@400;500;700;900&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#0E5E57">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="description" content="居屋綠表、白表、白居二、綠置居由申請、攪珠、揀樓、上會到轉售補價的完整指南，附首期月供計算機（居屋 2025 系列資料）。">
+<style>
+:root{
+  --bg:#F6F9F8; --panel:#EEF3F1; --card:#FFFFFF; --ink:#1D2B2A; --ink2:#3C4A49; --muted:#5B6B6A; --line:#E3E9E7; --line2:#CFD8D5;
+  --brand:#00A758; --accent:#00753E; --accent-ink:#ffffff; --accent-soft:#E6F6EE; --accent-line:#B4E2C8; --brand-deep:#0E5E57;
+  --blue:#1f6fd1; --blue-soft:#eaf2fc; --amber:#9a6a00; --amber-fill:#f2b22a; --amber-soft:#fff5dc;
+  --coral:#c4502c; --coral-fill:#ec7a52; --coral-soft:#fdeee7; --purple:#6b4fb8; --purple-soft:#f1edfa;
+  --teal:#0b8793; --teal-soft:#e3f5f6;
+  --alert:#C62828; --alert-soft:#FDECEC;
+  --t1:#e6f6ee; --t2:#fff5dc; --t3:#fde7d4; --t4:#fbd7cb;
+  --radius:16px; --fs:17px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:var(--mk-sans);
+  font-size:var(--fs);line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+/* 文中連結加底線，唔好只靠顏色分辨（WCAG 1.4.1） */
+main :is(p,li,td,dd,div.next) a:not([class]){text-decoration:underline;text-underline-offset:2px}
+h1,h2,h3,h4{font-family:var(--mk-sans);letter-spacing:-.015em;line-height:1.25;margin:0;font-weight:600}
+b,strong{font-weight:600;color:var(--ink)}
+.wrap{max-width:calc(1320px + 2 * var(--mk-gutter));margin:0 auto;padding:0 var(--mk-gutter)}
+.num{font-variant-numeric:tabular-nums}
+
+/* top bar */
+.bar{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;gap:16px;height:60px}
+.brand{font-weight:600;font-size:15px;white-space:nowrap;color:var(--ink);display:flex;align-items:center;gap:8px}
+.brand i{width:8px;height:8px;border-radius:2px;background:var(--accent);display:inline-block}
+.tools{display:flex;gap:6px}
+.tbtn{border:1px solid var(--line2);background:var(--card);color:var(--ink);border-radius:8px;height:32px;min-width:32px;padding:0 11px;font:inherit;font-size:13px;font-weight:500;cursor:pointer}
+.tbtn:hover{border-color:var(--muted)}
+
+/* hero */
+.hero{padding:72px 0 40px;border-bottom:1px solid var(--line)}
+.kicker{font-size:13px;font-weight:600;letter-spacing:.12em;color:var(--accent);text-transform:uppercase}
+.hero h1{font-size:clamp(38px,6vw,60px);font-weight:700;margin-top:10px;letter-spacing:-.025em}
+.hero .lead{font-size:clamp(18px,2.2vw,21px);color:var(--ink2);max-width:680px;margin:18px 0 0;line-height:1.55}
+.meta-row{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:22px;font-size:14px;color:var(--muted)}
+.meta-row span:before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--line2);margin-right:8px;vertical-align:3px}
+
+.stats{display:grid;grid-template-columns:repeat(4,1fr);margin:40px 0 0;border-top:1px solid var(--line)}
+.stat{padding:22px 20px 4px 0}
+.stat+.stat{padding-left:20px;border-left:1px solid var(--line)}
+.stat .k{font-size:13.5px;color:var(--muted)}
+.stat .v{font-family:var(--mk-num);font-size:34px;font-weight:600;letter-spacing:-.02em;margin:6px 0 2px;font-variant-numeric:tabular-nums}
+.stat .v small{font-size:17px;font-weight:500;margin-left:3px;color:var(--ink2)}
+.stat .n{font-size:13px;color:var(--muted)}
+
+/* sections */
+section{padding:72px 0 0}
+.sec-head{margin-bottom:28px;display:grid;grid-template-columns:120px 1fr;gap:0 24px;align-items:start}
+.sec-no{font-size:13px;font-weight:600;color:var(--accent);letter-spacing:.06em;padding-top:10px;border-top:2px solid var(--accent);font-variant-numeric:tabular-nums}
+.sec-head h2{font-size:clamp(28px,3.6vw,36px);font-weight:700}
+.sec-head p{color:var(--muted);font-size:17px;margin:10px 0 0;max-width:720px}
+.body-indent{margin-left:144px}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+.card h3{font-size:19px;margin-bottom:10px}
+.card p{margin:0 0 10px;color:var(--ink2)}
+.card p:last-child{margin-bottom:0}
+.sub{font-size:15px;color:var(--muted)}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.stack>*+*{margin-top:16px}
+h3.block{font-size:21px;margin:44px 0 14px}
+
+/* persona */
+.persona{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--card)}
+.pcard{display:block;padding:22px 24px;color:var(--ink);border-right:1px solid var(--line);border-bottom:1px solid var(--line);transition:background .15s}
+.pcard:nth-child(3n){border-right:0}
+.pcard:nth-last-child(-n+3){border-bottom:0}
+.pcard:hover{background:var(--panel);text-decoration:none}
+.pcard .stage{font-size:12px;font-weight:600;color:var(--muted);letter-spacing:.06em}
+.pcard h3{font-size:18px;margin-top:6px}
+.pcard p{margin:6px 0 12px;color:var(--muted);font-size:15px;line-height:1.55}
+.pcard .go{font-size:14px;color:var(--accent);font-weight:500}
+
+/* journey */
+.journey{display:grid;grid-template-columns:repeat(8,1fr);position:relative}
+.journey:before{content:"";position:absolute;left:0;right:0;top:15px;height:1px;background:var(--line2)}
+.jstep{position:relative;padding-right:10px}
+.jdot{width:31px;height:31px;border-radius:50%;display:grid;place-items:center;font-weight:600;font-size:14px;position:relative;z-index:1;font-variant-numeric:tabular-nums;border:1px solid var(--accent);background:var(--card);color:var(--accent)}
+.jstep.solid .jdot{background:var(--accent);color:var(--accent-ink)}
+.jstep h3{font-size:15px!important;margin-top:12px!important;margin-bottom:0!important}
+.jstep p{font-size:13px;color:var(--muted);margin:4px 0 0;line-height:1.45}
+.phases{display:grid;grid-template-columns:4fr 2fr 2fr;margin-top:18px;font-size:12.5px;color:var(--muted);font-weight:600;letter-spacing:.04em}
+.phases div{border-top:2px solid var(--line2);padding-top:6px;margin-right:10px}
+.phases div:first-child{border-color:var(--t4)} .phases div:nth-child(2){border-color:var(--accent)} .phases div:last-child{border-color:var(--ink)}
+
+/* lists */
+.checks{list-style:none;padding:0;margin:0}
+.checks li{position:relative;padding:12px 0 12px 30px;border-top:1px solid var(--line)}
+.checks li:first-child{border-top:0;padding-top:4px}
+.checks li:before{content:"";position:absolute;left:2px;top:21px;width:12px;height:7px;border-left:2px solid var(--accent);border-bottom:2px solid var(--accent);transform:rotate(-45deg)}
+.checks li:first-child:before{top:13px}
+.checks.x li:before{width:12px;height:2px;border:0;background:var(--muted);transform:none;top:24px}
+.checks.x li:first-child:before{top:16px}
+.checks li>span{display:block;color:var(--muted);font-size:15px;line-height:1.55;margin-top:2px}
+.dots{margin:6px 0 0;padding-left:18px;color:var(--ink2)}
+.dots li{margin:5px 0}
+.dots li::marker{color:var(--muted)}
+
+/* tables */
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:var(--card)}
+table{width:100%;border-collapse:collapse;font-size:15.5px;font-variant-numeric:tabular-nums}
+th,td{padding:13px 16px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap;vertical-align:top}
+th:first-child,td:first-child{text-align:left}
+thead th{font-weight:600;font-size:13px;color:var(--muted);background:var(--panel);letter-spacing:.02em}
+tbody tr:last-child td{border-bottom:0}
+td small,th small{display:block;color:var(--muted);font-size:12px;font-weight:400}
+.tnote{font-size:14px;color:var(--muted);margin-top:12px;line-height:1.6}
+/* text table */
+table.txt td,table.txt th{white-space:normal;text-align:left;line-height:1.55}
+table.txt td:first-child{font-weight:600;color:var(--ink);width:22%;min-width:120px}
+table.txt td{color:var(--ink2);font-size:15px}
+table.txt th{width:39%}
+table.txt th:first-child{width:22%}
+.pill{display:inline-block;font-size:12px;font-weight:600;padding:1px 8px;border-radius:6px;background:var(--accent-soft);color:var(--accent);margin-right:4px;white-space:nowrap}
+
+/* tags / notes */
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:3px 9px;border-radius:6px;border:1px solid var(--line2);color:var(--ink2);letter-spacing:.02em}
+.tag.acc{border-color:var(--accent-line);color:var(--accent);background:var(--accent-soft)}
+.note{border-left:3px solid var(--accent);background:var(--accent-soft);border-radius:0 12px 12px 0;padding:16px 20px;color:var(--ink2)}
+.note.alert{border-color:var(--alert);background:var(--alert-soft)}
+.note.plain{border-color:var(--line2);background:var(--panel)}
+.note p{margin:0}
+.note p+p{margin-top:6px}
+.note .nt{font-weight:600;color:var(--ink);display:block;margin-bottom:2px}
+
+/* steps */
+.steps{counter-reset:s;list-style:none;margin:0;padding:0}
+.steps>li{position:relative;padding:0 0 30px 60px}
+.steps>li:before{counter-increment:s;content:counter(s);position:absolute;left:0;top:0;width:36px;height:36px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-weight:600;font-size:15px}
+.steps>li:after{content:"";position:absolute;left:17.5px;top:42px;bottom:6px;width:1px;background:var(--line2)}
+.steps>li:last-child{padding-bottom:0}
+.steps>li:last-child:after{display:none}
+.steps h3{font-size:18px;padding-top:5px;margin:0}
+.steps p{margin:6px 0 0;color:var(--ink2)}
+.steps .meta{display:inline-block;margin-top:10px;font-size:13px;color:var(--muted);border:1px solid var(--line2);padding:2px 9px;border-radius:6px}
+
+/* review timeline */
+.rt{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--card)}
+.rt-row{display:grid;grid-template-columns:170px 1fr;border-top:1px solid var(--line)}
+.rt-row:first-child{border-top:0}
+.rt-row .when{padding:20px 22px;background:var(--panel);font-weight:600;font-size:16px}
+.rt-row .when small{display:block;font-weight:400;color:var(--muted);font-size:13px;margin-top:2px}
+.rt-row .what{padding:20px 24px}
+.rt-row .what h3{font-size:17px;margin-bottom:4px}
+.rt-row .what p{margin:0;color:var(--ink2)}
+
+/* tier ladder */
+.ladder{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--card)}
+.rung{display:grid;grid-template-columns:180px 1fr;border-top:1px solid var(--line)}
+.rung:first-child{border-top:0}
+.rung .lv{padding:15px 20px;font-weight:600;font-size:15px;font-variant-numeric:tabular-nums;color:var(--ink)}
+.rung .rs{padding:15px 20px;color:var(--ink2)}
+.rung .rs b{font-size:16px}
+.l1{background:var(--t1)} .l2{background:var(--t2)} .l3{background:var(--t3)} .l4{background:var(--t4)}
+.l5{background:var(--ink);color:var(--bg)!important}
+
+/* tabs + calculators */
+.seg{display:inline-flex;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:3px;gap:2px;margin-bottom:22px;flex-wrap:wrap}
+.seg button{border:0;background:transparent;font:inherit;font-size:14.5px;padding:7px 16px;border-radius:7px;cursor:pointer;color:var(--muted)}
+.seg button.on{background:var(--card);color:var(--ink);font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.pane{display:none}.pane.on{display:block}
+.form{display:grid;grid-template-columns:repeat(2,1fr);gap:18px 20px}
+.field label{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
+.field .hint{font-size:13px;color:var(--muted);margin-top:5px}
+.field input:not([type=checkbox]),.field select{width:100%;height:46px;border:1px solid var(--line2);border-radius:10px;padding:0 14px;font:inherit;font-size:17px;background:var(--card);color:var(--ink);-webkit-appearance:none;appearance:none}
+.field select{background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 20px) 20px,calc(100% - 15px) 20px;background-size:5px 5px;background-repeat:no-repeat}
+.field input:not([type=checkbox]):focus,.field select:focus{outline:none;border-color:var(--accent)}
+.chk{display:flex;align-items:flex-start;gap:10px;font-size:15.5px;cursor:pointer;padding:6px 0;line-height:1.45}
+.chk input{width:18px;height:18px;margin-top:2px;accent-color:var(--accent);flex:none}
+.result{margin-top:22px;border-radius:12px;padding:18px 22px;display:none;border:1px solid var(--line);border-left-width:4px}
+.result.show{display:block}
+.result h4{font-size:18px;margin-bottom:6px}
+.result p{margin:3px 0;color:var(--ink2);font-size:15.5px}
+.r-ok{border-left-color:var(--accent);background:var(--accent-soft)}
+.r-warn{border-left-color:var(--t4);background:var(--panel)}
+.r-bad{border-left-color:var(--alert);background:var(--alert-soft)}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:44px;padding:0 22px;border-radius:10px;border:0;background:var(--accent);color:var(--accent-ink);font:inherit;font-size:16px;font-weight:500;cursor:pointer;margin-top:22px}
+.btn:hover{filter:brightness(1.1)}
+
+/* faq */
+.faq{border:1px solid var(--line);border-radius:var(--radius);background:var(--card);overflow:hidden}
+details{border-top:1px solid var(--line);padding:0 24px}
+details:first-child{border-top:0}
+summary{cursor:pointer;list-style:none;padding:18px 34px 18px 0;font-weight:600;font-size:16.5px;position:relative}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"";position:absolute;right:4px;top:24px;width:8px;height:8px;border-right:1.5px solid var(--muted);border-bottom:1.5px solid var(--muted);transform:rotate(45deg);transition:transform .2s}
+details[open] summary:after{transform:rotate(-135deg);top:28px}
+details .ans{padding:0 0 20px;color:var(--ink2)}
+details .ans p{margin:0 0 8px}
+.ftag{font-size:12px;font-weight:600;color:var(--accent);margin-right:10px;vertical-align:1px}
+
+/* tips */
+.tip{padding:16px 0;border-top:1px solid var(--line)}
+.tip:first-of-type{border-top:0;padding-top:0}
+.tip b{display:block;font-size:16.5px;margin-bottom:3px}
+.tip span{color:var(--ink2);font-size:15.5px}
+
+.contact{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:var(--radius);background:var(--card);overflow:hidden}
+.contact>div{padding:22px 24px;border-left:1px solid var(--line)}
+.contact>div:first-child{border-left:0}
+.contact .k{font-size:13px;color:var(--muted)}
+.contact .v{font-family:var(--mk-num);font-size:24px;font-weight:600;margin-top:4px;font-variant-numeric:tabular-nums}
+
+footer{margin-top:80px;padding:40px 0 70px;border-top:1px solid var(--line);color:var(--muted);font-size:13.5px}
+footer .src a{display:block;margin:5px 0;word-break:break-all}
+
+/* ===== colour layer ===== */
+.bar{border-bottom-color:var(--line)}
+.brand i{width:10px;height:10px;border-radius:3px;background:var(--brand)}
+.tbtn{border-color:var(--accent-line);color:var(--accent)}
+.tbtn:hover{background:var(--accent-soft);border-color:var(--accent)}
+
+.hero{position:relative;border-bottom:0;padding-bottom:48px}
+.hero:before{content:"";position:absolute;z-index:-1;left:50%;transform:translateX(-50%);top:0;bottom:0;width:100vw;
+  background:radial-gradient(1200px 420px at 85% -10%,color-mix(in srgb,var(--brand) 22%,transparent),transparent 60%),
+             radial-gradient(800px 360px at 0% 110%,color-mix(in srgb,var(--blue) 10%,transparent),transparent 60%),
+             linear-gradient(180deg,var(--accent-soft),var(--bg));}
+.kicker{display:inline-block;background:var(--mk-brand-fill);color:#fff;padding:5px 12px;border-radius:999px;letter-spacing:.06em;font-size:12.5px}
+.hero h1{color:var(--brand-deep)}
+.meta-row span:before{background:var(--brand)}
+
+.stats{border-top:0;gap:14px;margin-top:36px}
+.stat,.stat+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 20px 16px;border-top:4px solid var(--c,var(--brand));border-left:1px solid var(--line)}
+.stat:nth-child(1){--c:var(--brand)} .stat:nth-child(2){--c:var(--blue)} .stat:nth-child(3){--c:var(--amber-fill)} .stat:nth-child(4){--c:var(--purple)}
+.stat .v{color:var(--ink)}
+
+.sec-no{border-top:0;padding:4px 10px;background:var(--accent-soft);color:var(--accent);border-radius:8px;display:inline-block;justify-self:start;margin-top:8px}
+
+.pcard{position:relative}
+.pcard .stage{display:inline-block;padding:2px 9px;border-radius:6px;background:var(--sc-soft);color:var(--sc)}
+.pcard:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--sc)}
+.pcard.sa{--sc:var(--blue);--sc-soft:var(--blue-soft)}
+.pcard.sb{--sc:var(--amber);--sc-soft:var(--amber-soft)}
+.pcard.sc{--sc:var(--accent);--sc-soft:var(--accent-soft)}
+.pcard:hover{background:color-mix(in srgb,var(--sc-soft) 60%,var(--card))}
+.pcard .go{color:var(--sc)}
+
+.jstep .jdot{border-color:var(--jc);color:var(--jc);background:var(--card)}
+.jstep.pa{--jc:var(--blue)} .jstep.pb{--jc:var(--brand)} .jstep.pc{--jc:var(--amber-fill)}
+.jstep.pb .jdot,.jstep.pc .jdot{background:var(--jc);color:#fff}
+.phases div:first-child{border-color:var(--blue)} .phases div:nth-child(2){border-color:var(--brand)} .phases div:last-child{border-color:var(--amber-fill)}
+.phases div:first-child{color:var(--blue)} .phases div:nth-child(2){color:var(--accent)} .phases div:last-child{color:var(--amber)}
+
+.checks li:before{border-color:var(--brand)}
+.dots li::marker{color:var(--brand)}
+thead th{background:var(--accent-soft);color:var(--accent)}
+.tbl-wrap{border-color:var(--line)}
+tbody tr:nth-child(even) td{background:color-mix(in srgb,var(--panel) 55%,transparent)}
+
+.tag{border:0}
+.tag.c-blue{background:var(--blue-soft);color:var(--blue)}
+.tag.c-green{background:var(--accent-soft);color:var(--accent)}
+.tag.c-amber{background:var(--amber-soft);color:var(--amber)}
+.tag.c-coral{background:var(--coral-soft);color:var(--coral)}
+.tag.c-purple{background:var(--purple-soft);color:var(--purple)}
+.tag.c-teal{background:var(--teal-soft);color:var(--teal)}
+.card.top{border-top:4px solid var(--tc,var(--brand))}
+.tc-blue{--tc:var(--blue)} .tc-green{--tc:var(--brand)} .tc-amber{--tc:var(--amber-fill)} .tc-coral{--tc:var(--coral-fill)} .tc-purple{--tc:var(--purple)} .tc-teal{--tc:var(--teal)}
+
+.hd-chip{display:inline-block;padding:2px 9px;border-radius:6px;font-size:12.5px;font-weight:600;color:#fff}
+.hd-a{background:var(--blue)} .hd-b{background:var(--brand)}
+table.txt thead th{background:var(--panel);color:var(--ink2)}
+
+.steps>li:before{background:var(--brand)}
+.steps>li:nth-child(5):before,.steps>li:nth-child(6):before{background:var(--brand-deep)}
+
+.rt-row .when{border-left:4px solid var(--rc,var(--brand))}
+.rt-row:nth-child(1){--rc:var(--blue)} .rt-row:nth-child(2){--rc:var(--brand)} .rt-row:nth-child(3){--rc:var(--amber-fill)} .rt-row:nth-child(4){--rc:var(--purple)}
+
+.rung .lv{border-left:5px solid var(--lc)}
+.l1{--lc:var(--brand);color:var(--accent)!important} .l2{--lc:var(--amber-fill);color:var(--amber)!important}
+.l3{--lc:#ee8b3a;color:var(--coral)!important} .l4{--lc:var(--coral-fill);color:var(--coral)!important}
+.l5{--lc:var(--alert);background:var(--alert)!important;color:#fff!important}
+
+.note{border-left-color:var(--brand)}
+.note.alert{border-left-color:var(--alert)}
+
+/* checkbox chips */
+.chk{border:1.5px solid var(--line2);border-radius:12px;padding:11px 14px;margin:0 0 8px;background:var(--card);transition:border-color .15s,background .15s;user-select:none}
+.field label.chk{display:flex;align-items:center;gap:12px;font-weight:400;font-size:15.5px;margin-bottom:8px}
+.field label.chk.on{font-weight:600}
+.chk:hover{border-color:var(--accent-line)}
+.chk input{-webkit-appearance:none;appearance:none;width:22px;height:22px;margin:0;border:2px solid var(--line2);border-radius:6px;background:var(--card);display:grid;place-items:center;cursor:pointer;flex:none;transition:all .15s}
+.chk input:checked{background:var(--brand);border-color:var(--brand)}
+.chk input:checked:after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.chk.on{border-color:var(--brand);background:var(--accent-soft);color:var(--ink);font-weight:500}
+.chk input:focus-visible{box-shadow:0 0 0 3px var(--accent-line)}
+.seg{background:var(--accent-soft);border-color:var(--accent-line)}
+.seg button.on{color:var(--accent)}
+.btn{background:var(--mk-brand-fill);color:#fff}
+.r-ok{border-left-color:var(--brand);background:var(--accent-soft)} .r-ok h4{color:var(--accent)}
+.r-warn{border-left-color:var(--amber-fill);background:var(--amber-soft)} .r-warn h4{color:var(--amber)}
+.r-bad{border-left-color:var(--alert);background:var(--alert-soft)} .r-bad h4{color:var(--alert)}
+
+.tip{border-top:0;border-left:4px solid var(--tp,var(--brand));padding:4px 0 4px 16px;margin-bottom:18px}
+.tip:first-of-type{padding-top:4px}
+.ftag{background:var(--accent-soft);padding:2px 8px;border-radius:6px}
+.ftag.f2{background:var(--blue-soft);color:var(--blue)} .ftag.f3{background:var(--amber-soft);color:var(--amber)}
+
+.contact>div{border-top:4px solid var(--cc)}
+.contact>div:nth-child(1){--cc:var(--brand)} .contact>div:nth-child(2){--cc:var(--blue)} .contact>div:nth-child(3){--cc:var(--purple)}
+
+footer{background:var(--brand-deep);color:#cfe9dc;border-top:0;margin-top:90px}
+footer b{color:#fff} footer a{color:#9be3bf} footer .src p{color:#fff!important}
+
+footer .mk-copy{margin-top:28px;padding-top:18px;border-top:1px solid rgba(255,255,255,.18);color:#e6f4ec;font-size:13.5px}
+.brand .logo{width:24px;height:24px;flex:none;display:block}
+/* emphasis */
+.key{color:var(--alert);font-weight:600}
+mark{background:linear-gradient(transparent 52%,#ffe17a 52%);color:var(--mk-ink);padding:0 1px;border-radius:2px}
+
+/* structured result */
+.res-top{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px}
+.res-top h4{font-size:21px;margin:0}
+.res-sub{font-size:15px;color:var(--ink2)}
+.res-rent{margin:14px 0 6px;padding:14px 16px;border-radius:10px;background:var(--card);border:1px solid var(--line)}
+.res-rent .k{font-size:13px;color:var(--muted)}
+.res-rent .v{font-size:22px;font-weight:700;margin-top:2px}
+.res-rent .v small{font-size:14px;font-weight:500;color:var(--ink2);margin-left:6px}
+.res-rows{margin:10px 0 4px;border-top:1px solid var(--line)}
+.res-row{display:grid;grid-template-columns:110px 1fr;gap:4px 14px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.res-row .lb{font-weight:600;color:var(--ink)}
+.res-row .vl{color:var(--ink2)}
+.res-notes{margin:12px 0 0;padding-left:18px;font-size:14.5px;color:var(--ink2)}
+.res-notes li{margin:5px 0}
+.ok-t{color:var(--accent);font-weight:600} .warn-t{color:var(--amber);font-weight:600} .bad-t{color:var(--alert);font-weight:600}
+@media (max-width:680px){.res-row{grid-template-columns:1fr}}
+
+/* responsive */
+@media (max-width:900px){
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))} /* 兩欄一樣闊，長數字唔好撐闊右欄（2026-12 Impeccable 評審）*/
+  
+  .persona{grid-template-columns:repeat(2,1fr)}
+  .pcard{border-right:1px solid var(--line)!important;border-bottom:1px solid var(--line)!important}
+  .pcard:nth-child(2n){border-right:0!important}
+  .pcard:nth-last-child(-n+2){border-bottom:0!important}
+  .grid3{grid-template-columns:1fr 1fr}
+  .sec-head{grid-template-columns:1fr}
+  .sec-no{border-top:0;padding-top:0;margin-bottom:6px}
+  .body-indent{margin-left:0}
+  .journey{grid-template-columns:1fr}
+  .journey:before{left:15px;right:auto;top:8px;bottom:8px;width:1px;height:auto}
+  .jstep{display:grid;grid-template-columns:31px 1fr;column-gap:16px;padding:0 0 16px}
+  .jdot{grid-row:span 2}
+  .jstep h4{margin-top:4px}
+  .phases{display:none}
+}
+@media (max-width:680px){
+  .wrap{padding:0 16px}
+  .bar .wrap{flex-wrap:wrap;height:auto;row-gap:0;padding-top:8px}
+  .brand{flex:1;min-width:0}
+  .brand span{overflow:hidden;text-overflow:ellipsis}
+  .bar .wrap>.nav{order:3;flex:none;width:100%;margin:6px 0}
+  html{scroll-padding-top:110px}
+  .hero{padding:44px 0 28px}
+  .persona{grid-template-columns:1fr}
+  .pcard{border-right:0!important;border-bottom:1px solid var(--line)!important}
+  .pcard:last-child{border-bottom:0!important}
+  .grid2,.grid3,.form,.contact{grid-template-columns:1fr}
+  .grid3>.card{grid-column:auto!important}
+  table.txt thead{display:none}
+  table.txt,table.txt tbody,table.txt tr,table.txt td{display:block;width:auto!important}
+  table.txt tr{padding:14px 16px;border-bottom:1px solid var(--line)}
+  table.txt tr:last-child{border-bottom:0}
+  table.txt td{border:0;padding:4px 0}
+  table.txt td:first-child{font-size:16px;padding-bottom:6px}
+  table.txt td[data-label]:before{content:attr(data-label);display:block;font-size:12px;font-weight:600;color:var(--accent);letter-spacing:.04em;margin-top:4px}
+  .contact>div{border-left:0}
+  .stat .v{font-size:27px}
+  .card{padding:20px}
+  .rt-row,.rung{grid-template-columns:1fr}
+  .rt-row .when{padding:14px 20px}
+  th,td{padding:11px 12px;font-size:14.5px}
+  table.txt td:first-child{width:auto}
+  section{padding-top:56px}
+}
+
+/* print → PDF */
+@media print{
+  :root{--bg:#fff;--card:#fff;--panel:#f4f4f6;--fs:10.5pt}
+  .bar,.tools,.btn,.seg,#tools,.no-print{display:none!important}
+  body{background:#fff}
+  section{padding:22px 0 0}
+  .hero{padding:0 0 18px}
+  .card,.tbl-wrap,.rt,.ladder,.faq{break-inside:auto}
+  .note,.contact,.stat,.pcard,details,.res-row,.jstep{break-inside:avoid}
+  .stats{grid-template-columns:repeat(4,1fr)!important;margin-top:20px}
+  .stat:nth-child(n){border-left:1px solid var(--line)}
+  .grid2{grid-template-columns:1fr 1fr!important}
+  .grid3{grid-template-columns:1fr 1fr 1fr!important}
+  .grid3>.card{grid-column:auto!important}
+  .sec-head{grid-template-columns:1fr!important;margin-bottom:14px}
+  .sec-head h2{font-size:20pt}
+  .card{padding:16px}
+  .journey{grid-template-columns:repeat(8,1fr)!important}
+  .journey:before{left:0;right:0;top:15px;bottom:auto;width:auto;height:1px}
+  .jstep{display:block!important;padding:0 6px 0 0}
+  .phases{display:grid!important}
+  .hero:before{display:none}
+  .hero{padding-bottom:10px}
+  section{padding-top:18px}
+  h3.block{margin:22px 0 10px}
+  .tbl-wrap{overflow:visible}
+  table{font-size:8.5pt}
+  th,td{padding:6px 7px;white-space:normal}
+  td small,th small{font-size:7.5pt}
+  .rt-row,.rung,tr{break-inside:avoid}
+  .sec-head{break-after:avoid}
+  details .ans{display:block!important}
+  summary:after{display:none}
+  a{color:#000}
+  @page{size:A4 landscape;margin:10mm 12mm}
+  /* 每個主題由新一頁開始（封面與總覽同頁） */
+  main>section{break-before:page;padding-top:0!important}
+  main>section#journey{break-before:avoid;padding-top:14px!important}
+  #contact{break-before:avoid!important;padding-top:20px!important}
+  /* 卡片、表格列、步驟不拆開 */
+  .card,.note,.rung,.rt-row,.steps>li,.tip,details,.stat,.contact,.grid2>*,.grid3>*{break-inside:avoid}
+  tr{break-inside:avoid}
+  thead{display:table-header-group}
+  h3.block,.sec-head,.tnote+h3{break-after:avoid}
+  .tbl-wrap,.ladder,.rt,footer .wrap,.faq details{break-inside:avoid}
+  /* 橫印緊湊版 */
+  :root{--fs:9pt}
+  body{line-height:1.5}
+  .sec-head{margin-bottom:8px!important}
+  .sec-head h2{font-size:15pt!important}
+  .sec-head p{font-size:9pt;margin-top:3px}
+  .sec-no{margin:0 0 2px!important;padding:2px 8px}
+  .card{padding:10px 14px!important;border-radius:10px}
+  .card h3{font-size:11pt;margin-bottom:5px}
+  .card p{margin-bottom:5px}
+  .sub,.tnote,.checks span{font-size:8pt!important}
+  .tnote{margin-top:5px}
+  .grid2,.grid3{gap:8px!important}
+  .stack>*+*{margin-top:8px}
+  h3.block{font-size:11.5pt!important;margin:12px 0 6px!important}
+  .checks li{padding:5px 0 5px 24px}
+  .checks li:before{top:11px}
+  .checks li:first-child{padding-top:2px}
+  .checks li:first-child:before{top:8px}
+  .dots li{margin:2px 0}
+  .note{padding:8px 12px!important}
+  th,td{padding:4px 7px!important}
+  table{font-size:8pt!important}
+  .hero h1{font-size:26pt}
+  .hero .lead{font-size:10pt;margin-top:6px}
+  .stats{margin-top:12px!important}
+  .stat .v{font-size:18pt}
+  .stat,.stat+.stat{padding:10px 12px!important}
+  .journey .jdot{width:24px;height:24px;font-size:9pt}
+  .journey:before{top:12px!important}
+  /* 流程步驟兩欄 */
+  .steps{display:grid;grid-template-columns:1fr 1fr;gap:4px 24px}
+  .steps>li{padding:0 0 10px 44px}
+  .steps>li:before{width:28px;height:28px;font-size:10pt}
+  .steps>li:after{display:none}
+  .steps h3{font-size:10.5pt;padding-top:3px}
+  .steps .meta{margin-top:4px}
+  /* 常見問題兩欄 */
+  .faq{columns:2;column-gap:14px;border:0;background:none;overflow:visible}
+  .faq details{border:1px solid var(--line);border-radius:10px;padding:0 12px;margin:0 0 8px;background:var(--card);display:inline-block;width:100%}
+  .faq summary{padding:8px 0 4px;font-size:9.5pt}
+  .faq details .ans{padding-bottom:8px}
+  .faq details .ans p{margin-bottom:4px}
+  .rt-row .when,.rt-row .what{padding:8px 12px!important}
+  .rung .lv,.rung .rs{padding:6px 12px!important}
+  .rung{grid-template-columns:140px 1fr}
+  .tip{margin-bottom:8px;padding:2px 0 2px 12px}
+  footer{margin-top:16px;padding:18px 0 10px!important;font-size:8pt}
+  footer .src a{margin:1px 0}
+  .contact .v{font-size:14pt}
+  .contact>div{padding:10px 14px}
+}
+
+/* ===== MKPA 分類色盤（階段：1 申請及輪候、2 上樓、3 租住期；其他分類按 1→8 次序）===== */
+:root{--blue:var(--mk-cat-1-ink);--blue-soft:var(--mk-cat-1-soft);--purple:var(--mk-cat-2-ink);--purple-soft:var(--mk-cat-2-soft);
+  --coral:var(--mk-cat-3-ink);--coral-fill:var(--mk-cat-3);--coral-soft:var(--mk-cat-3-soft);--teal:var(--mk-cat-4-ink);--teal-soft:var(--mk-cat-4-soft)}
+.stat:nth-child(1){--c:var(--mk-cat-1)} .stat:nth-child(2){--c:var(--mk-cat-2)} .stat:nth-child(3){--c:var(--mk-cat-3)} .stat:nth-child(4){--c:var(--mk-cat-4)}
+.pcard.sa,.pcard.sb{--sc:var(--mk-cat-1-ink);--sc-soft:var(--mk-cat-1-soft)} .pcard.sc{--sc:var(--mk-cat-3-ink);--sc-soft:var(--mk-cat-3-soft)}
+.jstep.pa{--jc:var(--mk-cat-1)} .jstep.pb{--jc:var(--mk-cat-2)} .jstep.pc{--jc:var(--mk-cat-3)}
+.phases div:first-child{border-color:var(--mk-cat-1);color:var(--mk-cat-1-ink)} .phases div:nth-child(2){border-color:var(--mk-cat-2);color:var(--mk-cat-2-ink)} .phases div:last-child{border-color:var(--mk-cat-3);color:var(--mk-cat-3-ink)}
+.tag.c-green{background:var(--mk-cat-5-soft);color:var(--mk-cat-5-ink)} .tag.c-amber{background:var(--mk-cat-6-soft);color:var(--mk-cat-6-ink)}
+.tc-green{--tc:var(--mk-cat-5)} .tc-amber{--tc:var(--mk-cat-6)}
+.hd-a{background:var(--mk-cat-1)} .hd-b{background:var(--mk-cat-3)}
+.rt-row:nth-child(1){--rc:var(--mk-cat-1)} .rt-row:nth-child(2){--rc:var(--mk-cat-2)} .rt-row:nth-child(3){--rc:var(--mk-cat-3)} .rt-row:nth-child(4){--rc:var(--mk-cat-4)}
+.contact>div:nth-child(1){--cc:var(--mk-cat-1)} .contact>div:nth-child(2){--cc:var(--mk-cat-2)} .contact>div:nth-child(3){--cc:var(--mk-cat-3)}
+.ftag{background:var(--mk-cat-4-soft);color:var(--mk-cat-4-ink)} .ftag.f2{background:var(--mk-cat-1-soft);color:var(--mk-cat-1-ink)} .ftag.f3{background:var(--mk-cat-3-soft);color:var(--mk-cat-3-ink)}
+/* ===== MKPA 統一標準（由 _standard/mkpa.css 複製，修改請先改呢份再同步到各工具）===== */
+:root{
+  --mk-brand:#00A758; --mk-brand-fill:#008647; --mk-brand-ink:#00753E; --mk-brand-soft:#E6F6EE; --mk-brand-line:#B4E2C8;
+  --mk-deep:#0E5E57; --mk-ink:#1D2B2A; --mk-muted:#5B6B6A;
+  --mk-bg:#F6F9F8; --mk-surface:#FFFFFF; --mk-line:#E3E9E7;
+  --mk-warn:#8A5B00; --mk-warn-soft:#FFF5DC; --mk-danger:#C62828; --mk-danger-soft:#FDECEC;
+  --mk-sans:"Noto Sans HK","PingFang HK","Microsoft JhengHei",system-ui,sans-serif;
+  --mk-num:"Barlow","Noto Sans HK",system-ui,sans-serif;
+  --mk-max:1320px;                        /* 內容最闊 */
+  --mk-gutter:clamp(16px,3vw,32px);       /* 兩邊留白：手機 16px → 桌面 32px */
+  /* 分類色盤：主色（圓點、色條、圖表）／ -ink 白底寫字 ／ -soft 淺底 */
+  --mk-cat-1:#3072D4; --mk-cat-1-ink:#2A66C2; --mk-cat-1-soft:#F1F5FC;   /* 1 醫療／住院 */
+  --mk-cat-2:#D86F35; --mk-cat-2-ink:#AC5322; --mk-cat-2-soft:#FCF5F1;   /* 2 人壽／身故 */
+  --mk-cat-3:#953CB3; --mk-cat-3-ink:#953CB3; --mk-cat-3-soft:#F8F1FA;   /* 3 危疾 */
+  --mk-cat-4:#158E92; --mk-cat-4-ink:#12787C; --mk-cat-4-soft:#EFF7F7;   /* 4 意外 */
+  --mk-cat-5:#C29323; --mk-cat-5-ink:#85651A; --mk-cat-5-soft:#FBF7F0;   /* 5 儲蓄／退休／強積金 */
+  --mk-cat-6:#CD486B; --mk-cat-6-ink:#C5365C; --mk-cat-6-soft:#FCF2F5;   /* 6 癌症 */
+  --mk-cat-7:#6F7377; --mk-cat-7-ink:#696D70; --mk-cat-7-soft:#F5F5F5;   /* 7 中性／其他 */
+  --mk-cat-8:#845C4A; --mk-cat-8-ink:#845C4A; --mk-cat-8-soft:#F6F4F2;   /* 8 後備 */
+}
+/* 分類 class：加喺元素上就用 var(--c) var(--c-ink) var(--c-soft) */
+.mk-cat-1{--c:var(--mk-cat-1);--c-ink:var(--mk-cat-1-ink);--c-soft:var(--mk-cat-1-soft)}
+.mk-cat-2{--c:var(--mk-cat-2);--c-ink:var(--mk-cat-2-ink);--c-soft:var(--mk-cat-2-soft)}
+.mk-cat-3{--c:var(--mk-cat-3);--c-ink:var(--mk-cat-3-ink);--c-soft:var(--mk-cat-3-soft)}
+.mk-cat-4{--c:var(--mk-cat-4);--c-ink:var(--mk-cat-4-ink);--c-soft:var(--mk-cat-4-soft)}
+.mk-cat-5{--c:var(--mk-cat-5);--c-ink:var(--mk-cat-5-ink);--c-soft:var(--mk-cat-5-soft)}
+.mk-cat-6{--c:var(--mk-cat-6);--c-ink:var(--mk-cat-6-ink);--c-soft:var(--mk-cat-6-soft)}
+.mk-cat-7{--c:var(--mk-cat-7);--c-ink:var(--mk-cat-7-ink);--c-soft:var(--mk-cat-7-soft)}
+.mk-cat-8{--c:var(--mk-cat-8);--c-ink:var(--mk-cat-8-ink);--c-soft:var(--mk-cat-8-soft)}
+.mk-chip{display:inline-flex;align-items:center;gap:6px;padding:2px 10px;border-radius:999px;background:var(--c-soft);color:var(--c-ink);font-size:13px;font-weight:700}
+.mk-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--c)}
+/* 版面外框：工具可以用自己嘅 class，但數值要一樣 */
+.mk-wrap{width:100%;max-width:calc(var(--mk-max) + 2 * var(--mk-gutter));margin:0 auto;padding-left:var(--mk-gutter);padding-right:var(--mk-gutter);box-sizing:border-box}
+/* 標題旁 icon */
+.mk-logo{width:32px;height:32px;flex:none;display:block}
+.mk-ecard{display:flex;align-items:center;gap:16px 24px;flex-wrap:wrap;margin:28px 0 0;padding:20px 22px;border-radius:14px;border:1px solid var(--mk-brand-line);background:var(--mk-brand-soft);font-family:var(--mk-sans);color:var(--mk-ink);text-align:left}
+.mk-ecard-txt{flex:1;min-width:200px}
+.mk-ecard-txt b{display:block;font-size:17px;font-weight:700;margin-bottom:2px;color:var(--mk-ink)}
+.mk-ecard-txt span{color:var(--mk-muted);font-size:14.5px;line-height:1.55}
+.mk-ecard-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 22px;border-radius:999px;background:var(--mk-brand-ink);color:#fff!important;font-weight:700;font-size:16px;text-decoration:none!important;white-space:nowrap}
+.mk-ecard-btn:hover{background:var(--mk-deep)}
+.mk-ecard-qr{display:none}
+.mk-copy{margin:14px 0 0;font-size:13px;color:var(--mk-muted);font-family:var(--mk-sans);text-wrap:balance} /* 手機唔好剩「版權所有。」一行（2026-12 Impeccable 評審）*/
+.mk-print-btn{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 14px;border-radius:8px;border:1px solid var(--mk-brand);background:var(--mk-surface);color:var(--mk-brand-ink);font:inherit;font-size:14px;font-weight:700;cursor:pointer;white-space:nowrap}
+.mk-print-btn:hover{background:var(--mk-brand-soft)}
+.mk-print-head{display:none}
+/* 頁尾最後一行（版權行）：一律靠左，同上面電子名片隔 16px（2026-12 統一；MKPA 工具箱連結已經拎走）*/
+@media screen{.mk-copy{text-align:left!important;margin-top:16px!important;margin-bottom:0!important;padding-top:0!important;border-top:0!important;font-size:13px!important}}
+/* 列印保護提示（iPhone 主畫面 app 模式、app 內置瀏覽器唔支援列印時顯示） */
+.mk-printhelp{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:1000;width:min(440px,calc(100vw - 32px));background:#fff;color:var(--mk-ink);border:1px solid var(--mk-line);border-radius:14px;box-shadow:0 12px 32px -8px rgba(14,94,87,.35);padding:14px 16px;font-family:var(--mk-sans);font-size:14px;line-height:1.55}
+.mk-printhelp p{margin:0 0 10px}.mk-printhelp b{display:block;margin-bottom:2px;color:var(--mk-deep);font-size:15px}
+.mk-printhelp div{display:flex;gap:8px;justify-content:flex-end}
+.mk-printhelp button{font:inherit;font-weight:700;border-radius:999px;padding:7px 14px;cursor:pointer;border:1px solid var(--mk-brand);background:#fff;color:var(--mk-brand-ink)}
+.mk-printhelp .mk-printhelp-copy{background:var(--mk-brand-fill);border-color:var(--mk-brand-fill);color:#fff}
+@media print{
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .mk-no-print,.mk-print-btn,.mk-share-btn,.mk-toast,.mk-ecard-btn,.mk-printhelp{display:none!important}
+  .mk-header{position:static}
+  .mk-ecard{break-inside:avoid;padding:10px 14px;margin-top:14px}
+  .mk-ecard-qr{display:block}
+  .mk-ecard-qr svg{width:22mm;height:22mm;display:block}
+  .mk-ecard-txt span:after{content:"（掃描右方二維碼）"}
+  .mk-print-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:2px solid var(--mk-brand);padding:0 0 5px;margin:0 0 10px;font-family:var(--mk-sans);color:var(--mk-muted);font-size:9pt}
+  .mk-print-head b{color:var(--mk-deep);font-size:11pt}
+}
+/* 頁頭：統一鎖住喺頂；第一行 icon + 工具名 + 按鈕 */
+/* 頁頭：深青綠底、白字（分頁掣擺法跟 claimsreport）；第一行 icon＋工具名 → 分頁掣（名右邊）→ 右邊按鈕；平板同手機分頁掣落第二行、左右捲 */
+.mk-header{position:sticky;top:0;z-index:50;background:var(--mk-deep);color:#fff;border-bottom:0}
+.mk-bar{display:flex;align-items:center;gap:16px;min-height:60px}
+.mk-title{display:flex;align-items:center;gap:10px;min-width:0;font-family:var(--mk-sans);font-weight:900;font-size:17px;white-space:nowrap;color:var(--mk-deep);text-decoration:none}
+.mk-title span{overflow:hidden;text-overflow:ellipsis}
+/* 工具名 + 細字簡介（兩行都擠喺 56px 頁頭入面） */
+.mk-name{display:flex;flex-direction:column;justify-content:center;min-width:0;line-height:1.2}
+.mk-sub{display:block;margin-top:2px;color:inherit;font-size:12px;font-weight:500;letter-spacing:0;opacity:.78;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mk-header .mk-title,.mk-header .mk-name{color:#fff}
+.mk-header .mk-sub{color:#C9DDD8;opacity:1}
+/* 分頁掣／導覽：每粒加 .mk-tab 同 .mk-cat-N（或者自己設 --c、--c-ink）；選中嗰粒加 aria-current="page"（無障礙標準寫法；舊工具嘅 .on／.active／aria-selected／aria-pressed 樣式照支援） */
+.mk-tabs{--c:var(--mk-brand);--c-ink:var(--mk-brand-ink);display:flex;align-items:center;gap:4px;flex:1;min-width:0;overflow-x:auto;scrollbar-width:none}
+.mk-tabs::-webkit-scrollbar{display:none}
+.mk-tab{display:inline-flex;align-items:center;gap:6px;flex:none;padding:6px 10px;border:0;border-radius:999px;background:none;color:#D7E7E3;font-family:var(--mk-sans);font-size:14px;font-weight:500;line-height:1.4;white-space:nowrap;text-decoration:none;cursor:pointer;box-shadow:none}
+.mk-tab::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c);flex:none;box-shadow:0 0 0 2px rgba(255,255,255,.35);margin:0}
+.mk-tab:hover{background:rgba(255,255,255,.1);color:#fff;text-decoration:none}
+/* 選中：白色膠囊、字用該分類文字色，色點保留分類色 */
+.mk-tab.on,.mk-tab.active,.mk-tab[aria-selected="true"],.mk-tab[aria-pressed="true"],.mk-tab[aria-current="page"]{background:#fff;color:var(--c-ink);font-weight:700}
+.mk-tab.on::before,.mk-tab.active::before,.mk-tab[aria-selected="true"]::before,.mk-tab[aria-pressed="true"]::before,.mk-tab[aria-current="page"]::before{box-shadow:none}
+/* 觸控裝置（手機、平板）：分頁掣最少 40px 高，長者唔易撳錯 */
+@media (pointer:coarse){.mk-tab{min-height:40px;padding:8px 12px}}
+/* 平板（包括 iPad 橫向 1024px）同手機（≤1279px）：分頁掣落第二行，一行過左右捲 */
+@media (max-width:1279px){.mk-header .mk-bar,.mk-header.mk-bar{flex-wrap:wrap;height:auto;min-height:0;align-content:flex-start;row-gap:8px;column-gap:10px;padding-top:10px;padding-bottom:8px}.mk-bar>.mk-title,.mk-bar>:first-child{flex:1 1 auto}.mk-header .mk-bar>.mk-tabs,.mk-header.mk-bar>.mk-tabs{order:3;flex:none;width:100%;margin:0}}
+.mk-actions{margin-left:auto;display:flex;align-items:center;gap:8px;flex:none}
+/* 分享呢個方案（同列印按鈕一樣樣式） */
+.mk-share-btn{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 14px;border-radius:8px;border:1px solid var(--mk-brand);background:var(--mk-surface);color:var(--mk-brand-ink);font:inherit;font-size:14px;font-weight:700;cursor:pointer;white-space:nowrap}
+.mk-share-btn:hover{background:var(--mk-brand-soft)}
+.mk-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:999;background:var(--mk-ink);color:#fff;font:600 14px/1.4 var(--mk-sans);padding:10px 16px;border-radius:10px;box-shadow:0 6px 20px rgba(0,0,0,.18);max-width:calc(100vw - 32px)}
+/* 頁頭入面嘅掣：透明底、白字白框 */
+.mk-header .mk-share-btn,.mk-header .mk-print-btn{background:transparent;color:#fff;border-color:rgba(255,255,255,.55)}
+.mk-header .mk-share-btn:hover,.mk-header .mk-print-btn:hover{background:rgba(255,255,255,.12)}
+.mk-share-btn>.mk-long{margin-left:-6px} /* 抵銷 gap，令「分享呢個方案」連埋 */
+.mk-print-btn>.mk-long{margin-left:-2px} /* 「列印 / 存 PDF」保留一個空格 */
+/* 手機：按鈕字縮短（「分享」「列印」） */
+@media (max-width:480px){.mk-long{display:none}.mk-print-btn,.mk-share-btn{padding:0 10px}}
+/* ---- 重點表達（2026 年 12 月）：評級標籤、一眼總結卡、表格分色 ---- */
+/* 評級標籤：只用喺「保障夠唔夠」；r0 沒有保障、r1 非常低、r2 中等、r3 相對安全、r9 未填／未確認 */
+.mk-rate{display:inline-flex;align-items:center;gap:5px;padding:2px 10px 2px 8px;border-radius:999px;font-size:12px;font-weight:700;line-height:1.5;white-space:nowrap}
+.mk-rate::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.85}
+.mk-rate.r0{background:#D32F2F;color:#fff}
+.mk-rate.r1{background:#CC4800;color:#fff}
+.mk-rate.r2{background:#F9B800;color:#3B2A00}
+.mk-rate.r3{background:#9BD3A0;color:#14532D}
+.mk-rate.r9{background:#E2E6E5;color:#4A5756}
+/* 唔係「保障夠唔夠」嘅結果（例如合資格／接近上限／唔合資格）：同一個膠囊樣式，用好壞語意色 */
+.mk-rate.ok{background:#00753E;color:#fff}
+.mk-rate.warn{background:#F9B800;color:#3B2A00}
+.mk-rate.bad{background:#D32F2F;color:#fff}
+.mk-rate.info{background:#E2E6E5;color:#4A5756}
+/* 一眼總結卡：放喺結果同列印版頂，3–4 張；全部白底，左邊色條分項目（唔用深色卡，免得似比較高低） */
+.mk-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:0 0 14px}
+.mk-kpi{position:relative;overflow:hidden;background:#fff;border:1px solid var(--mk-line);border-radius:12px;padding:10px 12px 11px 16px;break-inside:avoid}
+.mk-kpi::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--c,var(--mk-brand))}
+.mk-kpi-t{font-size:12px;color:var(--mk-muted)}
+.mk-kpi-v{font-family:"Barlow","Noto Sans HK",system-ui,sans-serif;font-size:28px;font-weight:700;line-height:1.15;margin-top:2px;color:var(--mk-ink)}
+.mk-kpi-v small{font-size:14px;font-weight:600;margin-left:2px}
+.mk-kpi-s{font-size:12px;color:var(--mk-muted);margin-top:4px;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+/* 手機：兩張一行 */
+@media (max-width:480px){.mk-kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.mk-kpi{padding:8px 10px 9px 14px}.mk-kpi-v{font-size:22px}}
+/* 表格分色：<tr class="mk-row mk-cat-N">，第一格左邊分類色條、成行分類淺底 */
+tr.mk-row>td{background:var(--c-soft,#fff)}
+tr.mk-row>td:first-child{box-shadow:inset 5px 0 0 var(--c,var(--mk-brand))}
+/* 準備程度進度條：<div class="mk-meter"><i style="width:40%"></i></div> */
+.mk-meter{height:7px;border-radius:99px;background:#E7ECEB;overflow:hidden;min-width:60px}
+.mk-meter>i{display:block;height:100%;border-radius:99px;background:var(--c,var(--mk-brand))}
+/* ---- 細 icon（2026 年 12 月，取代 emoji）：單色線條，同工具 icon 一個風格 ----
+   用法：<i class="mk-ic-名" aria-hidden="true"></i>（一個 class 就得；喺 JS 字串入面可以唔加引號：<i class=mk-ic-名 aria-hidden=true></i>）；顏色跟文字（currentColor，標題入面即係標題色），表格分色行、總結卡入面自動用分類文字色。
+   圖形來自 Tabler Icons（MIT 授權，© Paweł Kuna，https://tabler.io/icons）。要加新 icon 去 _standard/make-mk-ic.py 加名再產生。 */
+[class^="mk-ic-"]{display:inline-block;font-style:normal;margin-right:.3em;width:1.1em;height:1.1em;flex:none;vertical-align:-.17em;background:currentColor;-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+tr.mk-row [class^="mk-ic-"],.mk-kpi-t [class^="mk-ic-"]{color:var(--c-ink,var(--mk-brand-ink))}
+.mk-ic-first-aid-kit{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 8v-2a2 2 0 0 1 2 -2h4a2 2 0 0 1 2 2v2'/%3E%3Cpath d='M4 10a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2l0 -8'/%3E%3Cpath d='M10 14h4'/%3E%3Cpath d='M12 12v4'/%3E%3C/svg%3E")}
+.mk-ic-heartbeat{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M19.5 13.572l-7.5 7.428l-2.896 -2.868m-6.117 -8.104a5 5 0 0 1 9.013 -3.022a5 5 0 1 1 7.5 6.572'/%3E%3Cpath d='M3 13h2l2 3l2 -6l1 3h3'/%3E%3C/svg%3E")}
+.mk-ic-users-group{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 13a2 2 0 1 0 4 0a2 2 0 0 0 -4 0'/%3E%3Cpath d='M8 21v-1a2 2 0 0 1 2 -2h4a2 2 0 0 1 2 2v1'/%3E%3Cpath d='M15 5a2 2 0 1 0 4 0a2 2 0 0 0 -4 0'/%3E%3Cpath d='M17 10h2a2 2 0 0 1 2 2v1'/%3E%3Cpath d='M5 5a2 2 0 1 0 4 0a2 2 0 0 0 -4 0'/%3E%3Cpath d='M3 13v-1a2 2 0 0 1 2 -2h2'/%3E%3C/svg%3E")}
+.mk-ic-bandage{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 12l0 .01'/%3E%3Cpath d='M10 12l0 .01'/%3E%3Cpath d='M12 10l0 .01'/%3E%3Cpath d='M12 14l0 .01'/%3E%3Cpath d='M4.5 12.5l8 -8a4.94 4.94 0 0 1 7 7l-8 8a4.94 4.94 0 0 1 -7 -7'/%3E%3C/svg%3E")}
+.mk-ic-cash{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 15h-3a1 1 0 0 1 -1 -1v-8a1 1 0 0 1 1 -1h12a1 1 0 0 1 1 1v3'/%3E%3Cpath d='M7 10a1 1 0 0 1 1 -1h12a1 1 0 0 1 1 1v8a1 1 0 0 1 -1 1h-12a1 1 0 0 1 -1 -1l0 -8'/%3E%3Cpath d='M12 14a2 2 0 1 0 4 0a2 2 0 0 0 -4 0'/%3E%3C/svg%3E")}
+.mk-ic-pig-money{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 11v.01'/%3E%3Cpath d='M5.173 8.378a3 3 0 1 1 4.656 -1.377'/%3E%3Cpath d='M16 4v3.803a6.019 6.019 0 0 1 2.658 3.197h1.341a1 1 0 0 1 1 1v2a1 1 0 0 1 -1 1h-1.342c-.336 .95 -.907 1.8 -1.658 2.473v2.027a1.5 1.5 0 0 1 -3 0v-.583a6.04 6.04 0 0 1 -1 .083h-4a6.04 6.04 0 0 1 -1 -.083v.583a1.5 1.5 0 0 1 -3 0v-2l0 -.027a6 6 0 0 1 4 -10.473h2.5l4.5 -3'/%3E%3C/svg%3E")}
+.mk-ic-trending-up{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 17l6 -6l4 4l8 -8'/%3E%3Cpath d='M14 7l7 0l0 7'/%3E%3C/svg%3E")}
+.mk-ic-trending-down{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 7l6 6l4 -4l8 8'/%3E%3Cpath d='M21 10l0 7l-7 0'/%3E%3C/svg%3E")}
+.mk-ic-ribbon-health{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 21s9.286 -9.841 9.286 -13.841a3.864 3.864 0 0 0 -1.182 -3.008a4.13 4.13 0 0 0 -3.104 -1.144a4.13 4.13 0 0 0 -3.104 1.143a3.864 3.864 0 0 0 -1.182 3.01c0 4 9.286 13.84 9.286 13.84'/%3E%3C/svg%3E")}
+.mk-ic-circle-plus{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0'/%3E%3Cpath d='M9 12h6'/%3E%3Cpath d='M12 9v6'/%3E%3C/svg%3E")}
+.mk-ic-route{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 19a2 2 0 1 0 4 0a2 2 0 0 0 -4 0'/%3E%3Cpath d='M19 7a2 2 0 1 0 0 -4a2 2 0 0 0 0 4'/%3E%3Cpath d='M11 19h5.5a3.5 3.5 0 0 0 0 -7h-8a3.5 3.5 0 0 1 0 -7h4.5'/%3E%3C/svg%3E")}
+.mk-ic-shield-check{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11.46 20.846a12 12 0 0 1 -7.96 -14.846a12 12 0 0 0 8.5 -3a12 12 0 0 0 8.5 3a12 12 0 0 1 -.09 7.06'/%3E%3Cpath d='M15 19l2 2l4 -4'/%3E%3C/svg%3E")}
+.mk-ic-search{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 10a7 7 0 1 0 14 0a7 7 0 1 0 -14 0'/%3E%3Cpath d='M21 21l-6 -6'/%3E%3C/svg%3E")}
+.mk-ic-cloud-storm{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 18a4.6 4.4 0 0 1 0 -9a5 4.5 0 0 1 11 2h1a3.5 3.5 0 0 1 0 7h-1'/%3E%3Cpath d='M13 14l-2 4l3 0l-2 4'/%3E%3C/svg%3E")}
+.mk-ic-bucket{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 7a8 4 0 1 0 16 0a8 4 0 1 0 -16 0'/%3E%3Cpath d='M4 7c0 .664 .088 1.324 .263 1.965l2.737 10.035c.5 1.5 2.239 2 5 2s4.5 -.5 5 -2c.333 -1 1.246 -4.345 2.737 -10.035a7.45 7.45 0 0 0 .263 -1.965'/%3E%3C/svg%3E")}
+.mk-ic-triangle{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10.363 3.591l-8.106 13.534a1.914 1.914 0 0 0 1.636 2.871h16.214a1.914 1.914 0 0 0 1.636 -2.87l-8.106 -13.536a1.914 1.914 0 0 0 -3.274 0'/%3E%3C/svg%3E")}
+.mk-ic-target{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0'/%3E%3Cpath d='M7 12a5 5 0 1 0 10 0a5 5 0 1 0 -10 0'/%3E%3Cpath d='M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0'/%3E%3C/svg%3E")}
+.mk-ic-trophy{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 21l8 0'/%3E%3Cpath d='M12 17l0 4'/%3E%3Cpath d='M7 4l10 0'/%3E%3Cpath d='M17 4v8a5 5 0 0 1 -10 0v-8'/%3E%3Cpath d='M3 9a2 2 0 1 0 4 0a2 2 0 1 0 -4 0'/%3E%3Cpath d='M17 9a2 2 0 1 0 4 0a2 2 0 1 0 -4 0'/%3E%3C/svg%3E")}
+.mk-ic-building-bank{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 21l18 0'/%3E%3Cpath d='M3 10l18 0'/%3E%3Cpath d='M5 6l7 -3l7 3'/%3E%3Cpath d='M4 10l0 11'/%3E%3Cpath d='M20 10l0 11'/%3E%3Cpath d='M8 14l0 3'/%3E%3Cpath d='M12 14l0 3'/%3E%3Cpath d='M16 14l0 3'/%3E%3C/svg%3E")}
+.mk-ic-gift{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 9a1 1 0 0 1 1 -1h16a1 1 0 0 1 1 1v2a1 1 0 0 1 -1 1h-16a1 1 0 0 1 -1 -1l0 -2'/%3E%3Cpath d='M12 8l0 13'/%3E%3Cpath d='M19 12v7a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2v-7'/%3E%3Cpath d='M7.5 8a2.5 2.5 0 0 1 0 -5a4.8 8 0 0 1 4.5 5a4.8 8 0 0 1 4.5 -5a2.5 2.5 0 0 1 0 5'/%3E%3C/svg%3E")}
+.mk-ic-receipt{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 21v-16a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v16l-3 -2l-2 2l-2 -2l-2 2l-2 -2l-3 2m4 -14h6m-6 4h6m-2 4h2'/%3E%3C/svg%3E")}
+.mk-ic-scale{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 20l10 0'/%3E%3Cpath d='M6 6l6 -1l6 1'/%3E%3Cpath d='M12 3l0 17'/%3E%3Cpath d='M9 12l-3 -6l-3 6a3 3 0 0 0 6 0'/%3E%3Cpath d='M21 12l-3 -6l-3 6a3 3 0 0 0 6 0'/%3E%3C/svg%3E")}
+.mk-ic-world{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0'/%3E%3Cpath d='M3.6 9h16.8'/%3E%3Cpath d='M3.6 15h16.8'/%3E%3Cpath d='M11.5 3a17 17 0 0 0 0 18'/%3E%3Cpath d='M12.5 3a17 17 0 0 1 0 18'/%3E%3C/svg%3E")}
+.mk-ic-chart-bar{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 13a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v6a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -6'/%3E%3Cpath d='M15 9a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v10a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -10'/%3E%3Cpath d='M9 5a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v14a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -14'/%3E%3Cpath d='M4 20h14'/%3E%3C/svg%3E")}
+.mk-ic-circle-check{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0'/%3E%3Cpath d='M9 12l2 2l4 -4'/%3E%3C/svg%3E")}
+.mk-ic-coins{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 14c0 1.657 2.686 3 6 3s6 -1.343 6 -3s-2.686 -3 -6 -3s-6 1.343 -6 3'/%3E%3Cpath d='M9 14v4c0 1.656 2.686 3 6 3s6 -1.344 6 -3v-4'/%3E%3Cpath d='M3 6c0 1.072 1.144 2.062 3 2.598s4.144 .536 6 0c1.856 -.536 3 -1.526 3 -2.598c0 -1.072 -1.144 -2.062 -3 -2.598s-4.144 -.536 -6 0c-1.856 .536 -3 1.526 -3 2.598'/%3E%3Cpath d='M3 6v10c0 .888 .772 1.45 2 2'/%3E%3Cpath d='M3 11c0 .888 .772 1.45 2 2'/%3E%3C/svg%3E")}
+.mk-ic-home{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l-2 0l9 -9l9 9l-2 0'/%3E%3Cpath d='M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-7'/%3E%3Cpath d='M9 21v-6a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v6'/%3E%3C/svg%3E")}
+.mk-ic-cake{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 20h18v-8a3 3 0 0 0 -3 -3h-12a3 3 0 0 0 -3 3v8'/%3E%3Cpath d='M3 14.803c.312 .135 .654 .204 1 .197a2.4 2.4 0 0 0 2 -1a2.4 2.4 0 0 1 2 -1a2.4 2.4 0 0 1 2 1a2.4 2.4 0 0 0 2 1a2.4 2.4 0 0 0 2 -1a2.4 2.4 0 0 1 2 -1a2.4 2.4 0 0 1 2 1a2.4 2.4 0 0 0 2 1c.35 .007 .692 -.062 1 -.197'/%3E%3Cpath d='M12 4l1.465 1.638a2 2 0 1 1 -3.015 .099l1.55 -1.737'/%3E%3C/svg%3E")}
+.mk-ic-id{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 7a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v10a3 3 0 0 1 -3 3h-12a3 3 0 0 1 -3 -3l0 -10'/%3E%3Cpath d='M7 10a2 2 0 1 0 4 0a2 2 0 1 0 -4 0'/%3E%3Cpath d='M15 8l2 0'/%3E%3Cpath d='M15 12l2 0'/%3E%3Cpath d='M7 16l10 0'/%3E%3C/svg%3E")}
+.mk-ic-wallet{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M17 8v-3a1 1 0 0 0 -1 -1h-10a2 2 0 0 0 0 4h12a1 1 0 0 1 1 1v3m0 4v3a1 1 0 0 1 -1 1h-12a2 2 0 0 1 -2 -2v-12'/%3E%3Cpath d='M20 12v4h-4a2 2 0 0 1 0 -4h4'/%3E%3C/svg%3E")}
+.mk-ic-map-pin{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 11a3 3 0 1 0 6 0a3 3 0 0 0 -6 0'/%3E%3Cpath d='M17.657 16.657l-4.243 4.243a2 2 0 0 1 -2.827 0l-4.244 -4.243a8 8 0 1 1 11.314 0'/%3E%3C/svg%3E")}
+.mk-ic-hourglass{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6.5 7h11'/%3E%3Cpath d='M6.5 17h11'/%3E%3Cpath d='M6 20v-2a6 6 0 1 1 12 0v2a1 1 0 0 1 -1 1h-10a1 1 0 0 1 -1 -1'/%3E%3Cpath d='M6 4v2a6 6 0 1 0 12 0v-2a1 1 0 0 0 -1 -1h-10a1 1 0 0 0 -1 1'/%3E%3C/svg%3E")}
+.mk-ic-list-details{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M13 5h8'/%3E%3Cpath d='M13 9h5'/%3E%3Cpath d='M13 15h8'/%3E%3Cpath d='M13 19h5'/%3E%3Cpath d='M3 5a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4'/%3E%3Cpath d='M3 15a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4'/%3E%3C/svg%3E")}
+.mk-ic-bulb{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 12h1m8 -9v1m8 8h1m-15.4 -6.4l.7 .7m12.1 -.7l-.7 .7'/%3E%3Cpath d='M9 16a5 5 0 1 1 6 0a3.5 3.5 0 0 0 -1 3a2 2 0 0 1 -4 0a3.5 3.5 0 0 0 -1 -3'/%3E%3Cpath d='M9.7 17l4.6 0'/%3E%3C/svg%3E")}
+.mk-ic-calculator{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 5a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2l0 -14'/%3E%3Cpath d='M8 8a1 1 0 0 1 1 -1h6a1 1 0 0 1 1 1v1a1 1 0 0 1 -1 1h-6a1 1 0 0 1 -1 -1l0 -1'/%3E%3Cpath d='M8 14l0 .01'/%3E%3Cpath d='M12 14l0 .01'/%3E%3Cpath d='M16 14l0 .01'/%3E%3Cpath d='M8 17l0 .01'/%3E%3Cpath d='M12 17l0 .01'/%3E%3Cpath d='M16 17l0 .01'/%3E%3C/svg%3E")}
+.mk-ic-chart-pie{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 3.2a9 9 0 1 0 10.8 10.8a1 1 0 0 0 -1 -1h-6.8a2 2 0 0 1 -2 -2v-7a.9 .9 0 0 0 -1 -.8'/%3E%3Cpath d='M15 3.5a9 9 0 0 1 5.5 5.5h-4.5a1 1 0 0 1 -1 -1v-4.5'/%3E%3C/svg%3E")}
+.mk-ic-calendar{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 7a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-12'/%3E%3Cpath d='M16 3v4'/%3E%3Cpath d='M8 3v4'/%3E%3Cpath d='M4 11h16'/%3E%3C/svg%3E")}
+.mk-ic-building{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 21l18 0'/%3E%3Cpath d='M9 8l1 0'/%3E%3Cpath d='M9 12l1 0'/%3E%3Cpath d='M9 16l1 0'/%3E%3Cpath d='M14 8l1 0'/%3E%3Cpath d='M14 12l1 0'/%3E%3Cpath d='M14 16l1 0'/%3E%3Cpath d='M5 21v-16a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v16'/%3E%3C/svg%3E")}
+.mk-ic-sort-descending{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6l9 0'/%3E%3Cpath d='M4 12l7 0'/%3E%3Cpath d='M4 18l7 0'/%3E%3Cpath d='M15 15l3 3l3 -3'/%3E%3Cpath d='M18 6l0 12'/%3E%3C/svg%3E")}
+.mk-ic-table{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 5a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-14'/%3E%3Cpath d='M3 10h18'/%3E%3Cpath d='M10 3v18'/%3E%3C/svg%3E")}
+.mk-ic-pin{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 4.5l-4 4l-4 1.5l-1.5 1.5l7 7l1.5 -1.5l1.5 -4l4 -4'/%3E%3Cpath d='M9 15l-4.5 4.5'/%3E%3Cpath d='M14.5 4l5.5 5.5'/%3E%3C/svg%3E")}
+.mk-ic-info-circle{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0'/%3E%3Cpath d='M12 9h.01'/%3E%3Cpath d='M11 12h1v4h1'/%3E%3C/svg%3E")}
+.mk-ic-ambulance{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 17a2 2 0 1 0 4 0a2 2 0 1 0 -4 0'/%3E%3Cpath d='M15 17a2 2 0 1 0 4 0a2 2 0 1 0 -4 0'/%3E%3Cpath d='M5 17h-2v-11a1 1 0 0 1 1 -1h9v12m-4 0h6m4 0h2v-6h-8m0 -5h5l3 5'/%3E%3Cpath d='M6 10h4m-2 -2v4'/%3E%3C/svg%3E")}
+.mk-ic-building-hospital{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 21l18 0'/%3E%3Cpath d='M5 21v-16a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v16'/%3E%3Cpath d='M9 21v-4a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v4'/%3E%3Cpath d='M10 9l4 0'/%3E%3Cpath d='M12 7l0 4'/%3E%3C/svg%3E")}
+.mk-ic-stethoscope{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 4h-1a2 2 0 0 0 -2 2v3.5a5.5 5.5 0 0 0 11 0v-3.5a2 2 0 0 0 -2 -2h-1'/%3E%3Cpath d='M8 15a6 6 0 1 0 12 0v-3'/%3E%3Cpath d='M11 3v2'/%3E%3Cpath d='M6 3v2'/%3E%3Cpath d='M18 10a2 2 0 1 0 4 0a2 2 0 1 0 -4 0'/%3E%3C/svg%3E")}
+.mk-ic-briefcase{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 9a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v9a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2l0 -9'/%3E%3Cpath d='M8 7v-2a2 2 0 0 1 2 -2h4a2 2 0 0 1 2 2v2'/%3E%3Cpath d='M12 12l0 .01'/%3E%3Cpath d='M3 13a20 20 0 0 0 18 0'/%3E%3C/svg%3E")}
+.mk-ic-shopping-cart{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 19a2 2 0 1 0 4 0a2 2 0 1 0 -4 0'/%3E%3Cpath d='M15 19a2 2 0 1 0 4 0a2 2 0 1 0 -4 0'/%3E%3Cpath d='M17 17h-11v-14h-2'/%3E%3Cpath d='M6 5l14 1l-1 7h-13'/%3E%3C/svg%3E")}
+.mk-ic-thumb-up{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 11v8a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1v-7a1 1 0 0 1 1 -1h3a4 4 0 0 0 4 -4v-1a2 2 0 0 1 4 0v5h3a2 2 0 0 1 2 2l-1 5a2 3 0 0 1 -2 2h-7a3 3 0 0 1 -3 -3'/%3E%3C/svg%3E")}
+.mk-ic-chart-line{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 19l16 0'/%3E%3Cpath d='M4 15l4 -6l4 2l4 -5l4 4'/%3E%3C/svg%3E")}
+/* ---- 無障礙（2026 年 12 月，WCAG 2.1 AA） ---- */
+/* 頁頭工具名可以係 <h1 class="mk-name">（內容冇 <h1> 嘅工具），樣式同 <span> 一樣 */
+:where(h1).mk-name{margin:0;font-size:inherit;font-weight:inherit;line-height:inherit;color:inherit;letter-spacing:inherit}
+/* 鍵盤 focus：掣、連結、可捲動框等用 2px 深綠外框；深色頁頭／頁尾入面用白色 */
+:focus-visible{outline:2px solid var(--mk-brand-ink);outline-offset:2px}
+.mk-header :focus-visible,.mk-footer :focus-visible{outline-color:#fff}
+.mk-tabs :focus-visible{outline-offset:-2px} /* 分頁列會左右捲動（overflow），外框畫入面先唔會被切走 */
+/* 已選中嘅分頁掣係白色膠囊，白色外框睇唔到，改用該分頁文字色 */
+.mk-tab.on:focus-visible,.mk-tab.active:focus-visible,.mk-tab[aria-selected="true"]:focus-visible,.mk-tab[aria-pressed="true"]:focus-visible,.mk-tab[aria-current="page"]:focus-visible{outline-color:var(--c-ink)}
+/* 輸入欄、下拉選單：唔用外框，邊轉宏利綠再加一圈內邊（共 2px，喺框入面，唔算陰影） */
+/* 輸入框提示字最少 4.5:1（2026-12 Impeccable 評審）；工具唔好改淡 */
+::placeholder{color:#6B7877;opacity:1}
+:where(input:not([type=checkbox],[type=radio],[type=range],[type=button],[type=submit],[type=reset],[type=file]),select,textarea):focus{outline:none;border-color:var(--mk-brand);box-shadow:inset 0 0 0 1px var(--mk-brand)}
+/* 上限對照條（2026 年 12 月）：「你的數字 vs 上限」結果（長生津、公屋、富戶等）。
+   <div class="mk-limit ok|warn|bad"><div class="mk-limit-h"><span class="mk-limit-k">資產</span><span class="mk-limit-v"><b>$520,000</b>／上限 $590,000</span></div>
+   <div class="mk-limit-bar"><i style="width:88%"></i></div><div class="mk-limit-gap">仍有 $70,000</div></div>
+   ok：上限 90% 以下；warn：90%–100%（接近上限）；bad：超出。數字同「仍有／超出」一定要寫，唔可以只靠條同顏色。 */
+.mk-limit{margin:10px 0;--lc:var(--mk-brand);--lt:var(--mk-brand-ink)}
+.mk-limit.warn{--lc:#D99A00;--lt:var(--mk-warn)}
+.mk-limit.bad{--lc:var(--mk-danger);--lt:var(--mk-danger)}
+.mk-limit-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 10px;font-size:14px}
+.mk-limit-k{font-weight:700;color:var(--mk-ink)}
+.mk-limit-v{color:var(--mk-muted);font-variant-numeric:tabular-nums}
+.mk-limit-v b{color:var(--mk-ink);font-family:"Barlow","Noto Sans HK",system-ui,sans-serif;font-size:16px}
+.mk-limit-bar{height:10px;border-radius:99px;background:#E7ECEB;overflow:hidden;margin:6px 0 4px}
+.mk-limit-bar>i{display:block;height:100%;border-radius:99px;background:var(--lc);min-width:4px}
+.mk-limit-gap{font-size:14px;font-weight:700;color:var(--lt)}
+/* 分級條：結果有幾級（例如富戶 2.5／3.5／4.5 倍、遷出）。每段 <span style="flex:N" class="lv0…lv4">，選中加 .on；
+   <b class="mk-tiers-pin" style="left:43%">你在這裡</b>；下面 .mk-tiers-lab 每格同一個 flex，寫級別名同起點（<i> 包住數字，手機用「5.2 萬」咁短）。 */
+.mk-tiers{position:relative;padding-top:26px;margin:10px 0}
+.mk-tiers-bar,.mk-tiers-lab{display:flex;gap:2px}
+.mk-tiers-bar>span{height:12px;opacity:.35}
+.mk-tiers-bar>span:first-child{border-radius:99px 0 0 99px}.mk-tiers-bar>span:last-child{border-radius:0 99px 99px 0}
+.mk-tiers-bar>span.on{opacity:1;box-shadow:inset 0 0 0 2px rgba(0,0,0,.18)}
+.mk-tiers .lv0{background:var(--mk-brand)}.mk-tiers .lv1{background:#E8B931}.mk-tiers .lv2{background:#D99A00}.mk-tiers .lv3{background:#E0624F}.mk-tiers .lv4{background:var(--mk-danger)}
+.mk-tiers-pin{position:absolute;top:0;transform:translateX(-50%);font-size:12px;font-weight:700;color:var(--mk-ink);white-space:nowrap;background:#fff;border:1px solid var(--mk-line);border-radius:6px;padding:0 6px;line-height:20px}
+.mk-tiers-pin::after{content:"";position:absolute;left:50%;bottom:-5px;margin-left:-4px;border:4px solid transparent;border-bottom:0;border-top-color:var(--mk-ink)}
+.mk-tiers-lab>span{font-size:12px;line-height:1.35;color:var(--mk-muted);padding-top:4px;min-width:0;overflow-wrap:anywhere}
+.mk-tiers-lab>span.on{color:var(--mk-ink);font-weight:700}
+.mk-tiers-lab>span>i{font-style:normal;white-space:nowrap;font-family:"Barlow","Noto Sans HK",system-ui,sans-serif}
+@media print{.mk-limit-bar,.mk-tiers-bar>span{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+/* 按客人情況列印（2026 年 12 月）：.mk-print-case 列印版頂寫「列印情況」；.mk-pask 係「想印哪一份？」對話框（mkPrintAsk） */
+.mk-print-case{display:none}
+@media print{.mk-print-case:not(:empty){display:block;margin:0 0 12px;padding:7px 12px;border:1px solid #CFD8D6;border-left:4px solid var(--mk-brand);border-radius:6px;font-size:10.5pt;line-height:1.5;color:var(--mk-ink);break-inside:avoid}.mk-print-case b{color:var(--mk-deep)}.mk-pask{display:none!important}}
+.mk-pask{border:0;border-radius:14px;padding:20px;width:min(420px,calc(100vw - 32px));box-shadow:0 12px 40px rgba(0,0,0,.22);color:var(--mk-ink);font-family:"Noto Sans HK","PingFang HK","Microsoft JhengHei",system-ui,sans-serif}
+.mk-pask::backdrop{background:rgba(14,30,28,.45)}
+.mk-pask h2{margin:0 0 12px;font-size:18px;color:var(--mk-deep)}
+.mk-pask-btn{display:block;width:100%;text-align:left;margin:0 0 10px;padding:12px 14px;border:1px solid var(--mk-line);border-radius:10px;background:#fff;font:inherit;font-size:16px;font-weight:700;color:var(--mk-ink);cursor:pointer;min-height:44px}
+.mk-pask-btn small{display:block;margin-top:2px;font-size:13px;font-weight:400;color:var(--mk-muted)}
+.mk-pask-btn.on{border-color:var(--mk-brand);box-shadow:inset 0 0 0 1px var(--mk-brand);background:var(--mk-brand-soft)}
+.mk-pask-btn:hover{border-color:var(--mk-brand)}
+.mk-pask-x{display:block;margin:4px auto 0;padding:8px 16px;border:0;background:none;font:inherit;font-size:14px;color:var(--mk-muted);cursor:pointer;min-height:40px}
+/* ---- 要計／不用計一覽（2026 年 12 月，長生津指南長者試用後定）：社會福利工具講「邊啲計入息、邊啲計資產、邊啲唔使計」 ----
+   基本版 .mk-ct：上下兩段 .mk-ct-sec（資產、每月入息），每段左「要計」、右「不用計」（可加「可以扣除」一組）。對照版 .mk-ctx：兩個計劃並排，每項兩粒膠囊。
+   橙色＝要計、綠色＝不用計（喺呢度唔代表人壽）；一定有字同 icon，唔淨靠顏色。字刻意大（長者）。 */
+.mk-ct{margin:28px 0 4px;background:#fff;border:1px solid var(--mk-line);border-radius:18px;padding:24px}
+.mk-ct-h{font-size:26px;line-height:1.3;margin:0 0 6px;color:var(--mk-deep)}
+.mk-ct-sub{font-size:18px;line-height:1.6;color:var(--mk-ink);margin:0 0 16px}
+.mk-ct-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+.mk-ct-col{border-radius:14px;padding:0 20px 14px;border:2px solid}
+.mk-ct-col.yes{border-color:var(--mk-cat-2);background:#fff}
+.mk-ct-col.no{border-color:var(--mk-brand);background:var(--mk-brand-soft)}
+.mk-ct-head{display:flex;align-items:center;gap:10px;margin:0 -20px 4px;padding:12px 20px;font-size:24px;font-weight:900;color:#fff;border-radius:11px 11px 0 0}
+.mk-ct-col.yes .mk-ct-head{background:var(--mk-cat-2-ink)} .mk-ct-col.no .mk-ct-head{background:var(--mk-brand-ink)}
+.mk-ct-head i{font-size:24px}
+.mk-ct-grp{display:flex;align-items:center;gap:8px;font-size:19px;margin:16px 0 4px;color:var(--mk-cat-2-ink)}
+.mk-ct-col.no .mk-ct-grp{color:var(--mk-brand-ink)}
+/* 上下兩段（2026-12-21 用家）：每段一個主題（資產／每月入息），段內左「要計」右「不用計」，相關嘅嘢並排 */
+.mk-ct-sec{margin-top:20px}
+.mk-ct-sec+.mk-ct-sec{margin-top:28px;padding-top:22px;border-top:2px solid var(--mk-line)}
+.mk-ct-sec-h{display:flex;align-items:center;gap:10px;font-size:22px;line-height:1.35;margin:0 0 10px;color:var(--mk-deep)}
+.mk-ct-sec-h i{font-size:22px}
+.mk-ct-sec-h small{font-size:16px;font-weight:400;color:var(--mk-muted)}
+.mk-ct-col .mk-ct-none{padding:10px 0;font-size:17px;color:var(--mk-muted)}
+.mk-ct-col ul{list-style:none;margin:0;padding:0}
+.mk-ct-col li{padding:10px 0;border-top:1px solid var(--mk-line)}
+.mk-ct-col.no li{border-top-color:#CDEBDA}
+.mk-ct-col li:first-child{border-top:0}
+.mk-ct-col li b{display:block;font-size:19px;line-height:1.4;color:var(--mk-ink)}
+.mk-ct-col li span{display:block;font-size:17px;line-height:1.6;color:var(--mk-ink);margin-top:2px}
+.mk-ct-tag,.mk-ct-col li .mk-ct-tag{display:inline-block;vertical-align:2px;margin-left:6px;padding:1px 8px;border-radius:999px;font-size:13px;font-weight:700;line-height:1.5;background:#fff;color:var(--mk-deep);border:1px solid var(--mk-line);white-space:nowrap}
+.mk-ct-warn{margin:14px 0 0;padding:12px 16px;border-radius:12px;background:var(--mk-warn-soft);border-left:4px solid #D99A00;font-size:17px;line-height:1.6;color:var(--mk-ink)}
+.mk-ct-more{margin:16px 0 0;font-size:17px} .mk-ct-more a{font-weight:700}
+.mk-ct-jump{display:none;gap:10px;margin:0 0 14px}
+.mk-ct-jump a{flex:1;display:block;text-align:center;min-height:48px;padding:12px;border-radius:12px;font-size:18px;font-weight:700;text-decoration:none;border:2px solid var(--mk-deep);color:var(--mk-deep);background:#fff}
+.mk-ct-jump a.yes{color:var(--mk-cat-2-ink);border-color:var(--mk-cat-2);background:#fff}
+.mk-ct-jump a.no{color:var(--mk-brand-ink);border-color:var(--mk-brand);background:var(--mk-brand-soft)}
+.mk-ct-seg{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.mk-ct-seg button{min-height:44px;padding:8px 18px;border-radius:999px;border:2px solid var(--mk-line);background:#fff;color:var(--mk-ink);font:inherit;font-size:17px;font-weight:700;cursor:pointer}
+.mk-ct-seg button[aria-pressed="true"]{background:var(--mk-deep);border-color:var(--mk-deep);color:#fff}
+@media (max-width:860px){.mk-ct-jump{display:flex}.mk-ct-grid{grid-template-columns:1fr}}
+@media (max-width:680px){
+  .mk-ct{padding:18px 14px;margin-top:22px}
+  .mk-ct-h{font-size:23px} .mk-ct-sub{font-size:17px}
+  .mk-ct-col{padding:0 14px 10px} .mk-ct-head{margin:0 -14px 4px;padding:12px 14px;font-size:22px}
+  .mk-ct-col li b{font-size:18px} .mk-ct-col li span{font-size:16px}
+}
+/* 對照版：每行一項，右邊兩格（例如長生津｜公屋），每格一粒膠囊＋一句 */
+.mk-ctx-grp{display:flex;align-items:center;gap:8px;font-size:19px;margin:18px 0 6px;color:var(--mk-deep)}
+.mk-ctx-hd,.mk-ctx-row{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}
+.mk-ctx-hd{padding:8px 0;border-bottom:2px solid var(--mk-deep);font-size:17px;font-weight:900;color:var(--mk-deep)}
+.mk-ctx-row{padding:12px 0;border-bottom:1px solid var(--mk-line)}
+.mk-ctx-row>div:first-child b{display:block;font-size:19px;line-height:1.4;color:var(--mk-ink)}
+.mk-ctx-row>div:first-child span{display:block;font-size:16px;line-height:1.55;color:var(--mk-muted);margin-top:2px}
+.mk-ctx-c em{display:block;font-style:normal;font-size:16px;line-height:1.55;color:var(--mk-ink);margin-top:4px}
+.mk-ctx-c small{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;font-size:14px;font-weight:700;color:var(--mk-muted)} /* 闊畫面靠表頭，讀屏軟件照讀 */
+.mk-cp{display:inline-flex;align-items:center;gap:4px;padding:3px 12px;border-radius:999px;font-size:16px;font-weight:900;line-height:1.5;border:2px solid;white-space:nowrap}
+.mk-cp.yes{color:var(--mk-cat-2-ink);border-color:var(--mk-cat-2);background:#fff}
+.mk-cp.no{color:var(--mk-brand-ink);border-color:var(--mk-brand);background:var(--mk-brand-soft)}
+.mk-cp.part{color:#5A4300;border-color:#D99A00;background:var(--mk-warn-soft)}
+.mk-cp.bad{color:#fff;border-color:var(--mk-danger);background:var(--mk-danger)}
+.mk-cp.na{color:var(--mk-muted);border-color:var(--mk-line);background:#fff}
+@media (max-width:680px){
+  .mk-ctx-hd{display:none}
+  .mk-ctx-row{grid-template-columns:1fr 1fr;gap:8px 12px}
+  .mk-ctx-row>div:first-child{grid-column:1/-1}
+  .mk-ctx-c small{position:static;width:auto;height:auto;overflow:visible;clip:auto;display:block}
+}
+@media print{
+  .mk-ct{border:0;padding:0;margin:10px 0 0}
+  .mk-ct-h{font-size:15pt} .mk-ct-sub{font-size:10pt;margin-bottom:8px}
+  .mk-ct-grid{grid-template-columns:1fr 1fr!important;gap:10px}
+  .mk-ct-head{font-size:13pt;padding:6px 12px;margin-bottom:0}
+  .mk-ct-grp,.mk-ctx-grp{font-size:11pt;margin:8px 0 2px}
+  .mk-ct-sec{margin-top:8px;break-inside:auto} .mk-ct-sec+.mk-ct-sec{padding-top:6px;margin-top:8px} .mk-ct-sec-h{font-size:12pt;margin:0 0 4px}
+  .mk-ct-col li{padding:2px 0;break-inside:avoid}
+  .mk-ct-col li b,.mk-ctx-row>div:first-child b{font-size:10pt;line-height:1.3} .mk-ct-col li span,.mk-ctx-row>div:first-child span,.mk-ctx-c em{font-size:9pt;line-height:1.35;margin-top:0}
+  .mk-ct-tag{font-size:8pt}
+  .mk-ct-warn{font-size:9pt;padding:6px 10px}
+  .mk-ctx-hd{display:grid!important;font-size:10pt;padding:3px 0}
+  .mk-ctx-row{grid-template-columns:1.1fr 1fr 1fr!important;padding:4px 0;break-inside:avoid}
+  .mk-ctx-row>div:first-child{grid-column:auto!important}
+  .mk-cp{font-size:9pt;padding:0 6px;border-width:1px}
+  .mk-ct-jump,.mk-ct-seg,.mk-ct-more{display:none!important}
+}
+/* ---- 指南數字點樣講（2026-12-22，公屋、長生津指南）：章節頭 .mk-chap、你的情況 .mk-you、完整表 .mk-full、倍數金額 .mk-x ---- */
+/* 章節頭：全闊淺色帶＋左邊章節色條＋大編號膠囊。用法：<div class="sec-head mk-chap"><div class="sec-no">01 資格</div><div><h2>…</h2><p class="mk-chap-q">…？</p><p>…</p></div></div>
+   顏色跟章節（--c／--c-ink／--c-soft，冇就用深青綠） */
+.mk-chap{display:grid!important;grid-template-columns:auto minmax(0,1fr)!important;gap:8px 20px!important;align-items:start;background:var(--c-soft,var(--mk-bg));border-left:8px solid var(--c,var(--mk-deep));border-radius:14px;padding:20px 24px;margin:0 0 28px!important}
+.mk-chap>.sec-no,.mk-chap .mk-chap-no{display:inline-block;margin:4px 0 0!important;padding:6px 14px!important;border:2px solid var(--c,var(--mk-deep))!important;border-radius:999px!important;background:#fff!important;color:var(--c-ink,var(--mk-deep))!important;font-size:16px!important;font-weight:900!important;letter-spacing:0!important;white-space:nowrap;line-height:1.3}
+.mk-chap h2{margin:0;color:var(--mk-deep);font-size:clamp(26px,3.2vw,34px);line-height:1.25}
+.mk-chap .mk-chap-q{margin:8px 0 0!important;font-size:18px!important;font-weight:700;color:var(--c-ink,var(--mk-deep))!important;max-width:none!important}
+.mk-chap p{color:var(--mk-ink)!important}
+@media (max-width:680px){.mk-chap{grid-template-columns:1fr!important;padding:16px 16px 16px 18px;border-left-width:6px}.mk-chap h2{font-size:24px}.mk-chap .mk-chap-q{font-size:17px!important}}
+@media print{.mk-chap{padding:6px 10px;margin:0 0 8px!important;border-left-width:4px}.mk-chap>.sec-no{font-size:9pt!important;padding:1px 8px!important}.mk-chap .mk-chap-q{font-size:10pt!important;margin-top:2px!important}}
+/* 你的情況：按頁頂揀咗嘅類別／人數，顯示「你」嘅數字；一定寫明係咩情況同「改情況」連結 */
+.mk-you{background:#fff;border:2px solid var(--mk-brand);border-radius:14px;padding:16px 20px;margin:0 0 16px}
+.mk-you-k{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;font-size:16px;color:var(--mk-ink);margin:0 0 10px}
+.mk-you-k b{color:var(--mk-brand-ink);font-size:17px}
+.mk-you-k a{font-size:15px;font-weight:700;margin-left:auto}
+.mk-you-v{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px 16px}
+.mk-you-v>div{border-top:1px solid var(--mk-line);padding-top:8px}
+.mk-you-v span{display:block;font-size:15px;color:var(--mk-muted);line-height:1.4}
+.mk-you-v b{display:block;font-family:var(--mk-num,"Barlow","Noto Sans HK",system-ui,sans-serif);font-size:28px;line-height:1.2;color:var(--mk-deep)}
+.mk-you-v small{display:block;font-size:14px;color:var(--mk-muted);margin-top:2px}
+/* 頁頂揀情況嘅掣（冇現成揀法嘅指南用） */
+.mk-you-pick{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:0 0 14px}
+.mk-you-pick>span{font-size:16px;font-weight:700;color:var(--mk-deep)}
+.mk-you-pick button{min-height:44px;padding:8px 18px;border-radius:999px;border:2px solid var(--mk-line);background:#fff;color:var(--mk-ink);font:inherit;font-size:16px;font-weight:700;cursor:pointer}
+.mk-you-pick button[aria-pressed="true"]{background:var(--mk-brand-ink);border-color:var(--mk-brand-ink);color:#fff}
+/* 完整表：預設摺埋；你嗰行亮起 */
+.mk-full{margin:12px 0 0}
+.mk-full>summary{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px;border-radius:999px;border:2px solid var(--mk-deep);color:var(--mk-deep);font-size:16px;font-weight:700;cursor:pointer;list-style:none}
+.mk-full>summary::-webkit-details-marker{display:none}
+.mk-full>summary::after{content:"▾";font-size:14px}
+.mk-full[open]>summary::after{content:"▴"}
+.mk-full[open]>summary{margin-bottom:12px}
+tr.mk-you-row>td{background:var(--mk-brand-soft)!important;font-weight:700;color:var(--mk-ink)}
+tr.mk-you-row>td:first-child{box-shadow:inset 4px 0 0 var(--mk-brand)}
+.mk-you-tag{display:inline-block;margin-left:6px;padding:0 8px;border-radius:999px;background:var(--mk-brand-ink);color:#fff;font-size:12px;font-weight:700;line-height:1.6;vertical-align:1px;white-space:nowrap}
+/* 倍數旁邊嘅金額 */
+.mk-x{display:inline-block;margin-left:4px;font-weight:700;color:var(--mk-brand-ink);white-space:nowrap}
+@media print{.mk-full::details-content{content-visibility:visible;display:block}.mk-full>summary,.mk-you-k a,.mk-you-pick{display:none!important}.mk-you{border-width:1px;padding:6px 10px}.mk-you-v b{font-size:14pt}}
+/* ---- 排版（2026 年 12 月）：唔好有孤字、數字同單位唔拆開（數字同單位嘅不換行空格由 snippets.html 第 10 段「排版」script 處理）---- */
+/* 標題、細標籤：摺行時兩行差唔多長，唔會得一隻字跌落去 */
+h1,h2,h3,h4,h5,figcaption,.mk-kpi-t,.mk-kpi-s,.mk-lead,.lead,.mk-balance{text-wrap:balance}
+/* 表格格、列表、標籤（通常得一兩行）：一樣平均分行；新版 Chrome／Safari 支援，舊機照舊顯示 */
+li,dd,dt,td,th,summary,label,button{text-wrap:balance}
+/* 長段落：避免最後一行得一兩隻字（短段落由「排版」script 加 .mk-balance） */
+p,blockquote{text-wrap:pretty}
+/* 分頁掣、評級膠囊唔摺行；.mk-nb 包住一段唔想拆開嘅字（例如「HD274A（2026 年 3 月）」） */
+.mk-tab,.mk-rate,.mk-nb{white-space:nowrap}
+/* ===== MKPA 統一標準 完 ===== */
+/* 平板同手機：導覽落第二行（跟 MKPA 標準頁頭） */
+@media (max-width:1023px){.bar .brand{flex:1;min-width:0}}
+/* ===== 章節顏色（長篇指南＝第三級）：每個章節按 1→8 次序一隻色，只用喺章節編號標籤、導覽色點同選中導覽掣；
+   章節底色唔用分類色，用白色同淺灰白交替分隔 ===== */
+.c0{--c:var(--mk-brand);--c-ink:var(--mk-brand-ink);--c-soft:var(--mk-brand-soft)}
+.c1{--c:var(--mk-cat-1);--c-ink:var(--mk-cat-1-ink);--c-soft:var(--mk-cat-1-soft)}
+.c2{--c:var(--mk-cat-2);--c-ink:var(--mk-cat-2-ink);--c-soft:var(--mk-cat-2-soft)}
+.c3{--c:var(--mk-cat-3);--c-ink:var(--mk-cat-3-ink);--c-soft:var(--mk-cat-3-soft)}
+.c4{--c:var(--mk-cat-4);--c-ink:var(--mk-cat-4-ink);--c-soft:var(--mk-cat-4-soft)}
+.c5{--c:var(--mk-cat-5);--c-ink:var(--mk-cat-5-ink);--c-soft:var(--mk-cat-5-soft)}
+.c6{--c:var(--mk-cat-6);--c-ink:var(--mk-cat-6-ink);--c-soft:var(--mk-cat-6-soft)}
+.c7{--c:var(--mk-cat-7);--c-ink:var(--mk-cat-7-ink);--c-soft:var(--mk-cat-7-soft)}
+.c8{--c:var(--mk-cat-8);--c-ink:var(--mk-cat-8-ink);--c-soft:var(--mk-cat-8-soft)}
+section.ph{margin-top:0;padding:56px 0 60px}
+section.ph:nth-of-type(odd){background:#fff;box-shadow:0 0 0 100vmax #fff;clip-path:inset(0 -100vmax)}
+section.ph .sec-no{background:var(--c-ink);color:#fff}
+section:not(.ph) + section.ph{margin-top:56px}
+section.ph + section:not(.ph){padding-top:72px}
+@media print{section.ph,section.ph:nth-of-type(odd){background:none;box-shadow:none;clip-path:none;padding:0;margin:0}section.ph .sec-no{background:var(--accent-soft);color:var(--accent)}}
+
+
+/* ===== 2026-11 微調：長篇指南第三級用色——分類色只留喺章節編號、導覽；卡片、流程圖、情況卡用宏利綠；嚴重程度用警示琥珀／紅 ===== */
+.stats .stat:nth-child(n){--c:var(--mk-brand)}
+.card.top{--tc:var(--mk-brand)!important}
+.tag[class*="c-"]{background:var(--mk-brand-soft);color:var(--mk-brand-ink)}
+.pcard{--sc:var(--mk-brand-ink)!important;--sc-soft:var(--mk-brand-soft)!important}
+.pcard:before{display:none}
+.pcard:hover{background:var(--mk-bg)}
+.jstep.pa{--jc:var(--mk-brand-ink)!important} .jstep.pb{--jc:var(--mk-brand)!important} .jstep.pc{--jc:var(--mk-deep)!important}
+.jstep.pb .jdot{background:var(--mk-brand-fill)!important;border-color:var(--mk-brand-fill)!important} /* 白字要夠 4.5:1（2026-12 Impeccable 評審）*/
+.phases div:first-child{border-color:var(--mk-brand-line)!important;color:var(--mk-brand-ink)!important}
+.phases div:nth-child(2){border-color:var(--mk-brand)!important;color:var(--mk-brand-ink)!important}
+.phases div:last-child{border-color:var(--mk-deep)!important;color:var(--mk-deep)!important}
+.rt-row .when{border-left:0!important}
+.contact>div{--cc:var(--mk-brand)!important}
+.hd-a{background:var(--mk-brand-ink)!important} .hd-b{background:var(--mk-deep)!important}
+.ftag,.ftag.f2,.ftag.f3{background:var(--mk-brand-soft)!important;color:var(--mk-brand-ink)!important}
+.tip{border-left:0!important;padding-left:0!important}
+.rung .lv{border-left:0!important}
+.l1{background:var(--mk-brand-soft)!important;color:var(--mk-brand-ink)!important}
+.l2{background:var(--mk-warn-soft)!important;color:var(--mk-warn)!important}
+.l3{background:#FBE8C4!important;color:var(--mk-warn)!important}
+.l4{background:var(--mk-danger-soft)!important;color:var(--mk-danger)!important}
+.l5{background:var(--mk-danger)!important;color:#fff!important}
+.contact .v a{color:inherit;text-decoration:none}
+/* 手機：闊表格按家庭人數顯示 */
+.cnt-pick{display:none}
+@media (max-width:680px){
+  .cnt-pick{display:flex;align-items:center;gap:10px;margin:0 0 10px;font-size:15px;font-weight:600;color:var(--ink)}
+  .cnt-pick select{height:42px;border:1px solid var(--mk-line);border-radius:10px;padding:0 12px;font:inherit;font-size:16px;font-weight:500;background:#fff;color:var(--ink)}
+  .cnt-pick select:focus{outline:none;border-color:var(--mk-brand)}
+  table.bycount thead{display:none}
+  table.bycount,table.bycount tbody{display:block;width:auto}
+  table.bycount tr{display:none;padding:12px 16px;border-bottom:1px solid var(--line)}
+  table.bycount tr:last-child{border-bottom:0}
+  table.bycount.all tr,table.bycount tr.sel{display:block}
+  table.bycount td{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border:0!important;padding:4px 0!important;text-align:right;white-space:normal;background:none!important}
+  table.bycount td:first-child{font-weight:700;font-size:16px;color:var(--ink);padding-bottom:6px!important}
+  table.bycount td:not(:first-child)::before{content:attr(data-label);color:var(--muted);font-size:13.5px;font-weight:500;text-align:left;margin-right:auto}
+  table.bycount td:not(:first-child){justify-content:flex-end!important;gap:6px!important}
+  /* 按你的情況閱讀：手機兩欄細卡 */
+  .persona{grid-template-columns:1fr 1fr!important;gap:8px;border:0!important;background:none!important;overflow:visible!important}
+  .persona>.pcard.pcard:nth-child(n){border:1px solid var(--line)!important;border-radius:12px;padding:12px 14px;background:var(--card)}
+  .persona .pcard p{display:none}
+  .persona .pcard h3{font-size:15.5px;margin-top:6px}
+  .persona .pcard .go{display:block;margin-top:6px;font-size:13px}
+}
+@media print{.cnt-pick{display:none!important}}
+
+/* ===== 2026-11：申報要求切換、常見問題篩選 ===== */
+.view-pick,.faq-pick{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 18px}
+.view-k{font-size:14px;font-weight:600;color:var(--muted)}
+.view-pick button,.faq-pick button{min-height:38px;padding:0 16px;border-radius:999px;border:1px solid var(--mk-line);background:#fff;color:var(--ink2);font:inherit;font-size:14.5px;font-weight:500;cursor:pointer}
+.view-pick button:hover,.faq-pick button:hover{border-color:var(--mk-brand)}
+.view-pick button.on,.faq-pick button.on{background:var(--mk-brand-ink);border-color:var(--mk-brand-ink);color:#fff;font-weight:600}
+.faq-pick small{font-family:var(--mk-num,inherit);opacity:.85;margin-left:4px}
+.faq-pick button.on small{opacity:1}
+@media screen{
+  #declare[data-view="app"] [data-for="ten"],#declare[data-view="ten"] [data-for="app"]{display:none!important}
+  #declare[data-view="app"] table.dual tr>*:nth-child(3),#declare[data-view="ten"] table.dual tr>*:nth-child(2){display:none!important}
+  #declare:not([data-view="all"]) table.dual th{width:auto}
+  #declare:not([data-view="all"]) table.dual th:first-child{width:24%}
+  .faq details.hide{display:none}
+}
+#declare[data-view="all"] .app-only-note{color:var(--muted);font-size:14px}
+
+@media (max-width:420px){.stat,.stat+.stat{padding-left:16px;padding-right:16px}.stat .v{font-size:23px}} /* 手機：長數字（例如 $2,590,000）唔好撐出卡片 */
+/* ===== 2026-12：速查（申請公屋最常問的三件事）、兩條路分隔 ===== */
+.quick{padding-top:48px}
+.q-pick{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:flex-end;margin:0 0 16px}
+.q-types{display:flex;flex-wrap:wrap;gap:8px}
+.q-types button{display:flex;flex-direction:column;align-items:flex-start;gap:1px;min-height:52px;padding:8px 14px;border:1px solid var(--mk-line);border-radius:12px;background:#fff;color:var(--mk-ink);font:inherit;font-size:15px;font-weight:600;line-height:1.35;cursor:pointer;text-align:left}
+.q-types button small{font-size:12.5px;font-weight:500;color:var(--mk-muted)}
+.q-types button:hover{border-color:var(--mk-brand)}
+.q-types button[aria-pressed="true"]{background:var(--mk-brand-ink);border-color:var(--mk-brand-ink);color:#fff}
+.q-types button[aria-pressed="true"] small{color:#E6F6EE}
+.q-n{min-width:150px}
+.q-n1{height:46px;display:flex;align-items:center;font-size:17px;font-weight:600;color:var(--mk-ink)}
+.q-n1[hidden]{display:none}
+.q-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.q-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.q-card h3{display:flex;align-items:center;font-size:18px;color:var(--mk-deep)}
+.q-card h3 [class^="mk-ic-"]{color:var(--mk-brand-ink);width:22px;height:22px;margin-right:8px}
+.q-big{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.q-big.one{grid-template-columns:1fr}
+.q-big>div{background:var(--mk-bg);border-radius:12px;padding:12px 14px;min-width:0}
+.q-k{display:block;font-size:13px;color:var(--mk-muted);font-weight:500}
+.q-big b{display:block;font-family:var(--mk-num);font-size:28px;font-weight:700;color:var(--mk-ink);letter-spacing:-.01em;margin-top:2px;line-height:1.2}
+.q-big b small{font-size:16px;font-weight:600;margin-left:3px}
+.q-note{margin:0;font-size:15px;color:var(--ink2);line-height:1.6}
+.q-src{margin:0;font-size:13px;color:var(--mk-muted);line-height:1.55}
+.q-note:empty{display:none}
+.q-more{font-size:14px;font-weight:600;color:var(--mk-brand-ink)}
+.q-btn{align-self:flex-start;margin-top:auto;min-height:44px;padding:0 18px;border-radius:10px;border:0;background:var(--mk-brand-fill);color:#fff;font:inherit;font-size:15px;font-weight:700;cursor:pointer}
+.q-btn:hover{background:var(--mk-brand-ink)}
+.q-link{margin-top:auto;font-weight:700;color:var(--mk-brand-ink);font-size:15px}
+.q-seg{display:flex;gap:6px}
+.q-seg button{min-height:40px;padding:0 18px;border-radius:999px;border:1px solid var(--mk-line);background:#fff;font:inherit;font-size:15px;cursor:pointer;color:var(--ink2)}
+.q-seg button:hover{border-color:var(--mk-brand)}
+.q-seg button[aria-pressed="true"]{background:var(--mk-brand-ink);border-color:var(--mk-brand-ink);color:#fff;font-weight:600}
+.q-list{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px}
+.q-list[hidden]{display:none}
+.q-col h4{font-size:14px;margin:0 0 4px;color:var(--mk-brand-ink)}
+.q-col.no h4{color:var(--mk-muted)}
+.q-col ul{margin:0;padding-left:18px;font-size:14.5px;color:var(--ink2);line-height:1.55}
+.q-col li{margin:3px 0}
+.q-warn{grid-column:1/-1;margin:0;font-size:14px;color:var(--mk-danger);font-weight:600;line-height:1.55}
+.q-when{grid-column:1/-1;margin:0;font-size:13.5px;color:var(--mk-muted)}
+.q-paths{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.q-path{display:block;padding:16px 20px;border-radius:14px;border:1px solid var(--mk-brand-line);background:var(--mk-brand-soft);color:var(--mk-ink);text-decoration:none!important}
+.q-path:hover{border-color:var(--mk-brand)}
+.q-path b{display:block;font-size:17px;color:var(--mk-deep)}
+.q-path b::after{content:" →"}
+.q-path span{font-size:14px;color:var(--ink2)}
+.path-band{margin:72px 0 0;padding:16px 0 4px;border-top:3px solid var(--mk-deep);display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;scroll-margin-top:110px}
+.path-k{font-size:13px;font-weight:700;color:#fff;background:var(--mk-deep);padding:2px 10px;border-radius:6px}
+.path-band b{font-size:24px;color:var(--mk-deep)}
+.path-band small{flex-basis:100%;font-size:14px;color:var(--mk-muted)}
+.path-band small a{font-weight:700;color:var(--mk-brand-ink);white-space:nowrap}
+.path-band + section{margin-top:8px!important;padding-top:24px!important}
+details.more{margin-top:6px;padding:0;border-top:0}
+details.more>summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0;margin:0;font-size:15px;font-weight:700;color:var(--mk-brand-ink)}
+details.more>summary::-webkit-details-marker{display:none}
+details.more>summary::after{content:"";position:static;transition:none;width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin-top:-4px}
+details.more[open]>summary::after{transform:rotate(-135deg);margin-top:4px}
+details.more>ul{margin-top:6px}
+details.more .m-o,details.more[open] .m-c{display:none}
+details.more[open] .m-o{display:inline}
+.q-tool{margin:14px 0 0}
+.q-tool a{font-weight:700;color:var(--mk-brand-ink)}
+@media (max-width:1023px){.q-grid{grid-template-columns:1fr 1fr}.q-grid .q-card:last-child{grid-column:1/-1}}
+@media (max-width:680px){
+  /* 手機：頁頭簡介縮短，令「速查」第一屏已經見到 */
+  .hero{padding-top:24px!important;padding-bottom:8px!important}
+  .hero .meta-row{display:block;margin-top:10px;font-size:13px;line-height:1.6}
+  .hero .meta-row span{display:inline}
+  .hero .meta-row span:before{display:none}
+  .hero .meta-row span+span:before{content:"・";display:inline;background:none;width:auto;height:auto;margin:0 2px;vertical-align:0}
+  .quick{padding-top:20px}
+  .q-types{display:grid;grid-template-columns:1fr 1fr;width:100%}
+  .q-types button:last-child{grid-column:1/-1}
+  .q-n{width:100%}
+  .q-grid{grid-template-columns:1fr}
+  .q-card{padding:18px}
+  .q-big b{font-size:24px}
+  .q-list{grid-template-columns:1fr}
+  .q-paths{grid-template-columns:1fr}
+  .path-band{margin-top:56px}
+  .path-band b{font-size:21px}
+}
+@media print{
+  .q-pick,.q-btn,.q-seg,.q-paths,.q-link,.q-more,.q-tool{display:none!important}
+  .q-list[hidden]{display:grid!important}
+  .q-list{margin-top:4px}
+  main>section.quick{break-before:avoid!important;padding-top:14px!important}
+  .q-grid{grid-template-columns:1fr 1fr!important;gap:8px}
+  .q-grid .q-card:last-child{grid-column:1/-1!important;display:grid;grid-template-columns:1fr 1fr;column-gap:16px;align-items:start}
+  .q-grid .q-card:last-child h3{grid-column:1/-1}
+  .q-card{padding:12px;gap:6px;break-inside:avoid}
+  .q-big b{font-size:20px}
+  .q-list{gap:2px 12px}
+  .q-list[data-k=inc]::before,.q-list[data-k=ast]::before{grid-column:1/-1;font-weight:700;font-size:13px;color:var(--mk-deep)}
+  .q-list[data-k=inc]::before{content:"入息"}
+  .q-list[data-k=ast]::before{content:"資產"}
+  .q-col ul,.q-note,.q-warn{font-size:12px;line-height:1.45}
+  .q-col li{margin:1px 0}
+  main>section#journey{padding-top:20px!important}
+  .path-band{margin:0;padding-top:0;break-before:page;break-after:avoid}
+  main>.path-band + section{break-before:avoid!important;padding-top:10px!important}
+  details.more>ul{display:block}
+  details.more>summary{display:none}
+}
+
+
+/* 按客人情況列印（標準 mkPrintAsk）：只印速查、計算結果同下一步 */
+.print-mine{display:none}
+@media print{
+  .print-mine:not(:empty){display:block;margin:14px 0 0;break-inside:auto}
+  .print-mine h3{font-size:13pt;color:var(--mk-deep);margin:12px 0 6px}
+  .pr-res{border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:0 0 10px;break-inside:avoid}
+  .pr-in{display:grid;grid-template-columns:1fr 1fr;gap:2px 16px;margin:0 0 8px;font-size:10pt}
+  .pr-in div{display:flex;justify-content:space-between;gap:8px;border-bottom:1px dotted #d5dbd9;padding:2px 0}
+  .pr-in dt{color:var(--mk-muted)}.pr-in dd{margin:0;font-weight:700;text-align:right}
+  .pr-res .result{display:block!important;margin:0;border:0;padding:0;background:none}
+  .print-next p{font-size:10.5pt;margin:4px 0}
+  body.mk-print-only main>*:not(#printCase):not(#quick):not(.print-mine){display:none!important}
+  body.mk-print-only main>section.quick{padding-top:0!important}
+  body.mk-print-only footer .src,body.mk-print-only footer .disc-long{display:none!important}
+}
+.counts-jump{font-size:17px;margin:24px 0 0}
+/* 速查：「要計／不用計」改為下面全闊一覽（#counts，標準 .mk-ct），上面兩張卡 */
+.q-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:1023px){.q-grid .q-card:last-child{grid-column:auto}}
+@media (max-width:680px){.q-grid{grid-template-columns:1fr}}
+@media print{.q-grid .q-card:last-child{grid-column:auto!important;display:flex!important}
+  body.mk-print-only #counts .mk-ct-col li{padding:1px 0}
+  body.mk-print-only #counts .mk-ct-col li b{font-size:9pt;display:inline} body.mk-print-only #counts .mk-ct-col li span{font-size:8.5pt;display:inline;margin-left:4px}
+  body.mk-print-only #counts .mk-ct-col li .mk-ct-tag{font-size:7.5pt}
+  body.mk-print-only #counts .mk-ct-sub{font-size:9pt}}
+
+/* ===== 居屋全程指南：自己嘅樣式（2026-12）===== */
+.hero{padding-bottom:36px}
+.hero-go{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;margin:22px 0 0}
+.hero-go .q-btn{display:inline-flex;align-items:center;text-decoration:none!important;margin:0}
+.hero-link{font-weight:700;color:var(--mk-brand-ink);display:inline-flex;align-items:center;min-height:44px}
+.q-card .q-more{display:inline-flex;align-items:center;min-height:44px;align-self:flex-start}
+.sale-now{margin:24px 0 0;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 20px;max-width:980px}
+.sale-h{margin:0 0 12px;display:flex;flex-wrap:wrap;gap:2px 12px;align-items:baseline}
+.sale-h b{font-size:18px;color:var(--mk-deep)}
+.sale-h span{font-size:15px;color:var(--ink2)}
+.sale-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.sale-steps li{border-radius:12px;padding:10px 12px;background:var(--mk-bg);border-top:4px solid var(--line2);min-width:0}
+.sale-steps li.done{border-top-color:var(--mk-brand)}
+.sale-steps li.now{border-top-color:var(--mk-deep);background:var(--mk-brand-soft)}
+.sale-steps li.next{border-top-color:var(--mk-warn)}
+.sale-steps .sk{display:block;font-size:13px;color:var(--mk-muted);font-weight:600}
+.sale-steps b{display:block;font-size:16px;color:var(--mk-ink);line-height:1.35;margin-top:2px}
+.sale-steps small{display:block;font-size:13px;color:var(--ink2);margin-top:2px;line-height:1.4}
+@media (max-width:680px){.sale-steps{grid-template-columns:1fr 1fr}.sale-now{padding:14px}.hero-go{margin-top:16px}}
+
+.q-flags{display:flex;flex-wrap:wrap;gap:8px}
+.q-flags .chk{margin:0;min-height:46px;align-items:center}
+.q-flags .chk[hidden]{display:none}
+.q-grid.q3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:1023px){.q-grid.q3{grid-template-columns:1fr 1fr}.q-grid.q3 .q-card:last-child{grid-column:1/-1}}
+@media (max-width:680px){.q-grid.q3{grid-template-columns:1fr}.q-grid.q3 .q-card:last-child{grid-column:auto}.q-types{grid-template-columns:1fr 1fr 1fr!important}.q-types button:last-child{grid-column:auto!important}.q-types button{padding:8px 10px}}
+@media (max-width:400px){.q-types{grid-template-columns:1fr!important}}
+.q-grid.q3 .q-big b{font-size:clamp(21px,2.1vw,28px)}
+.q-card a.q-btn{display:inline-flex;align-items:center;text-decoration:none!important}
+.q-big b.txt{font-family:var(--mk-sans);font-size:20px;line-height:1.35}
+.mk-ct-src{font-size:14px;color:var(--mk-muted);margin:10px 0 0}
+
+.steps h4{font-size:18px;padding-top:5px;margin:0}
+.steps.sm>li{padding-bottom:20px}
+.flow + .flow{margin-top:8px}
+.flow .mk-you-tag{margin-left:10px;vertical-align:3px}
+.flow .mk-you-tag[hidden]{display:none}
+.flow.other h3.block{color:var(--mk-muted)}
+.flow.other .card{background:var(--mk-bg)}
+
+table.cmp th small,table.lim th small{display:block;font-weight:500;font-size:13px}
+table.cmp th{width:auto!important}
+table.cmp td:first-child,table.cmp th:first-child{width:15%!important}
+table.cmp{min-width:900px}
+table.cmp .you-col{background:var(--mk-brand-soft)!important}
+table.cmp thead th.you-col{background:var(--mk-brand-ink)!important;color:#fff!important}
+table.cmp thead th.you-col small{color:#E6F6EE}
+table.quota th:first-child,table.quota td:first-child{width:20%}
+table.quota th{width:auto}
+table.lim td,table.lim th{text-align:left}
+@media (max-width:680px){
+  table.cmp thead,table.quota thead{display:none}
+  table.cmp{min-width:0}
+  table.cmp,table.cmp tbody,table.cmp tr,table.cmp td,table.quota,table.quota tbody,table.quota tr,table.quota td{display:block;width:auto!important}
+  table.cmp tr,table.quota tr{padding:10px 14px;border-bottom:1px solid var(--line)}
+  table.cmp td,table.quota td{border:0!important;padding:3px 0!important}
+  table.cmp td:first-child,table.quota td:first-child{font-size:16px;padding-bottom:6px!important}
+  table.cmp td:not(:first-child)::before,table.quota td:not(:first-child)::before{content:attr(data-label);display:block;font-size:13px;font-weight:600;color:var(--mk-muted)}
+  table.cmp td,table.quota td{background:none!important}
+  table.cmp td:first-child::before,table.quota td:first-child::before{display:none!important}
+  table.cmp td.you-col{background:var(--mk-brand-soft)!important;border-radius:8px;padding:6px 8px!important;margin:2px 0}
+}
+
+.rs-line{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+.rs-seg{padding:16px 18px;background:#fff;border-top:6px solid var(--mk-brand-line)}
+.rs-seg+.rs-seg{border-left:1px solid var(--line)}
+.rs-seg.s2{border-top-color:var(--mk-brand)}
+.rs-seg.s3{border-top-color:var(--mk-deep)}
+.rs-y{display:inline-block;font-family:var(--mk-num);font-weight:700;font-size:15px;color:#fff;background:var(--mk-deep);padding:2px 10px;border-radius:999px;margin-bottom:8px}
+.rs-seg.s1 .rs-y{background:var(--mk-brand-ink)}.rs-seg.s2 .rs-y{background:var(--mk-brand-fill)}
+.rs-seg>b{display:block;font-size:17px;color:var(--mk-deep)}
+.rs-seg p{margin:6px 0 0;font-size:15px;color:var(--ink2)}
+@media (max-width:680px){.rs-line{grid-template-columns:1fr}.rs-seg+.rs-seg{border-left:0;border-top-width:6px}}
+
+.contact .v.sm{font-family:var(--mk-sans);font-size:17px;margin-top:9px;line-height:1.45}
+@media (max-width:900px){.contact{grid-template-columns:1fr}.contact>div{border-left:0;border-top:1px solid var(--line)}.contact>div:first-child{border-top:0}}
+
+/* 計算機結果 */
+.form.calc{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:900px){.form.calc{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.form.calc{grid-template-columns:1fr}}
+#m_res .mk-kpis{margin-top:4px}
+#m_res .mk-kpi{--c:var(--mk-brand)}
+@media (max-width:480px){#m_res .mk-kpi-v{font-size:21px}}
+#m_res .mk-limit{margin-top:10px}
+.res-h{font-size:15px;font-weight:700;color:var(--mk-deep);margin:14px 0 4px}
+.res-notes{margin:10px 0 0;padding-left:18px;font-size:15px;color:var(--ink2)}
+.res-notes li{margin:4px 0}
+.result.r-info{border-left-color:var(--mk-brand);background:#fff}
+@media print{
+  .hero-go,.q-flags{display:none!important}
+  .sale-now{border:1px solid #ccc;padding:8px 10px}
+  .rs-line{break-inside:avoid}
+  body.mk-print-only main>*:not(#printCase):not(#quick):not(.print-mine){display:none!important}
+  body.mk-print-only #counts .mk-ct-col li b{font-size:9pt;display:inline} body.mk-print-only #counts .mk-ct-col li span{font-size:8.5pt;display:inline;margin-left:4px}
+}
+
+.grid2>*,.grid3>*{min-width:0}
+i.nb{font-style:normal;white-space:nowrap}
+.print-mine h3{break-after:avoid}
+.mk-you-o{margin:10px 0 0;font-size:14px;color:var(--mk-muted)}
+</style>
+</head>
+<body>
+<div class="mk-print-head"><b>MKPA · 居屋全程指南</b><span>列印日期：<span class="mk-print-date"></span></span></div>
+
+<header class="bar mk-header">
+  <div class="wrap mk-bar">
+    <div class="brand"><img class="mk-logo logo" src="favicon.svg" alt="" width="24" height="24"><span class="mk-name">居屋全程指南<small class="mk-sub">綠表、白表、白居二由申請到上樓</small></span></div>
+    <nav class="nav mk-tabs" id="nav" aria-label="章節">
+      <a href="#quick" class="mk-tab c0">速查</a>
+      <a href="#eligibility" class="mk-tab mk-cat-1 c1">申請資格</a>
+      <a href="#compare" class="mk-tab mk-cat-2 c2">有甚麼分別</a>
+      <a href="#ballot" class="mk-tab mk-cat-3 c3">一表三抽</a>
+      <a href="#process" class="mk-tab mk-cat-4 c4">申請流程</a>
+      <a href="#money" class="mk-tab mk-cat-5 c5">首期月供</a>
+      <a href="#after" class="mk-tab mk-cat-6 c6">買了之後</a>
+      <a href="#faq" class="mk-tab mk-cat-7 c7">常見問題</a>
+      <a href="#contact" class="mk-tab mk-cat-8 c8">查詢</a>
+    </nav>
+    <div class="tools">
+      <button type="button" class="mk-share-btn" onclick="shareThis()">分享<span class="mk-long">呢個方案</span></button>
+      <button type="button" class="mk-print-btn" onclick="hosPrint()">列印<span class="mk-long"> / 存 PDF</span></button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+<div class="mk-print-case" id="printCase"></div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="kicker">居者有其屋 ・ <span data-k="saleName"></span></div>
+  <h1>居屋全程指南</h1>
+  <p class="lead">綠表、白表、白居二怎樣申請、攪珠、揀樓、上會，買了之後幾時可以賣。先選你屬哪一類，全頁數字會跟你的情況顯示。</p>
+  <div class="hero-go mk-no-print"><a class="q-btn" href="#money">計一計首期和月供 ↓</a><a class="hero-link" href="#quick">先看我屬哪一類 ↓</a></div>
+  <div class="sale-now" aria-label="今期時間表">
+    <p class="sale-h"><b>今期（<span data-k="saleName"></span>）已截止申請</b><span>下一期日期未公布，請留意房委會公布。</span></p>
+    <ol class="sale-steps">
+      <li class="done"><span class="sk">接受申請</span><b data-k="applyRange"></b><small>已截止</small></li>
+      <li class="done"><span class="sk">攪珠</span><b data-k="ballot"></b><small>已完成</small></li>
+      <li class="now"><span class="sk">居屋揀樓</span><b data-k="selHOS"></b><small>按次序分批邀請</small></li>
+      <li class="next"><span class="sk">下一期</span><b>未公布</b><small data-k="nextHint"></small></li>
+    </ol>
+  </div>
+  <div class="meta-row"><span>資料整理：2026 年 12 月</span><span data-k="metaApply"></span><span>非官方整理，以房委會公布為準</span></div>
+</div>
+
+<!-- QUICK：你屬哪一類 -->
+<section id="quick" class="quick">
+  <div class="sec-head mk-chap c0"><div class="sec-no">速查</div><div><h2>你屬哪一類？</h2><p class="mk-chap-q">先選你的情況，下面所有數字都會跟你顯示。</p><p>選了之後，入息及資產上限、抽籤號碼、最高按揭成數和計算機都會跟着改。</p></div></div>
+
+  <div class="q-pick">
+    <div class="q-types" role="group" aria-label="申請類別">
+      <button type="button" data-t="green" aria-pressed="false">綠表<small>公屋住戶、綠表證明書持有人</small></button>
+      <button type="button" data-t="white" aria-pressed="true">白表<small>私樓住戶等，買新居屋</small></button>
+      <button type="button" data-t="wsm" aria-pressed="false">白居二<small>白表買二手居屋</small></button>
+    </div>
+    <div class="field q-n"><label for="q_n">家庭人數</label><select id="q_n"><option value="1">1 人（一人申請）</option><option value="2">2 人</option><option value="3" selected>3 人</option><option value="4">4 人</option><option value="5">5 人或以上</option></select></div>
+    <div class="q-flags">
+      <label class="chk" id="q_y_wrap"><input type="checkbox" id="q_y"> 申請者 40 歲以下（以申請開始日計）</label>
+      <label class="chk" id="q_c_wrap"><input type="checkbox" id="q_c"> 上兩期都有申請同一計劃，但未買到</label>
+    </div>
+  </div>
+
+  <div class="q-grid q3">
+    <article class="q-card">
+      <h3><i class="mk-ic-wallet" aria-hidden="true"></i>我符合入息、資產要求嗎？</h3>
+      <div class="q-big" aria-live="polite" id="q_lim"></div>
+      <p class="q-note" id="q_lim_note"></p>
+      <a class="q-more" href="#eligibility">看申請資格 →</a>
+    </article>
+    <article class="q-card">
+      <h3><i class="mk-ic-list-details" aria-hidden="true"></i>我有幾多個抽籤號碼？</h3>
+      <div class="q-big one" aria-live="polite" id="q_draw"></div>
+      <p class="q-note" id="q_draw_note"></p>
+      <a class="q-more" href="#ballot">看一表三抽、配額 →</a>
+    </article>
+    <article class="q-card">
+      <h3><i class="mk-ic-cash" aria-hidden="true"></i>首期最少要幾成？</h3>
+      <div class="q-big" aria-live="polite" id="q_ltv"></div>
+      <p class="q-note" id="q_ltv_note"></p>
+      <a class="q-btn" href="#money" id="q_calc">輸入樓價，計首期和月供 →</a>
+    </article>
+  </div>
+
+  <div class="mk-ct" id="counts">
+    <h2 class="mk-ct-h">甚麼要計、甚麼不用計？</h2>
+    <p class="mk-ct-sub">橙色是要計的，綠色是不用計或可以扣除的。<b>適用於白表及白居二</b>；綠表（公屋住戶等）不設入息及資產審查。<b>全戶一起計</b>：申請表上所有家庭成員（包括有收入的未成年成員）的入息和資產加起來，香港及香港以外的都要計。</p>
+    <div class="mk-ct-jump mk-no-print"><a href="#ct-ast">資產 ↓</a><a href="#ct-inc">入息 ↓</a></div>
+    <div class="mk-ct-sec" id="ct-ast">
+      <h3 class="mk-ct-sec-h"><i class="mk-ic-building-bank" aria-hidden="true"></i>資產<small>全戶加起來的淨值</small></h3>
+      <div class="mk-ct-grid">
+        <div class="mk-ct-col yes"><div class="mk-ct-head"><i class="mk-ic-calculator" aria-hidden="true"></i>要計</div><ul>
+          <li><b>銀行存款</b><span>港幣、外幣、活期、定期都計；聯名戶口按人數平分。投注戶口結餘也計。</span></li>
+          <li><b>現金</b><span>手持 $5,000 或以上（包括外幣）要計。</span></li>
+          <li><b>股票、基金、債券、紙黃金、存款證</b><span>按指定一日的價值計。</span></li>
+          <li><b>儲蓄或投資保險、年金</b><span>保單價值（現金價值連累積紅利及利息）要計。</span></li>
+          <li><b>自願性強積金供款、可以隨時提取的強積金</b><span>可以提取的部分要計。</span></li>
+          <li><b>借給別人的錢</b><span>借出而未收回的都要計。</span></li>
+          <li><b>車輛、的士或小巴牌照、生意</b><span>車輛按公式折舊；生意按所佔權益的淨值。</span></li>
+          <li><b>非住宅物業、土地、香港以外的物業</b><span>例如車位、舖位、內地或外地住宅，扣除未還按揭後計。</span></li>
+        </ul></div>
+        <div class="mk-ct-col no"><div class="mk-ct-head"><i class="mk-ic-circle-check" aria-hidden="true"></i>不用計</div>
+          <ul><li><b>未能提取的強積金</b><span>強制性供款未到可以提取的時候，不用計（自願性供款照計）。</span></li></ul>
+          <h4 class="mk-ct-grp">可以扣除</h4>
+          <ul><li><b>因意外喪失工作能力的一筆過賠償</b><span>因工作、交通或其他意外受傷而收到的，可以從資產扣除，須提供證明。</span></li></ul></div>
+      </div>
+    </div>
+    <div class="mk-ct-sec" id="ct-inc">
+      <h3 class="mk-ct-sec-h"><i class="mk-ic-wallet" aria-hidden="true"></i>每月入息<small>全戶加起來，稅前</small></h3>
+      <div class="mk-ct-grid">
+        <div class="mk-ct-col yes"><div class="mk-ct-head"><i class="mk-ic-calculator" aria-hidden="true"></i>要計</div><ul>
+          <li><b>工資、津貼、佣金、超時補薪</b><span>固定月薪計申報月底薪；津貼、佣金計過去 6 個月平均。</span></li>
+          <li><b>年終花紅、雙糧</b><span>過去 12 個月收到的總數除以 12。</span></li>
+          <li><b>自僱或生意收入</b><span>純利按 12 個月平均；虧損當作 0。</span></li>
+          <li><b>租金收入</b><span>扣除差餉、地租後再扣 20%；自用或空置的非住宅物業，也按應課差餉租值計。</span></li>
+          <li><b>利息、股息、保險紅利、年金</b><span>定期存款及投資的利息股息計 6 個月平均；保險紅利計 12 個月平均。</span></li>
+          <li><b>親友資助、贍養費、退休金</b><span>子女或親友每月給的錢也計。</span></li>
+          <li><b>僱主提供的宿舍</b><span>以工作收入的 10% 計。</span></li>
+          <li><b>自願性強積金供款</b><span>不可以扣除，照計入息。</span></li>
+        </ul></div>
+        <div class="mk-ct-col no"><div class="mk-ct-head"><i class="mk-ic-circle-check" aria-hidden="true"></i>不用計</div><ul>
+          <li><b>長者生活津貼、高齡津貼（生果金）、傷殘津貼</b><span>政府發放的，不計入息。</span></li>
+          <li><b>教育補助金、非工作報酬的獎學金</b><span>不計入息。</span></li>
+          <li><b>關愛基金一次性資助</b><span>不計入息。</span></li>
+        </ul>
+          <h4 class="mk-ct-grp">可以扣除</h4>
+          <ul><li><b>強制性強積金供款</b><span>按法定 5% 或實際供款，每人每月最多扣 <i class="nb" data-k="mpfCap"></i>；認可職業退休計劃供款也可以。</span></li>
+            <li><b>已支付的離婚贍養費</b><span>以法庭判決的金額為上限。</span></li>
+            <li><b>尚存配偶及子女撫恤金計劃供款</b><span>可以扣除。</span></li></ul></div>
+      </div>
+    </div>
+    <p class="mk-ct-warn"><b>香港住宅物業：</b>由今期截止日前 24 個月（即 <span data-k="propFrom"></span>）起，直至簽約買樓，申請者及所有家庭成員都不可以擁有、買入或賣出任何香港住宅物業（綠表、白表都一樣）。</p>
+    <p class="mk-ct-src">出處：《白居二 2025 申請須知》附錄甲（居屋 2025 白表沿用同一計算方法）。只列常見項目，申報時以申請須知及入息資產申報表為準。</p>
+    <p class="mk-ct-more mk-no-print">把要計的加起來，看看有沒有超出上限？<a href="#money">用首期月供計算機 →</a></p>
+  </div>
+</section>
+
+<div class="print-mine" id="printRes"></div>
+<div class="print-mine print-next" id="printNext"></div>
+
+<!-- 01 ELIGIBILITY -->
+<section id="eligibility" class="ph c1">
+  <div class="sec-head mk-chap"><div class="sec-no">01 資格</div><div><h2>申請資格</h2><p class="mk-chap-q">我可以用綠表還是白表申請？</p><p>由遞表直至簽約買樓，都要一直符合資格；資料有變，要以書面通知房委會。</p></div></div>
+
+  <h3 class="block">你的入息及資產上限（<span data-k="saleName"></span>）</h3>
+  <div class="mk-you" id="you_elig" aria-live="polite"></div>
+  <details class="mk-full"><summary>看白表入息及資產限額完整表</summary>
+    <div class="tbl-wrap" tabindex="0" role="region" aria-label="白表入息及資產限額表，可左右捲動">
+      <table class="lim">
+        <thead><tr><th>家庭人數</th><th>全家每月入息上限<small>已扣強制性強積金供款</small></th><th>未扣強積金的相應入息</th><th>全家資產上限<small>加起來的淨值</small></th></tr></thead>
+        <tbody id="limTable"></tbody>
+      </table>
+    </div>
+  </details>
+  <p class="tnote">出處：《白居二 2025 申請須知》第 2.6 段；房委會文件 SHC 25/2024（未扣強積金數字）。居屋 2025（白表）及白居二 2025 用同一組限額，與居屋 2024 相同。綠表申請者（公屋住戶等）不設入息及資產限額。</p>
+
+  <div class="grid2" style="margin-top:28px">
+    <div class="card top">
+      <h3>綠表：誰可以申請</h3>
+      <ul class="checks">
+        <li><b>房委會公屋住戶</b><span>租約生效日期在申請截止日或之前；須與租約上所有人一同申請。</span></li>
+        <li><b>房協甲類出租屋邨、年長者居住單位住戶</b></li>
+        <li><b>持有效《綠表資格證明書》的人士</b><span>由房屋署或市建局發出，包括自願遷出的公屋富戶（可保留綠表資格 4 年）。</span></li>
+        <li><b>房委會「長者租金津貼計劃」受惠者</b></li>
+      </ul>
+      <p class="sub">「有條件租約」住戶、過渡性暫租住屋住戶、定期暫准居住證持證人等，不可以用綠表申請。</p>
+    </div>
+    <div class="card top">
+      <h3>白表：誰可以申請</h3>
+      <ul class="checks">
+        <li><b>申請者年滿 18 歲，在香港住滿 7 年</b><span>所有成員現居香港並擁有香港入境權；申請者必須成為業主。</span></li>
+        <li><b>私人樓宇住戶</b><span>包括租樓、與家人同住私樓。</span></li>
+        <li><b>公屋、房協出租屋邨或資助房屋住戶的家庭成員</b><span>即不是整戶一起申請，而是戶內個別成員。</span></li>
+        <li><b>全家入息及資產不超過白表限額</b><span>見上面「你的情況」。</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="grid2" style="margin-top:16px">
+    <div class="card top">
+      <h3>一般不能申請的人士</h3>
+      <details class="more"><summary><span class="m-c">共 4 類，按此查看</span><span class="m-o">按此收起</span></summary>
+      <ul class="checks x">
+        <li><b>曾買過資助房屋的業主及其配偶</b><span>例如居屋、綠置居、白居二、租置計劃、房協或市建局的資助出售房屋，即使已經賣出也不可以再申請。</span></li>
+        <li><b>截止日前 24 個月內擁有過香港住宅物業</b><span>包括買入、賣出、繼承包含住宅物業的遺產、持有擁有住宅的公司過半股權。</span></li>
+        <li><b>購買資助房屋未滿兩年的「關鍵成員」</b><span>即上一次為湊足兩人而名列申請的成員。</span></li>
+        <li><b>重複申請</b><span>任何人只可以名列一份申請；否則所有申請作廢，申請費不退。</span></li>
+      </ul></details>
+    </div>
+    <div class="note"><p><span class="nt">入息低過公屋上限？</span>如果全家入息不高於公屋入息上限，也可以考慮申請公屋。看《公屋全程指南》了解資格及輪候時間。 <a href="https://prhhk.netlify.app/" target="_blank" rel="noopener"><b>開啟公屋全程指南 ↗</b></a></p></div>
+  </div>
+</section>
+
+<!-- 02 COMPARE -->
+<section id="compare" class="ph c2">
+  <div class="sec-head mk-chap"><div class="sec-no">02 分別</div><div><h2>綠表、白表、白居二、綠置居有甚麼分別</h2><p class="mk-chap-q">哪一條路適合我？</p><p>同樣是「居屋」，買新樓還是二手、要不要審查入息、按揭借幾成，都不一樣。</p></div></div>
+
+  <div class="mk-you" id="you_paths" aria-live="polite"></div>
+
+  <div class="tbl-wrap" tabindex="0" role="region" aria-label="五種途徑比較表，可左右捲動">
+    <table class="txt cmp">
+      <thead><tr><th>項目</th><th data-col="hosG">居屋<small>綠表</small></th><th data-col="hosW">居屋<small>白表</small></th><th data-col="wsm">白居二<small>白表買二手</small></th><th data-col="gsh">綠置居<small>只限綠表</small></th><th data-col="sms">居屋第二市場<small>綠表買二手</small></th></tr></thead>
+      <tbody>
+        <tr><td>買甚麼樓</td><td>新居屋（一手）</td><td>新居屋（一手）</td><td>二手居屋（未補價）</td><td>新綠置居（一手）</td><td>二手居屋、綠置居（未補價）</td></tr>
+        <tr><td>售價</td><td>評定市值 <span data-k="hosPct"></span></td><td>評定市值 <span data-k="hosPct"></span></td><td>買賣雙方議價</td><td>評定市值 <span data-k="gshPct"></span></td><td>買賣雙方議價</td></tr>
+        <tr><td>入息資產審查</td><td>不設</td><td>有：<span data-k="wfShort"></span></td><td>有：同居屋白表</td><td>不設</td><td>不設</td></tr>
+        <tr><td>最高按揭成數</td><td data-k="ltvGreen"></td><td data-k="ltvWhite"></td><td data-k="ltvWsm"></td><td data-k="ltvGreen"></td><td data-k="ltvGreen"></td></tr>
+        <tr><td>怎樣排隊</td><td>攪珠定選樓次序</td><td>攪珠定選樓次序</td><td>攪珠分配配額（今期 <span data-k="wsmQuota"></span> 個）</td><td>攪珠定選樓次序</td><td>不用攪珠，申請「購買資格證明書」</td></tr>
+        <tr><td>甚麼時候申請</td><td>跟每期銷售</td><td>跟每期銷售</td><td>跟每期銷售</td><td>跟每期銷售</td><td>全年都可以</td></tr>
+        <tr><td>申請費（今期）</td><td><span data-k="feeHos"></span>；同時申請綠置居不用另付</td><td><span data-k="feeHos"></span>；連白居二 <span data-k="feeBoth"></span></td><td><span data-k="feeWsm"></span>；連居屋 <span data-k="feeBoth"></span></td><td><span data-k="feeHos"></span></td><td>另有證明書申請費，請向房委會確認</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="tnote">出處：房委會文件 SHC 25/2025（居屋 2025、綠置居 2025、白居二 2025 的定價、配額及申請費）；房委會 2023 年 11 月公布的資助出售單位按揭安排（按揭成數）。綠置居單位日後在第二市場只可以賣給綠表買家。</p>
+</section>
+
+<!-- 03 BALLOT -->
+<section id="ballot" class="ph c3">
+  <div class="sec-head mk-chap"><div class="sec-no">03 一表三抽</div><div><h2>一表三抽：怎樣攪珠、排先後</h2><p class="mk-chap-q">一份申請表，可以抽幾次？</p><p>「一表三抽」是坊間叫法：居屋、綠置居、白居二三個計劃同期一起接受申請，同一日分開三次攪珠。</p></div></div>
+
+  <div class="mk-you" id="you_draw" aria-live="polite"></div>
+
+  <div class="grid2">
+    <div class="card top">
+      <h3>每人最多參加其中兩個</h3>
+      <ul class="dots">
+        <li><b>綠表</b>：可以只申請居屋、只申請綠置居，或同時申請兩個；同時申請只須付居屋的申請費。</li>
+        <li><b>白表</b>：可以只申請居屋、只申請白居二，或同時申請兩個（申請費 <span data-k="feeBoth"></span>）。</li>
+        <li>任何人只可以名列<b>一份</b>申請表；同一人同時名列綠表和白表，居屋申請會被取消。</li>
+        <li>綠表人士在綠置居買了樓，居屋申請即時撤銷，反之亦然；白表同時入選居屋和白居二，只可以選其中一項。</li>
+      </ul>
+    </div>
+    <div class="card top">
+      <h3>額外抽籤號碼（今期新措施）</h3>
+      <ul class="dots">
+        <li><b>青年計劃（居屋）</b>：白表家庭或一人申請者，申請者在申請開始日未滿 <span data-k="youthAge"></span> 歲，並選擇參加，多一個抽籤號碼。</li>
+        <li><b>連續申請未買到</b>：前兩期都申請同一類資助出售計劃而未能買到單位，多一個抽籤號碼；居屋、綠置居分開計。</li>
+        <li>有額外號碼的，以攪珠結果中較前的一個號碼決定選樓次序。</li>
+        <li>兩項額外號碼可否同時獲得，申請須知未有寫明，請向房委會確認。</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3 class="block">配額：哪些人先揀樓</h3>
+  <div class="tbl-wrap" tabindex="0" role="region" aria-label="今期配額表，可左右捲動">
+    <table class="txt quota">
+      <thead><tr><th>配額</th><th>內容</th><th>適用於</th></tr></thead>
+      <tbody>
+        <tr><td>綠表：白表</td><td data-k="gwRatio"></td><td>居屋 2025；未用盡的配額可以互相撥用</td></tr>
+        <tr><td>家有長者、家有初生</td><td><span data-k="priPct"></span> 新單位（居屋 <span data-k="priHos"></span> 個），綠表、白表各佔一半</td><td>家庭申請者：有 60 歲或以上長者同住並共同擁有，或有 2023 年 10 月 25 日或之後出生、截止日時 3 歲或以下的嬰兒（或已懷孕 16 週）</td></tr>
+        <tr><td>一人申請者</td><td>約 <span data-k="singlePct"></span> 新單位（居屋 <span data-k="singleHos"></span> 個），綠表、白表各佔一半</td><td>家庭申請者揀到只剩下這個數目的單位時，一人申請者才獲邀揀樓</td></tr>
+        <tr><td>白居二</td><td><span data-k="wsmQuota"></span> 個，其中 <span data-k="wsmYouth"></span> 個給 <span data-k="youthAge"></span> 歲以下青年</td><td>一般配額先按攪珠次序分配，再分配青年配額；家庭與一人比例 9：1</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="tnote">出處：房委會文件 SHC 25/2025 第 18 至 28 段及第 38 段（適用於居屋 2025、綠置居 2025、白居二 2025）。下一期的配額及措施或會改變。</p>
+
+  <div class="card" style="margin-top:20px">
+    <h3>攪珠怎樣決定次序？</h3>
+    <ol class="steps sm">
+      <li><h4>按申請類別</h4><p>先按配額及類別：受清拆影響的公屋住戶最先，然後是家庭申請者（家有長者、家有初生優先），最後是一人申請者。白表家庭之中，核心家庭先於非核心家庭。</p></li>
+      <li><h4>再按申請編號最後兩個數字</h4><p>攪珠決定「最後兩個數字」的先後次序，同一類別內按這個次序排隊。</p></li>
+      <li><h4>數字相同由電腦隨機排列</h4><p>最後兩個數字相同的，由電腦隨機決定先後。結果會上載房委會網站。</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- 04 PROCESS -->
+<section id="process" class="ph c4">
+  <div class="sec-head mk-chap"><div class="sec-no">04 流程</div><div><h2>由遞表到收樓</h2><p class="mk-chap-q">遞表之後會發生甚麼？</p><p>新居屋、白居二、綠表買二手的步驟不同；「你的情況」標示的是你會走的路。</p></div></div>
+
+  <div class="flow" data-flow="hos">
+    <h3 class="block">新居屋、綠置居（綠表、白表）<span class="mk-you-tag" data-tag="hos">你的情況</span></h3>
+    <div class="card">
+      <ol class="steps">
+        <li><h4>遞交申請</h4><p>網上或紙本，今期為 <span data-k="applyRange"></span>。遞表時只須交身份證明文件副本，<b>收入、資產證明要保留</b>，之後才交。</p><span class="meta">申請費 <span data-k="feeHos"></span></span></li>
+        <li><h4>攪珠</h4><p>今期在 <span data-k="ballot"></span> 攪珠，決定選樓次序。結果會上載網站，網上申請者會收到電郵。</p></li>
+        <li><h4>遞交入息及資產申報表</h4><p>按次序獲通知後，在限期內交申報表及證明文件，接受詳細資格審查（白表要審查入息資產；綠表核實住戶資格）。</p></li>
+        <li><h4>揀樓、簽臨時買賣協議</h4><p>按次序獲邀到房委會揀樓，揀樓當日簽臨時買賣協議，並繳付<b>不少於售價 5% 的定金</b>。今期居屋預計 <span data-k="selHOS"></span> 開始揀樓。</p></li>
+        <li><h4>上會（申請按揭）</h4><p>向房委會名單上的參與銀行申請按揭，最長 <span data-k="ltvYears"></span> 年，息率最高為最優惠利率減半厘。按揭成數見「05 首期月供」。</p></li>
+        <li><h4>簽買賣協議、收樓</h4><p>樓宇落成取得入伙紙後，房委會會通知完成買賣。今期新居屋預計 2027 至 2028 年落成，實際以房委會通知為準。</p><span class="meta">公屋住戶：收樓後 60 天內交回公屋單位</span></li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="flow" data-flow="wsm">
+    <h3 class="block">白居二（白表買二手居屋）<span class="mk-you-tag" data-tag="wsm">你的情況</span></h3>
+    <div class="card">
+      <ol class="steps">
+        <li><h4>遞交申請、攪珠</h4><p>與居屋同期申請、同日攪珠；按次序審查，獲配額者收到「批准信」。今期預計 <span data-k="wsmLetter"></span> 發出批准信。</p><span class="meta">申請費 <span data-k="feeWsm"></span></span></li>
+        <li><h4>6 個星期內申領「購買資格證明書」</h4><p>批准信發出日起計 6 個星期內，向房委會（及／或房協）繳費申領。</p></li>
+        <li><h4>12 個月內找樓、簽臨時買賣合約</h4><p>證明書有效 12 個月，不會續期。可自己找或經地產代理，買一個未補價的二手居屋（或房協住宅發售計劃）單位；賣方須持有「可供出售證明書」。</p></li>
+        <li><h4>1 個月內由律師申請「提名信」</h4><p>簽臨時合約後 1 個月內，由買方律師向房委會申請，取得後才簽正式合約及轉讓契據。</p></li>
+        <li><h4>上會、完成交易</h4><p>參與銀行按揭最高為買價或估值的 <span data-k="ltvWsmPct"></span>（以較低者為準），最長 <span data-k="ltvYears"></span> 年。</p></li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="flow" data-flow="sms">
+    <h3 class="block">綠表買二手居屋（居屋第二市場計劃）<span class="mk-you-tag" data-tag="sms">你的情況</span></h3>
+    <div class="card">
+      <ol class="steps">
+        <li><h4>申請「購買資格證明書」</h4><p>公屋住戶或綠表證明書持有人，全年都可以向房委會居屋第二市場計劃小組申請，不用攪珠。</p></li>
+        <li><h4>找樓、簽臨時買賣合約</h4><p>可以買未補價的二手居屋、綠置居或租置計劃單位，價錢由買賣雙方議定。</p></li>
+        <li><h4>律師申請「提名信」，上會、完成交易</h4><p>按揭最高為買價或估值的 <span data-k="ltvGreenPct"></span>（以較低者為準）。完成後須交回公屋單位。</p></li>
+      </ol>
+    </div>
+  </div>
+  <p class="tnote">出處：《白居二 2025 申請須知》第 10 至 16 段；《居屋 2025 及綠置居 2025 申請須知（綠表）》第 15、16 段；政府新聞公報（2026 年 7 月 10 日攪珠）；房委會文件 SHC 25/2025 註 6（交回公屋）。</p>
+</section>
+
+<!-- 05 MONEY -->
+<section id="money" class="ph c5">
+  <div class="sec-head mk-chap"><div class="sec-no">05 首期月供</div><div><h2>首期、月供計算機</h2><p class="mk-chap-q">首期要多少？每月供多少？</p><p>輸入你看中的樓價（價單或二手叫價），即時計首期、每月供款，以及佔入息幾多。只供參考，以銀行批核為準。</p></div></div>
+  <div class="card">
+    <div class="form calc">
+      <div class="field"><label for="m_p">樓價（$）</label><input id="m_p" type="number" inputmode="numeric" min="0" step="10000" placeholder="例如 2800000"><div class="hint" id="m_p_hint"></div></div>
+      <div class="field"><label for="m_l">按揭成數</label><select id="m_l"></select><div class="hint" id="m_l_hint"></div></div>
+      <div class="field"><label for="m_y">還款年期</label><select id="m_y"></select></div>
+      <div class="field"><label for="m_r">按揭息率（年利率 %）</label><input id="m_r" type="number" inputmode="decimal" min="0" max="15" step="0.05"><div class="hint">按揭計劃不同，息率會不同，請向銀行查詢</div></div>
+      <div class="field"><label for="m_i">全家每月入息（$，選填）</label><input id="m_i" type="number" inputmode="numeric" min="0" placeholder="例如 45000"><div class="hint">已扣強制性強積金供款；填了會計供款佔入息幾成，並對照白表上限</div></div>
+      <div class="field"><label for="m_a">全家資產淨值（$，選填）</label><input id="m_a" type="number" inputmode="numeric" min="0" placeholder="例如 500000"><div class="hint">存款、投資、保單價值等，見上面「要計」一覽</div></div>
+    </div>
+    <button class="btn" id="m_go" type="button">計算</button>
+    <div class="result" id="m_res" aria-live="polite"></div>
+  </div>
+  <div class="note" style="margin-top:16px"><p><span class="nt">另外要預留</span>印花稅、律師費、按揭相關費用，以及（買二手時）地產代理佣金。這些費用沒有計入上面的首期，請向律師及銀行查詢。</p></div>
+</section>
+
+<!-- 06 AFTER -->
+<section id="after" class="ph c6">
+  <div class="sec-head mk-chap"><div class="sec-no">06 買了之後</div><div><h2>買了之後：轉售、補價、出租</h2><p class="mk-chap-q">買了之後，幾時可以賣？可以出租嗎？</p><p>居屋有轉讓限制，年期由<b>首次轉讓日期</b>（房委會第一次把單位賣出的日期）起計，不是由你買入的日子計。</p></div></div>
+
+  <h3 class="block">居屋 2025、綠置居 2025 新單位的轉讓限制</h3>
+  <div class="rs-line" aria-label="轉讓限制時間線">
+    <div class="rs-seg s1"><span class="rs-y" data-k="rsY1"></span><b>只可在第二市場賣</b><p>不用補價，但售價<b>不可以高於原來買價</b>；買家只限綠表或白居二買家。</p></div>
+    <div class="rs-seg s2"><span class="rs-y" data-k="rsY2"></span><b>第二市場，自己議價</b><p>不用補價，價錢由買賣雙方議定；買家仍然只限綠表或白居二買家。</p></div>
+    <div class="rs-seg s3"><span class="rs-y" data-k="rsY3"></span><b>補價後可在公開市場賣或出租</b><p>向房委會繳付補價後，可以賣給任何人或出租；也可以繼續在第二市場賣。</p></div>
+  </div>
+  <p class="tnote">出處：房委會文件 SHC 25/2025 附件 E1、《居屋 2025 及綠置居 2025 申請須知（綠表）》第 18.6 段。綠置居單位在第二市場只可以賣給綠表買家。</p>
+
+  <div class="grid2" style="margin-top:24px">
+    <div class="card top">
+      <h3>其他單位要留意</h3>
+      <ul class="dots">
+        <li><b>居屋 2022 至 2024、綠置居 2022、2024 首次出售的單位</b>：補價後公開市場出售要等首次轉讓起計 <span data-k="oldOpen"></span> 年。《2026 年施政報告》提出縮短至 <span data-k="openYears"></span> 年，生效日期及細節以房委會公布為準。</li>
+        <li><b>經白居二買入的單位</b>：買入後首 <span data-k="wsmLock"></span> 年不可以在第二市場轉售（特殊情況可申請豁免）；何時可以補價，跟該屋苑的轉讓限制。</li>
+        <li>房委會<b>不會回購</b>經白居二買入的單位。</li>
+      </ul>
+    </div>
+    <div class="card top">
+      <h3>補價怎樣計？</h3>
+      <p>補價按<b>屆時的市值</b>計，比例是當年買入時的折扣。例如居屋 2025 以評定市值 <span data-k="hosPct"></span> 出售，折扣是 <span data-k="hosDisc"></span>，日後補價大約是屆時市值的 <span data-k="hosDisc"></span><span class="mk-x" data-k="premEx"></span>。</p>
+      <p class="sub">實際折扣以單位轉讓契據及房委會計算為準；買二手時可以要求賣方提供「可供出售證明書」，上面有補價資料。</p>
+    </div>
+  </div>
+  <div class="grid2" style="margin-top:16px">
+    <div class="card top">
+      <h3>可以出租嗎？</h3>
+      <ul class="dots">
+        <li><b>未補價：一般不可以出租。</b>非法出租、轉讓或放棄管有單位屬違法，最高罰款 $500,000 及監禁 1 年。</li>
+        <li><b>例外：「未補價資助出售房屋－出租計劃」</b>：業主擁有業權滿 <span data-k="letYears"></span> 年或以上，可以向房協申請，把單位或睡房租給合資格的公屋申請者。</li>
+        <li><b>補價後</b>：可以自由出租。</li>
+      </ul>
+    </div>
+    <div class="card top">
+      <h3>買了之後的其他限制</h3>
+      <ul class="dots">
+        <li>業主及配偶日後<b>不可以再申請</b>房委會、房協或市建局的資助房屋。</li>
+        <li>單位只可以作住宅用途，由申請表上的家庭成員同住；日後只可以加入業主的配偶及 18 歲以下子女。</li>
+        <li>未補價前，不可以加按、轉按或提高貸款額（房屋署署長批准除外）。</li>
+        <li>公屋住戶全家買了資助房屋，須在 60 天內交回公屋單位。</li>
+      </ul>
+    </div>
+  </div>
+  <p class="tnote">出處：《白居二 2025 申請須知》第 18 段；房屋協會及房委會「未補價資助出售房屋－出租計劃」資料；《2026 年施政報告》。</p>
+</section>
+
+<!-- 07 FAQ -->
+<section id="faq" class="ph c7">
+  <div class="sec-head mk-chap"><div class="sec-no">07 問答</div><div><h2>常見問題</h2><p class="mk-chap-q">還有甚麼常見疑問？</p></div></div>
+  <div class="faq">
+    <details><summary>今期已經截止，現在可以做甚麼？</summary><div class="ans"><p>可以先準備：整理全家近 12 個月的入息證明、存款及保單紀錄，用上面的計算機估算首期；確認全家在截止日前 24 個月內沒有擁有香港住宅物業。下一期日期未公布，以往房委會會在前一年年底公布銷售安排（例如<span data-k="saleName"></span>在 <span data-k="approved"></span> 通過），再於翌年接受申請。</p><p>綠表人士不用等：居屋第二市場全年都可以申請「購買資格證明書」買二手居屋。</p></div></details>
+    <details><summary>「居屋 2025」和坊間說的「居屋 2026」是不是同一期？</summary><div class="ans"><p>是。官方名稱以房委會通過銷售安排的年份命名：「居屋 2025」在 2025 年 12 月通過，2026 年 4 月至 5 月接受申請，所以坊間也叫「居屋 2026」。</p></div></details>
+    <details><summary>同時申請居屋和白居二，兩個都抽中怎麼辦？</summary><div class="ans"><p>只可以選擇其中一項，其餘申請會被取消。如果已經簽約買了其中一個計劃的單位，另一個計劃的申請會即時取消，即使之後撤銷買賣也不能恢復。</p></div></details>
+    <details><summary>遞表後入息增加，超出了白表上限怎麼辦？</summary><div class="ans"><p>由遞表直至簽約買樓，都要一直符合資格。入息、資產、物業或家庭狀況有變，須以書面通知房委會；不再符合資格的話，申請會被取消，申請費不退。</p></div></details>
+    <details><summary>公屋住戶買了居屋，公屋單位怎樣處理？</summary><div class="ans"><p>全家買了資助房屋，須在收樓後 60 天內把公屋單位交回房委會；有需要可以申請延遲最多 30 日，期間要繳付佔用費。</p><p>正繳交額外租金的公屋富戶，如自願遷出，可以保留綠表資格 4 年，期間以綠表身份買居屋或二手居屋。</p></div></details>
+    <details><summary>攪珠的「最後兩個數字」是甚麼意思？</summary><div class="ans"><p>每份申請有一個申請編號。攪珠決定 00 至 99 這一百組「最後兩個數字」的先後次序；同一申請類別內，按你的編號最後兩個數字排隊，數字相同的再由電腦隨機排列。有額外抽籤號碼的，以較前的一個為準。</p></div></details>
+    <details><summary>一人申請可以揀大單位嗎？</summary><div class="ans"><p>可以揀當時尚餘的任何單位，但一人申請者要等到家庭申請者揀到只餘下一人配額的單位數目（居屋 2025 為 <span data-k="singleHos"></span> 個），或家庭名單用完，才獲邀揀樓，所以通常選擇較少。</p></div></details>
+    <details><summary>和長者一起申請，有甚麼優先？</summary><div class="ans"><p>參加「家有長者優先選樓計劃」：家中有長者在申請截止日已年滿 60 歲，長者須與至少一名家庭成員同住，並成為單位的共同業主。這類家庭與「家有初生」家庭共用約 <span data-k="priPct"></span> 新單位的優先配額。</p></div></details>
+    <details><summary>家有新生嬰兒，有甚麼優惠？</summary><div class="ans"><p>今期：嬰兒在 2023 年 10 月 25 日或之後出生、截止日時 3 歲或以下（或家庭成員已懷孕 16 週），可參加「家有初生優先選樓計劃」。</p><p>《2026 年施政報告》：由下一期居屋起，有新生嬰兒的白表家庭最高按揭成數提高至 <span data-k="ltvBabyPct"></span>（首期可以低至 5%）。具體資格以房委會公布為準。</p></div></details>
+    <details><summary>買二手居屋，首期一定比新居屋多嗎？</summary><div class="ans"><p>按揭成數一樣：綠表最高 <span data-k="ltvGreenPct"></span>、白表最高 <span data-k="ltvWhitePct"></span>，但以<b>買價或銀行估值較低者</b>計。如果成交價高於估值，差額要自己付，首期便會多了。</p></div></details>
+  </div>
+</section>
+
+<!-- 08 CONTACT -->
+<section id="contact" class="ph c8">
+  <div class="sec-head mk-chap"><div class="sec-no">08 查詢</div><div><h2>官方查詢渠道</h2><p class="mk-chap-q">想問清楚，可以找誰？</p></div></div>
+  <div class="contact">
+    <div><div class="k">房委會銷售及白居二熱線（由 1823 接聽）</div><div class="v"><a href="tel:27128000">2712 8000</a></div></div>
+    <div><div class="k">房委會客務中心</div><div class="v sm">九龍橫頭磡南道 3 號（港鐵樂富站 A 出口）</div></div>
+    <div><div class="k">房委會網站</div><div class="v sm"><a href="https://www.housingauthority.gov.hk" target="_blank" rel="noopener">housingauthority.gov.hk</a></div></div>
+  </div>
+  <div class="note" style="margin-top:16px"><p><span class="nt">入息不高於公屋上限？</span>可以同時了解公屋：申請資格、輪候時間、上樓後的申報。 <a href="https://prhhk.netlify.app/" target="_blank" rel="noopener"><b>公屋全程指南 ↗</b></a></p></div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><b>免責聲明</b>　本頁為非官方資料整理，只供一般參考，不構成法律、按揭或其他專業意見。限額、配額、按揭安排每期都可能改變，一切以香港房屋委員會、房屋署最新公布及個別通知為準；按揭以銀行批核為準。</p>
+    <div class="src">
+      <p style="margin:20px 0 6px;font-weight:600;color:var(--ink2)">資料來源（適用期）</p>
+      <a href="https://www.housingauthority.gov.hk/tc/common/pdf/about-us/housing-authority/ha-paper-library/SHC25-25TC.pdf" target="_blank" rel="noopener">房委會文件 SHC 25/2025：居屋 2025、綠置居 2025 售價及銷售安排、白居二 2025 安排（2025 年 12 月 17 日通過）</a>
+      <a href="https://hos.housingauthority.gov.hk/mini-site/wsm2025/common/pdf/application_guide_c.pdf" target="_blank" rel="noopener">房委會：白居二 2025 申請須知（入息資產限額、計算方法；居屋 2025 白表同用）</a>
+      <a href="https://hos.housingauthority.gov.hk/mini-site/gsh2025/common/pdf/application_guide_c.pdf" target="_blank" rel="noopener">房委會：居屋 2025 及綠置居 2025 申請須知（綠表）</a>
+      <a href="https://www.housingauthority.gov.hk/tc/common/pdf/about-us/housing-authority/ha-paper-library/SHC25-24TC.pdf" target="_blank" rel="noopener">房委會文件 SHC 25/2024：白表入息及資產限額（未扣強積金數字；居屋 2025 維持同一水平）</a>
+      <a href="https://gia.info.gov.hk/general/202311/17/P2023111700284_439413_1_1700211414715.pdf" target="_blank" rel="noopener">政府新聞公報附件：資助出售單位按揭安排（2024 年 1 月 1 日起，綠表 95%、白表 90%、最長 30 年）</a>
+      <a href="https://www.info.gov.hk/gia/general/202607/10/P2026070900559p.htm" target="_blank" rel="noopener">政府新聞公報：居屋 2025、綠置居 2025、白居二 2025 攪珠（2026 年 7 月 10 日）</a>
+      <a href="https://www.housingauthority.gov.hk/sc/common/pdf/global-elements/forms/general-information/HD1142.pdf" target="_blank" rel="noopener">房委會：未補價資助出售房屋－出租計劃（HD1142）</a>
+      <a href="https://www.hk01.com/社會新聞/60390274/施政報告2026懶人包-生育獎3萬-探討ai立法-處理大廈糾紛" target="_blank" rel="noopener">《2026 年施政報告》新聞報道：新生嬰兒白表家庭按揭 95%（以房委會公布為準）</a>
+    </div>
+    <div class="mk-ecard">
+      <div class="mk-ecard-txt"><b>想進一步了解或有疑問？</b><span>歡迎查看我的電子名片，可直接 WhatsApp、加 IG 或儲存聯絡資料。</span></div>
+      <a class="mk-ecard-btn" href="https://api.portfoplus.com/api/v1/adviser/5e41564ab3b1bc00153394db?m=link&amp;r=adviser" target="_blank" rel="noopener">查看電子名片 <span aria-hidden="true">→</span></a>
+      <div class="mk-ecard-qr"><svg viewBox="0 0 41 41" width="90" height="90" shape-rendering="crispEdges" aria-label="電子名片二維碼"><rect width="41" height="41" fill="#fff"/><path d="M2,2h1v1h-1zM3,2h1v1h-1zM4,2h1v1h-1zM5,2h1v1h-1zM6,2h1v1h-1zM7,2h1v1h-1zM8,2h1v1h-1zM11,2h1v1h-1zM16,2h1v1h-1zM19,2h1v1h-1zM20,2h1v1h-1zM21,2h1v1h-1zM22,2h1v1h-1zM25,2h1v1h-1zM28,2h1v1h-1zM32,2h1v1h-1zM33,2h1v1h-1zM34,2h1v1h-1zM35,2h1v1h-1zM36,2h1v1h-1zM37,2h1v1h-1zM38,2h1v1h-1zM2,3h1v1h-1zM8,3h1v1h-1zM11,3h1v1h-1zM15,3h1v1h-1zM16,3h1v1h-1zM18,3h1v1h-1zM19,3h1v1h-1zM22,3h1v1h-1zM24,3h1v1h-1zM28,3h1v1h-1zM29,3h1v1h-1zM32,3h1v1h-1zM38,3h1v1h-1zM2,4h1v1h-1zM4,4h1v1h-1zM5,4h1v1h-1zM6,4h1v1h-1zM8,4h1v1h-1zM10,4h1v1h-1zM14,4h1v1h-1zM22,4h1v1h-1zM23,4h1v1h-1zM24,4h1v1h-1zM25,4h1v1h-1zM29,4h1v1h-1zM32,4h1v1h-1zM34,4h1v1h-1zM35,4h1v1h-1zM36,4h1v1h-1zM38,4h1v1h-1zM2,5h1v1h-1zM4,5h1v1h-1zM5,5h1v1h-1zM6,5h1v1h-1zM8,5h1v1h-1zM10,5h1v1h-1zM11,5h1v1h-1zM14,5h1v1h-1zM18,5h1v1h-1zM19,5h1v1h-1zM21,5h1v1h-1zM24,5h1v1h-1zM25,5h1v1h-1zM26,5h1v1h-1zM27,5h1v1h-1zM28,5h1v1h-1zM29,5h1v1h-1zM30,5h1v1h-1zM32,5h1v1h-1zM34,5h1v1h-1zM35,5h1v1h-1zM36,5h1v1h-1zM38,5h1v1h-1zM2,6h1v1h-1zM4,6h1v1h-1zM5,6h1v1h-1zM6,6h1v1h-1zM8,6h1v1h-1zM10,6h1v1h-1zM11,6h1v1h-1zM16,6h1v1h-1zM17,6h1v1h-1zM20,6h1v1h-1zM21,6h1v1h-1zM25,6h1v1h-1zM30,6h1v1h-1zM32,6h1v1h-1zM34,6h1v1h-1zM35,6h1v1h-1zM36,6h1v1h-1zM38,6h1v1h-1zM2,7h1v1h-1zM8,7h1v1h-1zM10,7h1v1h-1zM12,7h1v1h-1zM14,7h1v1h-1zM20,7h1v1h-1zM22,7h1v1h-1zM23,7h1v1h-1zM24,7h1v1h-1zM29,7h1v1h-1zM32,7h1v1h-1zM38,7h1v1h-1zM2,8h1v1h-1zM3,8h1v1h-1zM4,8h1v1h-1zM5,8h1v1h-1zM6,8h1v1h-1zM7,8h1v1h-1zM8,8h1v1h-1zM10,8h1v1h-1zM12,8h1v1h-1zM14,8h1v1h-1zM16,8h1v1h-1zM18,8h1v1h-1zM20,8h1v1h-1zM22,8h1v1h-1zM24,8h1v1h-1zM26,8h1v1h-1zM28,8h1v1h-1zM30,8h1v1h-1zM32,8h1v1h-1zM33,8h1v1h-1zM34,8h1v1h-1zM35,8h1v1h-1zM36,8h1v1h-1zM37,8h1v1h-1zM38,8h1v1h-1zM10,9h1v1h-1zM11,9h1v1h-1zM12,9h1v1h-1zM13,9h1v1h-1zM15,9h1v1h-1zM16,9h1v1h-1zM17,9h1v1h-1zM23,9h1v1h-1zM24,9h1v1h-1zM25,9h1v1h-1zM26,9h1v1h-1zM28,9h1v1h-1zM2,10h1v1h-1zM4,10h1v1h-1zM5,10h1v1h-1zM6,10h1v1h-1zM7,10h1v1h-1zM8,10h1v1h-1zM15,10h1v1h-1zM16,10h1v1h-1zM17,10h1v1h-1zM19,10h1v1h-1zM22,10h1v1h-1zM27,10h1v1h-1zM29,10h1v1h-1zM30,10h1v1h-1zM32,10h1v1h-1zM33,10h1v1h-1zM34,10h1v1h-1zM35,10h1v1h-1zM36,10h1v1h-1zM2,11h1v1h-1zM3,11h1v1h-1zM4,11h1v1h-1zM7,11h1v1h-1zM9,11h1v1h-1zM11,11h1v1h-1zM13,11h1v1h-1zM16,11h1v1h-1zM17,11h1v1h-1zM18,11h1v1h-1zM20,11h1v1h-1zM21,11h1v1h-1zM24,11h1v1h-1zM25,11h1v1h-1zM26,11h1v1h-1zM28,11h1v1h-1zM31,11h1v1h-1zM37,11h1v1h-1zM3,12h1v1h-1zM4,12h1v1h-1zM5,12h1v1h-1zM8,12h1v1h-1zM11,12h1v1h-1zM15,12h1v1h-1zM16,12h1v1h-1zM20,12h1v1h-1zM23,12h1v1h-1zM24,12h1v1h-1zM26,12h1v1h-1zM27,12h1v1h-1zM28,12h1v1h-1zM29,12h1v1h-1zM32,12h1v1h-1zM34,12h1v1h-1zM35,12h1v1h-1zM37,12h1v1h-1zM38,12h1v1h-1zM2,13h1v1h-1zM4,13h1v1h-1zM5,13h1v1h-1zM7,13h1v1h-1zM11,13h1v1h-1zM14,13h1v1h-1zM16,13h1v1h-1zM18,13h1v1h-1zM21,13h1v1h-1zM23,13h1v1h-1zM24,13h1v1h-1zM25,13h1v1h-1zM26,13h1v1h-1zM29,13h1v1h-1zM31,13h1v1h-1zM32,13h1v1h-1zM35,13h1v1h-1zM38,13h1v1h-1zM4,14h1v1h-1zM5,14h1v1h-1zM8,14h1v1h-1zM11,14h1v1h-1zM13,14h1v1h-1zM14,14h1v1h-1zM15,14h1v1h-1zM19,14h1v1h-1zM22,14h1v1h-1zM26,14h1v1h-1zM27,14h1v1h-1zM28,14h1v1h-1zM29,14h1v1h-1zM30,14h1v1h-1zM31,14h1v1h-1zM32,14h1v1h-1zM34,14h1v1h-1zM36,14h1v1h-1zM37,14h1v1h-1zM38,14h1v1h-1zM3,15h1v1h-1zM5,15h1v1h-1zM6,15h1v1h-1zM7,15h1v1h-1zM9,15h1v1h-1zM10,15h1v1h-1zM13,15h1v1h-1zM14,15h1v1h-1zM15,15h1v1h-1zM20,15h1v1h-1zM21,15h1v1h-1zM25,15h1v1h-1zM30,15h1v1h-1zM31,15h1v1h-1zM33,15h1v1h-1zM37,15h1v1h-1zM2,16h1v1h-1zM3,16h1v1h-1zM6,16h1v1h-1zM8,16h1v1h-1zM10,16h1v1h-1zM15,16h1v1h-1zM17,16h1v1h-1zM23,16h1v1h-1zM24,16h1v1h-1zM26,16h1v1h-1zM28,16h1v1h-1zM29,16h1v1h-1zM30,16h1v1h-1zM32,16h1v1h-1zM33,16h1v1h-1zM34,16h1v1h-1zM35,16h1v1h-1zM38,16h1v1h-1zM2,17h1v1h-1zM5,17h1v1h-1zM6,17h1v1h-1zM7,17h1v1h-1zM10,17h1v1h-1zM12,17h1v1h-1zM13,17h1v1h-1zM14,17h1v1h-1zM16,17h1v1h-1zM20,17h1v1h-1zM21,17h1v1h-1zM22,17h1v1h-1zM23,17h1v1h-1zM24,17h1v1h-1zM25,17h1v1h-1zM28,17h1v1h-1zM30,17h1v1h-1zM31,17h1v1h-1zM33,17h1v1h-1zM34,17h1v1h-1zM37,17h1v1h-1zM38,17h1v1h-1zM5,18h1v1h-1zM6,18h1v1h-1zM7,18h1v1h-1zM8,18h1v1h-1zM9,18h1v1h-1zM10,18h1v1h-1zM12,18h1v1h-1zM14,18h1v1h-1zM16,18h1v1h-1zM17,18h1v1h-1zM19,18h1v1h-1zM22,18h1v1h-1zM24,18h1v1h-1zM25,18h1v1h-1zM26,18h1v1h-1zM27,18h1v1h-1zM30,18h1v1h-1zM31,18h1v1h-1zM32,18h1v1h-1zM34,18h1v1h-1zM36,18h1v1h-1zM37,18h1v1h-1zM38,18h1v1h-1zM2,19h1v1h-1zM3,19h1v1h-1zM5,19h1v1h-1zM9,19h1v1h-1zM13,19h1v1h-1zM14,19h1v1h-1zM16,19h1v1h-1zM17,19h1v1h-1zM21,19h1v1h-1zM22,19h1v1h-1zM25,19h1v1h-1zM27,19h1v1h-1zM28,19h1v1h-1zM33,19h1v1h-1zM35,19h1v1h-1zM37,19h1v1h-1zM3,20h1v1h-1zM4,20h1v1h-1zM5,20h1v1h-1zM6,20h1v1h-1zM8,20h1v1h-1zM10,20h1v1h-1zM11,20h1v1h-1zM12,20h1v1h-1zM13,20h1v1h-1zM14,20h1v1h-1zM15,20h1v1h-1zM17,20h1v1h-1zM24,20h1v1h-1zM26,20h1v1h-1zM27,20h1v1h-1zM28,20h1v1h-1zM29,20h1v1h-1zM30,20h1v1h-1zM32,20h1v1h-1zM33,20h1v1h-1zM37,20h1v1h-1zM38,20h1v1h-1zM4,21h1v1h-1zM6,21h1v1h-1zM7,21h1v1h-1zM15,21h1v1h-1zM20,21h1v1h-1zM21,21h1v1h-1zM22,21h1v1h-1zM23,21h1v1h-1zM24,21h1v1h-1zM28,21h1v1h-1zM32,21h1v1h-1zM35,21h1v1h-1zM38,21h1v1h-1zM2,22h1v1h-1zM3,22h1v1h-1zM4,22h1v1h-1zM5,22h1v1h-1zM6,22h1v1h-1zM8,22h1v1h-1zM11,22h1v1h-1zM12,22h1v1h-1zM14,22h1v1h-1zM16,22h1v1h-1zM17,22h1v1h-1zM18,22h1v1h-1zM19,22h1v1h-1zM22,22h1v1h-1zM24,22h1v1h-1zM26,22h1v1h-1zM27,22h1v1h-1zM28,22h1v1h-1zM29,22h1v1h-1zM31,22h1v1h-1zM32,22h1v1h-1zM34,22h1v1h-1zM36,22h1v1h-1zM3,23h1v1h-1zM4,23h1v1h-1zM9,23h1v1h-1zM10,23h1v1h-1zM11,23h1v1h-1zM12,23h1v1h-1zM16,23h1v1h-1zM18,23h1v1h-1zM21,23h1v1h-1zM22,23h1v1h-1zM25,23h1v1h-1zM26,23h1v1h-1zM28,23h1v1h-1zM30,23h1v1h-1zM35,23h1v1h-1zM3,24h1v1h-1zM5,24h1v1h-1zM8,24h1v1h-1zM10,24h1v1h-1zM11,24h1v1h-1zM13,24h1v1h-1zM14,24h1v1h-1zM15,24h1v1h-1zM16,24h1v1h-1zM17,24h1v1h-1zM18,24h1v1h-1zM19,24h1v1h-1zM22,24h1v1h-1zM23,24h1v1h-1zM24,24h1v1h-1zM27,24h1v1h-1zM29,24h1v1h-1zM32,24h1v1h-1zM33,24h1v1h-1zM34,24h1v1h-1zM35,24h1v1h-1zM37,24h1v1h-1zM38,24h1v1h-1zM3,25h1v1h-1zM5,25h1v1h-1zM7,25h1v1h-1zM9,25h1v1h-1zM12,25h1v1h-1zM14,25h1v1h-1zM17,25h1v1h-1zM18,25h1v1h-1zM20,25h1v1h-1zM21,25h1v1h-1zM22,25h1v1h-1zM23,25h1v1h-1zM25,25h1v1h-1zM26,25h1v1h-1zM28,25h1v1h-1zM29,25h1v1h-1zM33,25h1v1h-1zM34,25h1v1h-1zM37,25h1v1h-1zM38,25h1v1h-1zM3,26h1v1h-1zM8,26h1v1h-1zM9,26h1v1h-1zM12,26h1v1h-1zM14,26h1v1h-1zM16,26h1v1h-1zM17,26h1v1h-1zM18,26h1v1h-1zM19,26h1v1h-1zM21,26h1v1h-1zM24,26h1v1h-1zM26,26h1v1h-1zM27,26h1v1h-1zM29,26h1v1h-1zM32,26h1v1h-1zM34,26h1v1h-1zM36,26h1v1h-1zM37,26h1v1h-1zM38,26h1v1h-1zM2,27h1v1h-1zM3,27h1v1h-1zM6,27h1v1h-1zM7,27h1v1h-1zM10,27h1v1h-1zM11,27h1v1h-1zM13,27h1v1h-1zM18,27h1v1h-1zM20,27h1v1h-1zM21,27h1v1h-1zM23,27h1v1h-1zM25,27h1v1h-1zM28,27h1v1h-1zM30,27h1v1h-1zM31,27h1v1h-1zM33,27h1v1h-1zM2,28h1v1h-1zM4,28h1v1h-1zM6,28h1v1h-1zM8,28h1v1h-1zM12,28h1v1h-1zM14,28h1v1h-1zM15,28h1v1h-1zM17,28h1v1h-1zM18,28h1v1h-1zM19,28h1v1h-1zM22,28h1v1h-1zM23,28h1v1h-1zM26,28h1v1h-1zM29,28h1v1h-1zM37,28h1v1h-1zM38,28h1v1h-1zM2,29h1v1h-1zM7,29h1v1h-1zM9,29h1v1h-1zM12,29h1v1h-1zM14,29h1v1h-1zM15,29h1v1h-1zM16,29h1v1h-1zM17,29h1v1h-1zM18,29h1v1h-1zM20,29h1v1h-1zM21,29h1v1h-1zM23,29h1v1h-1zM24,29h1v1h-1zM31,29h1v1h-1zM32,29h1v1h-1zM33,29h1v1h-1zM35,29h1v1h-1zM37,29h1v1h-1zM2,30h1v1h-1zM4,30h1v1h-1zM5,30h1v1h-1zM6,30h1v1h-1zM7,30h1v1h-1zM8,30h1v1h-1zM9,30h1v1h-1zM13,30h1v1h-1zM14,30h1v1h-1zM15,30h1v1h-1zM16,30h1v1h-1zM17,30h1v1h-1zM19,30h1v1h-1zM21,30h1v1h-1zM24,30h1v1h-1zM27,30h1v1h-1zM28,30h1v1h-1zM29,30h1v1h-1zM30,30h1v1h-1zM31,30h1v1h-1zM32,30h1v1h-1zM33,30h1v1h-1zM34,30h1v1h-1zM36,30h1v1h-1zM38,30h1v1h-1zM10,31h1v1h-1zM12,31h1v1h-1zM14,31h1v1h-1zM18,31h1v1h-1zM19,31h1v1h-1zM20,31h1v1h-1zM21,31h1v1h-1zM24,31h1v1h-1zM25,31h1v1h-1zM30,31h1v1h-1zM34,31h1v1h-1zM35,31h1v1h-1zM37,31h1v1h-1zM2,32h1v1h-1zM3,32h1v1h-1zM4,32h1v1h-1zM5,32h1v1h-1zM6,32h1v1h-1zM7,32h1v1h-1zM8,32h1v1h-1zM17,32h1v1h-1zM18,32h1v1h-1zM20,32h1v1h-1zM22,32h1v1h-1zM23,32h1v1h-1zM27,32h1v1h-1zM30,32h1v1h-1zM32,32h1v1h-1zM34,32h1v1h-1zM36,32h1v1h-1zM38,32h1v1h-1zM2,33h1v1h-1zM8,33h1v1h-1zM10,33h1v1h-1zM11,33h1v1h-1zM14,33h1v1h-1zM15,33h1v1h-1zM23,33h1v1h-1zM24,33h1v1h-1zM28,33h1v1h-1zM30,33h1v1h-1zM34,33h1v1h-1zM35,33h1v1h-1zM37,33h1v1h-1zM2,34h1v1h-1zM4,34h1v1h-1zM5,34h1v1h-1zM6,34h1v1h-1zM8,34h1v1h-1zM10,34h1v1h-1zM12,34h1v1h-1zM14,34h1v1h-1zM16,34h1v1h-1zM17,34h1v1h-1zM19,34h1v1h-1zM21,34h1v1h-1zM24,34h1v1h-1zM27,34h1v1h-1zM29,34h1v1h-1zM30,34h1v1h-1zM31,34h1v1h-1zM32,34h1v1h-1zM33,34h1v1h-1zM34,34h1v1h-1zM36,34h1v1h-1zM37,34h1v1h-1zM2,35h1v1h-1zM4,35h1v1h-1zM5,35h1v1h-1zM6,35h1v1h-1zM8,35h1v1h-1zM10,35h1v1h-1zM11,35h1v1h-1zM12,35h1v1h-1zM15,35h1v1h-1zM16,35h1v1h-1zM18,35h1v1h-1zM19,35h1v1h-1zM21,35h1v1h-1zM22,35h1v1h-1zM23,35h1v1h-1zM25,35h1v1h-1zM26,35h1v1h-1zM27,35h1v1h-1zM28,35h1v1h-1zM29,35h1v1h-1zM30,35h1v1h-1zM32,35h1v1h-1zM34,35h1v1h-1zM37,35h1v1h-1zM38,35h1v1h-1zM2,36h1v1h-1zM4,36h1v1h-1zM5,36h1v1h-1zM6,36h1v1h-1zM8,36h1v1h-1zM10,36h1v1h-1zM12,36h1v1h-1zM16,36h1v1h-1zM17,36h1v1h-1zM18,36h1v1h-1zM20,36h1v1h-1zM23,36h1v1h-1zM28,36h1v1h-1zM30,36h1v1h-1zM35,36h1v1h-1zM36,36h1v1h-1zM37,36h1v1h-1zM38,36h1v1h-1zM2,37h1v1h-1zM8,37h1v1h-1zM11,37h1v1h-1zM14,37h1v1h-1zM15,37h1v1h-1zM21,37h1v1h-1zM22,37h1v1h-1zM23,37h1v1h-1zM26,37h1v1h-1zM29,37h1v1h-1zM30,37h1v1h-1zM32,37h1v1h-1zM34,37h1v1h-1zM35,37h1v1h-1zM38,37h1v1h-1zM2,38h1v1h-1zM3,38h1v1h-1zM4,38h1v1h-1zM5,38h1v1h-1zM6,38h1v1h-1zM7,38h1v1h-1zM8,38h1v1h-1zM10,38h1v1h-1zM12,38h1v1h-1zM13,38h1v1h-1zM15,38h1v1h-1zM17,38h1v1h-1zM18,38h1v1h-1zM19,38h1v1h-1zM21,38h1v1h-1zM24,38h1v1h-1zM25,38h1v1h-1zM27,38h1v1h-1zM28,38h1v1h-1zM31,38h1v1h-1zM32,38h1v1h-1zM34,38h1v1h-1zM36,38h1v1h-1zM37,38h1v1h-1zM38,38h1v1h-1z" fill="#000"/></svg></div>
+    </div>
+    <p class="mk-copy">© <span class="mk-year">2026</span> Michael Koo Protection Alliance (MKPA). 版權所有。</p>
+  </div>
+</footer>
+
+<script>
+
+/* ===== 數據常數：頁面所有限額、按揭成數、配額、日期都由呢度計。=====
+   每期銷售公布時（房委會資助房屋小組委員會通過新一期銷售安排，通常 12 月）核對一次；
+   每項都寫咗出處同適用於邊一期。改完記得改 CLAUDE.md「數據來源」嘅最後核對日期。 */
+const SALE = {                       // 出處：SHC 25/2025、申請表 HD1139C、新聞公報 2026-07-10
+  name: "居屋 2025 系列",             // 居屋 2025、綠置居 2025、白居二 2025
+  applyFrom: "2026 年 4 月 30 日", applyTo: "5 月 20 日",
+  ballot: "2026 年 7 月 10 日",
+  selHOS: "2026 年第四季", selGSH: "2026 年第三／四季", wsmLetter: "2026 年第四季",
+  approved: "2025 年 12 月 17 日",    // 銷售安排通過日期
+  propFrom: "2024 年 5 月 21 日"       // 截止日前 24 個月，住宅物業限制起計日
+};
+const WF = {                         // 白表入息及資產限額（居屋 2025、白居二 2025）。出處：白居二 2025 申請須知 2.6 段；未扣強積金數字：SHC 25/2024
+  1: { inc: 30000, incGross: 31570, ast: 615000 },     // 一人
+  2: { inc: 60000, incGross: 63150, ast: 1230000 },    // 二人或以上
+  mpfCap: 1500                                          // 強制性強積金每人每月最多扣減
+};
+const LTV = {                        // 按揭成數。出處：政府新聞公報 2023-11-17 附件（2024 年 1 月 1 日起）
+  green: 0.95, white: 0.90, wsm: 0.90,
+  whiteBaby: 0.95,                   // 《2026 年施政報告》：下一期起有新生嬰兒的白表家庭，以房委會公布為準
+  years: 30, deposit: 0.05
+};
+const PRICE = { hosDisc: 0.30, gshDisc: 0.40, hosFrom: 1500000, hosTo: 4800000 };  // SHC 25/2025：居屋七折、綠置居六折；售價約 150 萬至 480 萬
+const QUOTA = {                      // SHC 25/2025 第 20–28、38 段（居屋 2025、綠置居 2025、白居二 2025）
+  gw: "50：50", priPct: 0.40, priHos: 3300, singlePct: 0.10, singleHos: 850,
+  wsm: 7000, wsmYouth: 2000, youthAge: 40
+};
+const FEE = { hos: 350, wsm: 300, both: 650 };            // SHC 25/2025 第 45 段
+const RESALE = { fixed: 5, open: 10, oldOpen: 15, wsmLock: 2, letYears: 10 };  // SHC 25/2025 附件 E1、E2、F；出租計劃
+const PRH_INC = [13230, 20680, 25870, 32020, 40150, 46620, 51400, 57470, 63380, 69150]; // 公屋 2026/27 入息上限（1–10 人），跟公屋全程指南 LIMITS，每年 4 月一齊改
+const DEF_RATE = 3.5;                 // 計算機預設息率（%），房委會 2026-04 新聞稿例子用約 3.5%
+
+const $ = s => document.querySelector(s);
+const f = n => "$" + Math.round(n).toLocaleString("en-US");
+const pct = x => Math.round(x * 100) + "%";
+const wan = n => { const w = n / 10000; return "$" + (w >= 100 ? Math.round(w) : (Math.round(w * 10) / 10)) + " 萬"; };
+const sz = n => n >= 5 ? "5 人或以上" : n + " 人";
+const lim = n => WF[n > 1 ? 2 : 1];
+
+/* 靜態字：data-k 由常數填 */
+const K = {
+  saleName: SALE.name, applyRange: SALE.applyFrom + "至 " + SALE.applyTo, ballot: SALE.ballot, selHOS: SALE.selHOS, wsmLetter: SALE.wsmLetter,
+  approved: SALE.approved, propFrom: SALE.propFrom,
+  nextHint: "上期在 " + SALE.approved + " 公布安排，翌年接受申請",
+  mpfCap: f(WF.mpfCap),
+  hosPct: (10 - PRICE.hosDisc * 10) + " 折", gshPct: (10 - PRICE.gshDisc * 10) + " 折", hosDisc: pct(PRICE.hosDisc),
+  wfShort: "一人 " + f(WF[1].inc) + "／二人或以上 " + f(WF[2].inc) + " 入息上限",
+  ltvGreen: pct(LTV.green), ltvWhite: pct(LTV.white), ltvWsm: pct(LTV.wsm),
+  ltvGreenPct: pct(LTV.green), ltvWhitePct: pct(LTV.white), ltvWsmPct: pct(LTV.wsm), ltvBabyPct: pct(LTV.whiteBaby), ltvYears: String(LTV.years),
+  wsmQuota: QUOTA.wsm.toLocaleString("en-US"), wsmYouth: QUOTA.wsmYouth.toLocaleString("en-US"), youthAge: String(QUOTA.youthAge),
+  gwRatio: "綠表與白表 " + QUOTA.gw, priPct: "約 " + pct(QUOTA.priPct), priHos: QUOTA.priHos.toLocaleString("en-US"),
+  singlePct: pct(QUOTA.singlePct), singleHos: String(QUOTA.singleHos),
+  feeHos: f(FEE.hos), feeWsm: f(FEE.wsm), feeBoth: f(FEE.both),
+  rsY1: "首 " + RESALE.fixed + " 年", rsY2: "第 " + (RESALE.fixed + 1) + " 至 " + RESALE.open + " 年", rsY3: RESALE.open + " 年後",
+  oldOpen: String(RESALE.oldOpen), openYears: String(RESALE.open), wsmLock: String(RESALE.wsmLock), letYears: String(RESALE.letYears),
+  premEx: "", metaApply: "限額及配額適用於：" + SALE.name
+};
+document.querySelectorAll("[data-k]").forEach(e => { if (K[e.dataset.k] != null) e.textContent = K[e.dataset.k]; });
+
+/* ===== 你的情況：類別、人數、40 歲以下、連續申請；成頁跟住 ===== */
+const TYPES = {
+  green: { name: "綠表", ltv: LTV.green, apply: ["居屋 2025（綠表）", "綠置居 2025"], flows: ["hos", "sms"] },
+  white: { name: "白表", ltv: LTV.white, apply: ["居屋 2025（白表）", "白居二 2025"], flows: ["hos", "wsm"] },
+  wsm:   { name: "白居二", ltv: LTV.wsm, apply: ["白居二 2025", "居屋 2025（白表）"], flows: ["wsm", "hos"] }
+};
+const S = { t: "white", n: 3, y: false, c: false };
+function draws(){ /* 抽籤號碼：居屋／綠置居各自計 */
+  const out = [];
+  if (S.t === "green") {
+    const k = 1 + (S.c ? 1 : 0);
+    out.push(["居屋、綠置居", k, S.c ? "連續申請未買到 +1（居屋、綠置居分開計）" : "基本號碼"]);
+  } else {
+    const k = 1 + (S.y ? 1 : 0) + (S.c ? 1 : 0);
+    const why = [S.y ? "青年計劃 +1" : "", S.c ? "連續申請未買到 +1" : ""].filter(Boolean).join("、") || "基本號碼";
+    out.push(["居屋（白表）", k, why]);
+    out.push(["白居二", 1, S.y ? "另可分配青年配額" : "白居二沒有額外號碼"]);
+  }
+  return out;
+}
+function youK(){
+  return `按你揀的情況：<b>${TYPES[S.t].name}・${sz(S.n)}${S.n === 1 ? "（一人申請）" : ""}${S.y && S.t !== "green" ? "・40 歲以下" : ""}</b><a href="#quick">改情況 ↑</a>`;
+}
+function render(){
+  const T = TYPES[S.t], L = lim(S.n), green = S.t === "green";
+  $("#q_y_wrap").hidden = green;
+  /* 速查卡 1：入息資產 */
+  $("#q_lim").innerHTML = green
+    ? `<div style="grid-column:1/-1"><span class="q-k">綠表（公屋住戶等）</span><b class="txt">不設入息及資產限額</b></div>`
+    : `<div><span class="q-k">全家每月入息上限</span><b>${f(L.inc)}</b></div><div><span class="q-k">全家資產上限</span><b>${f(L.ast)}</b></div>`;
+  $("#q_lim_note").textContent = green
+    ? "但全家在截止日前 24 個月內不可以擁有香港住宅物業。如果你是公屋戶內的個別成員（不是全戶申請），要用白表。"
+    : (S.n === 1 ? "一人申請的限額是家庭的一半。" : "二人或以上家庭用同一個限額，不論人數。") + "入息已扣強制性強積金供款；兩樣都要符合。";
+  /* 卡 2：抽籤號碼 */
+  const D = draws();
+  $("#q_draw").innerHTML = D.map(d => `<div><span class="q-k">${d[0]}</span><b>${d[1]}<small>個號碼</small></b><span class="q-k">${d[2]}</span></div>`).join("");
+  $("#q_draw").classList.toggle("one", D.length === 1);
+  $("#q_draw_note").textContent = (S.n === 1 ? "一人申請者另有約 " + pct(QUOTA.singlePct) + " 單位的配額，要等家庭申請者揀樓後才獲邀。" : "家中有 60 歲或以上長者，或有初生嬰兒，可參加優先選樓（約 " + pct(QUOTA.priPct) + " 單位）。")
+    + (S.y && S.c && !green ? " 兩項額外號碼可否同時獲得，請向房委會確認。" : "");
+  /* 卡 3：首期 */
+  const ltvs = green ? [["新居屋、綠置居", LTV.green], ["二手居屋", LTV.green]] : S.t === "white" ? [["新居屋", LTV.white], ["白居二買二手", LTV.wsm]] : [["白居二買二手", LTV.wsm], ["新居屋", LTV.white]];
+  $("#q_ltv").innerHTML = ltvs.map(x => `<div><span class="q-k">${x[0]}：最高按揭 ${pct(x[1])}</span><b>${pct(1 - x[1])}<small>首期</small></b></div>`).join("");
+  $("#q_ltv_note").textContent = (green ? "" : "《2026 年施政報告》：下一期起有新生嬰兒的白表家庭最高 " + pct(LTV.whiteBaby) + "，以房委會公布為準。") + "按揭以買價或估值較低者計。";
+
+  /* 01 你的入息資產上限 */
+  const other = S.n === 1 ? WF[2] : WF[1], otherN = S.n === 1 ? "二人或以上家庭" : "一人申請";
+  $("#you_elig").innerHTML = `<div class="mk-you-k">${youK()}</div>` + (green
+    ? `<div class="mk-you-v"><div><span>綠表（公屋住戶等）全家入息及資產</span><b>不設上限</b><small>只要屬綠表人士，並在截止日前 24 個月內沒有香港住宅物業</small></div>
+       <div><span>如改用白表（例如公屋戶內個別成員申請）</span><b>${f(L.inc)}</b><small>${sz(S.n)}每月入息上限；資產上限 ${f(L.ast)}</small></div></div>`
+    : `<div class="mk-you-v"><div><span>全家每月入息上限</span><b>${f(L.inc)}</b><small>已扣強制性強積金供款；未扣約 ${f(L.incGross)}</small></div>
+       <div><span>全家資產上限（加起來的淨值）</span><b>${f(L.ast)}</b><small>香港及香港以外的資產都計</small></div></div>
+       <p class="mk-you-o">另一類（${otherN}）：入息 ${f(other.inc)}、資產 ${f(other.ast)}，不適用於你。</p>`);
+  $("#limTable").innerHTML = [[1, WF[1], "1 人（一人申請）"], [2, WF[2], "2 人或以上"]].map(r => {
+    const me = !green && ((r[0] === 1) === (S.n === 1));
+    return `<tr${me ? ' class="mk-you-row"' : ""}><td>${r[2]}${me ? '<span class="mk-you-tag">你的情況</span>' : ""}</td><td>${f(r[1].inc)}</td><td>${f(r[1].incGross)}</td><td>${f(r[1].ast)}</td></tr>`; }).join("");
+
+  /* 02 你可以走的路 */
+  const cols = green ? ["hosG", "gsh", "sms"] : ["hosW", "wsm"];
+  document.querySelectorAll("table.cmp [data-col]").forEach(th => {});
+  document.querySelectorAll("table.cmp tr").forEach(tr => [...tr.children].forEach((c, i) => {
+    const key = document.querySelectorAll("table.cmp thead th")[i]; const col = key && key.dataset.col;
+    c.classList.toggle("you-col", !!col && cols.includes(col));
+  }));
+  $("#you_paths").innerHTML = `<div class="mk-you-k">${youK()}</div><div class="mk-you-v">`
+    + (green
+      ? `<div><span>下一期可同時申請</span><b>居屋＋綠置居</b><small>一份綠表申請，申請費 ${f(FEE.hos)}</small></div><div><span>不用等下一期</span><b>二手居屋</b><small>居屋第二市場全年可申請購買資格證明書</small></div>`
+      : `<div><span>下一期可同時申請</span><b>居屋＋白居二</b><small>一份白表申請，申請費共 ${f(FEE.both)}</small></div><div><span>最高按揭</span><b>${pct(LTV.white)}</b><small>新居屋、白居二買二手都是</small></div>`)
+    + `</div><p class="mk-you-o">表中綠色的欄是你可以走的路${green ? "；白表的欄不適用於你" : "；綠表、綠置居的欄不適用於你"}。</p>`;
+
+  /* 03 你的抽籤號碼 */
+  $("#you_draw").innerHTML = `<div class="mk-you-k">${youK()}</div><div class="mk-you-v">`
+    + D.map(d => `<div><span>${d[0]}的抽籤號碼</span><b>${d[1]} 個</b><small>${d[2]}</small></div>`).join("")
+    + `<div><span>你屬於的配額</span><b>${S.n === 1 ? "一人申請者" : "家庭申請者"}</b><small>${S.n === 1 ? "約 " + pct(QUOTA.singlePct) + " 新單位（居屋 " + QUOTA.singleHos + " 個）" : "有長者或初生嬰兒可優先，約 " + pct(QUOTA.priPct) + " 新單位"}</small></div></div>`;
+
+  /* 04 流程：你會走的路 */
+  document.querySelectorAll(".flow").forEach(fl => {
+    const mine = T.flows.includes(fl.dataset.flow);
+    fl.classList.toggle("other", !mine);
+    fl.querySelector(".mk-you-tag").hidden = !mine;
+    fl.style.order = mine ? T.flows.indexOf(fl.dataset.flow) : 9;
+  });
+  /* 計算機預設按揭成數 */
+  if (!$("#m_l").dataset.touched) $("#m_l").value = String(T.ltv);
+  ltvHint();
+  if ($("#m_res").classList.contains("show")) calc(false);
+}
+document.querySelectorAll(".q-types button").forEach(b => b.addEventListener("click", () => {
+  document.querySelectorAll(".q-types button").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+  S.t = b.dataset.t; $("#m_l").dataset.touched = ""; render();
+}));
+$("#q_n").addEventListener("change", e => { S.n = +e.target.value; render(); });
+$("#q_y").addEventListener("change", e => { S.y = e.target.checked; render(); });
+$("#q_c").addEventListener("change", e => { S.c = e.target.checked; render(); });
+document.querySelectorAll('.chk input').forEach(c => c.addEventListener('change', () => c.closest('.chk').classList.toggle('on', c.checked)));
+/* 流程排次序：用 flex 次序 */
+(function(){ const p = $("#process"); const fl = [...p.querySelectorAll(".flow")]; const box = document.createElement("div"); box.className = "flows"; box.style.display = "flex"; box.style.flexDirection = "column"; fl[0].before(box); fl.forEach(x => box.appendChild(x)); })();
+
+/* ===== 計算機 ===== */
+const LTV_OPTS = [[LTV.green, "綠表（新居屋、綠置居、二手）"], [LTV.white, "白表、白居二"], [LTV.whiteBaby, "白表有新生嬰兒（下一期起，待房委會公布）"], [0.8, ""], [0.7, ""], [0.6, ""]];
+$("#m_l").innerHTML = LTV_OPTS.map((o, i) => `<option value="${o[0]}" data-i="${i}">${pct(o[0])}${o[1] ? "：" + o[1] : ""}</option>`).join("");
+$("#m_l").addEventListener("change", () => { $("#m_l").dataset.touched = "1"; ltvHint(); });
+$("#m_y").innerHTML = [30, 25, 20, 15, 10].map(y => `<option value="${y}">${y} 年</option>`).join("");
+$("#m_r").value = DEF_RATE;
+$("#m_p_hint").textContent = "居屋 2025 新單位售價約 " + wan(PRICE.hosFrom) + "至 " + wan(PRICE.hosTo);
+function ltvHint(){
+  const v = +$("#m_l").value, sel = $("#m_l").selectedOptions[0];
+  $("#m_l_hint").textContent = sel && sel.dataset.i === "2" ? "施政報告新措施，今期未實施；資格以房委會公布為準" : (v > TYPES[S.t].ltv + 1e-9 ? "高過你所屬類別的最高成數（" + pct(TYPES[S.t].ltv) + "）" : "首期 " + pct(1 - v) + "；以買價或估值較低者計");
+}
+const numv = id => { const v = parseFloat($(id).value); return isNaN(v) ? null : Math.max(0, v); };
+function calc(scroll){
+  const P = numv("#m_p"), ltv = +$("#m_l").value, yrs = +$("#m_y").value, rate = numv("#m_r"), inc = numv("#m_i"), ast = numv("#m_a");
+  const res = $("#m_res");
+  if (!P || rate === null) { res.className = "result show r-warn"; res.innerHTML = "<h4>請輸入樓價及息率</h4><p>兩項都需要填寫才能計算。</p>"; return; }
+  const loan = P * ltv, down = P - loan, r = rate / 1200, n = yrs * 12;
+  const pay = r ? loan * r / (1 - Math.pow(1 + r, -n)) : loan / n;
+  const share = inc ? pay / inc : null;
+  const kp = (t, v, s, c) => `<div class="mk-kpi ${c || ""}"><div class="mk-kpi-t">${t}</div><div class="mk-kpi-v">${v}</div><div class="mk-kpi-s">${s}</div></div>`;
+  let h = `<h4>按 ${f(P)} 樓價、${pct(ltv)} 按揭、${yrs} 年、年利率 ${rate}% 計</h4><div class="mk-kpis">`
+    + kp("首期（不包括其他費用）", f(down), "樓價 × " + pct(1 - ltv))
+    + kp("每月供款", f(pay), "按揭額 " + f(loan))
+    + kp("供款佔入息", share === null ? "—" : Math.round(share * 100) + "%", share === null ? "填上全家每月入息便會計算" : "全家每月入息 " + f(inc))
+    + `</div>`;
+  const notes = [];
+  if (share !== null) notes.push(share <= 0.4 ? "供款不超過入息 40%：房委會為居屋定價時，假設家庭用不多於入息 40% 供樓。" : `供款超過入息 40%（${f(inc)} 的 40% 約 ${f(inc * 0.4)}），每月負擔較重；銀行批核時會看你的還款能力。`);
+  if (ast !== null) notes.push(ast >= down ? `資產淨值 ${f(ast)} 足夠支付首期，餘下約 ${f(ast - down)}；仍要預留印花稅、律師費等。` : `資產淨值 ${f(ast)} 不足以支付首期，尚差約 ${f(down - ast)}。`);
+  let bars = "";
+  if (S.t !== "green" && (inc !== null || ast !== null)) {
+    const L = lim(S.n);
+    bars = `<p class="res-h">對照${TYPES[S.t].name}上限（${sz(S.n)}，${SALE.name}）</p>` + (inc !== null ? mkLimit("全家每月入息", inc, L.inc, f) : "") + (ast !== null ? mkLimit("全家資產淨值", ast, L.ast, f) : "");
+  } else if (S.t === "green" && (inc !== null || ast !== null)) notes.push("綠表不設入息及資產限額，所以不用對照上限。");
+  if (inc !== null && inc <= PRH_INC[Math.min(S.n, 10) - 1]) notes.push(`全家入息 ${f(inc)} 不高於公屋入息上限（${sz(S.n)} ${f(PRH_INC[Math.min(S.n, 10) - 1])}，2026/27 年度），也可以考慮申請公屋：<a href="https://prhhk.netlify.app/" target="_blank" rel="noopener">看公屋全程指南 ↗</a>`);
+  if (ltv > TYPES[S.t].ltv + 1e-9) notes.push(`你選的 ${pct(ltv)} 高過${TYPES[S.t].name}的最高成數 ${pct(TYPES[S.t].ltv)}${Math.abs(ltv - LTV.whiteBaby) < 1e-9 && S.t !== "green" ? "；95% 只適用於下一期起有新生嬰兒的白表家庭，以房委會公布為準" : ""}。`);
+  notes.push("按揭以買價或銀行估值較低者計；最終成數、年期及息率以銀行批核為準。");
+  res.className = "result show r-info";
+  res.innerHTML = h + bars + `<ul class="res-notes">${notes.map(x => `<li>${x}</li>`).join("")}</ul>`;
+  /* 06 補價例子跟樓價 */
+  const mv = P / (1 - PRICE.hosDisc);
+  document.querySelectorAll('[data-k="premEx"]').forEach(e => e.textContent = `（市值 ${wan(mv)}：約 ${wan(mv * PRICE.hosDisc)}）`);
+  if (scroll) res.scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+$("#m_go").addEventListener("click", () => calc(true));
+document.querySelectorAll('[data-k="premEx"]').forEach(e => e.textContent = `（市值 ${wan(5000000)}：約 ${wan(5000000 * PRICE.hosDisc)}）`);
+function mkLimit(label, val, lim, money){
+  var r = lim ? val / lim : 0, cls = val > lim ? 'bad' : r >= 0.9 ? 'warn' : 'ok';
+  var gap = val > lim ? '超出 ' + money(val - lim) : (cls === 'warn' ? '接近上限，' : '') + '仍有 ' + money(lim - val);
+  return '<div class="mk-limit ' + cls + '"><div class="mk-limit-h"><span class="mk-limit-k">' + label + '</span><span class="mk-limit-v"><b>' + money(val) + '</b>／上限 ' + money(lim) + '</span></div>'
+    + '<div class="mk-limit-bar" aria-hidden="true"><i style="width:' + Math.min(100, r * 100).toFixed(1) + '%"></i></div><div class="mk-limit-gap">' + gap + '</div></div>';
+}
+
+/* 手機表格：每格加欄名 */
+document.querySelectorAll("table.cmp, table.quota").forEach(t => {
+  const hs = [...t.querySelectorAll("thead th")].map(th => th.textContent.replace(/\s+/g, " ").trim());
+  t.querySelectorAll("tbody tr").forEach(tr => [...tr.children].forEach((td, i) => td.dataset.label = hs[i] || ""));
+});
+
+/* ===== 分享呢個方案：網址 # 帶設定（只有數字，冇客人姓名）===== */
+function planUrl(){
+  const q = new URLSearchParams({ t: S.t, n: S.n });
+  if (S.y) q.set("y", "1"); if (S.c) q.set("c", "1");
+  if ($("#m_res").classList.contains("show")) [["p", "#m_p"], ["l", "#m_l"], ["yr", "#m_y"], ["r", "#m_r"], ["i", "#m_i"], ["a", "#m_a"]].forEach(([k, id]) => { if ($(id).value !== "") q.set(k, $(id).value); });
+  return location.href.split("#")[0] + "#plan&" + q.toString();
+}
+function shareThis(){ mkShare(planUrl()); }
+function loadPlan(){
+  if (!location.hash.startsWith("#plan&")) return;
+  const q = new URLSearchParams(location.hash.slice(6));
+  if (TYPES[q.get("t")]) S.t = q.get("t");
+  if (q.get("n")) S.n = Math.min(5, Math.max(1, +q.get("n") || 3));
+  S.y = q.get("y") === "1"; S.c = q.get("c") === "1";
+  document.querySelectorAll(".q-types button").forEach(x => x.setAttribute("aria-pressed", String(x.dataset.t === S.t)));
+  $("#q_n").value = String(S.n); [["#q_y", S.y], ["#q_c", S.c]].forEach(([id, v]) => { $(id).checked = v; $(id).closest(".chk").classList.toggle("on", v); });
+  render();
+  if (q.get("p")) {
+    [["p", "#m_p"], ["yr", "#m_y"], ["r", "#m_r"], ["i", "#m_i"], ["a", "#m_a"]].forEach(([k, id]) => { if (q.has(k)) $(id).value = q.get(k); });
+    if (q.has("l")) { $("#m_l").value = q.get("l"); $("#m_l").dataset.touched = "1"; ltvHint(); }
+    calc(false); setTimeout(() => $("#money").scrollIntoView(), 60);
+  }
+}
+function mkShare(url){
+  url = url || location.href;
+  if (navigator.share && matchMedia('(pointer:coarse)').matches) { navigator.share({ title: document.title, url: url }).catch(function(){}); return; }
+  (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(
+    function(){ mkToast('已複製連結，客人撳開會見到同一個方案'); },
+    function(){ window.prompt('複製呢條連結：', url); });
+}
+function mkToast(msg){ var t = document.createElement('div'); t.className = 'mk-toast'; t.setAttribute('role','status'); t.textContent = msg; (document.querySelector('dialog[open]') || document.body).appendChild(t); setTimeout(function(){ t.remove(); }, 2400); }
+
+/* ===== 按客人情況列印 ===== */
+function hosPrintFill(){
+  const done = $("#m_res").classList.contains("show") && !$("#m_res").classList.contains("r-warn");
+  const parts = ["申請類別：<b>" + TYPES[S.t].name + "</b>", "家庭人數：<b>" + sz(S.n) + "</b>"];
+  if (S.t !== "green" && S.y) parts.push("申請者 40 歲以下");
+  if (S.c) parts.push("上兩期申請未買到");
+  if (done) parts.push("已計算：首期月供");
+  $("#printCase").innerHTML = "列印情況　" + parts.join("　・　") + "　・　資料：" + SALE.name;
+  if (done) {
+    const rows = [["樓價", f(numv("#m_p"))], ["按揭成數", pct(+$("#m_l").value)], ["還款年期", $("#m_y").value + " 年"], ["年利率", $("#m_r").value + "%"]];
+    if (numv("#m_i") !== null) rows.push(["全家每月入息", f(numv("#m_i"))]);
+    if (numv("#m_a") !== null) rows.push(["全家資產淨值", f(numv("#m_a"))]);
+    $("#printRes").innerHTML = '<h3>計算結果</h3><div class="pr-res"><dl class="pr-in">' + rows.map(x => "<div><dt>" + x[0] + "</dt><dd>" + x[1] + "</dd></div>").join("") + '</dl><div class="result">' + $("#m_res").innerHTML + "</div></div>";
+  } else $("#printRes").innerHTML = "";
+  const url = location.origin + location.pathname;
+  $("#printNext").innerHTML = "<h3>下一步</h3><p>今期（" + SALE.name + "）已截止，下一期日期未公布。可先準備入息及資產證明，並確認全家在截止日前 24 個月內沒有香港住宅物業。申請流程、攪珠配額、轉售限制，請看《居屋全程指南》：" + url + "</p><p>以上只作初步參考，以房委會公布及審核為準。查詢：房委會銷售及白居二熱線 2712 8000。</p>";
+}
+addEventListener("beforeprint", hosPrintFill);
+function hosPrint(){
+  hosPrintFill();
+  mkPrintAsk({ only: "只印這位客人的情況", onlyNote: "申請類別、限額、抽籤號碼、要計／不用計" + ($("#printRes").innerHTML ? "、首期月供結果" : "") + "及下一步，約 2 頁",
+    full: "印全份指南", fullNote: "所有章節，頁數較多；頂部同樣列出這位客人的情況" });
+}
+/* 標準 mkPrintAsk（mkpa-tools/_standard/snippets.html 第 9 段） */
+function mkPrintAsk(o){
+  o = o || {};
+  if (window.mkPrintBlocked && window.mkPrintBlocked()) { window.mkPrintHelp && window.mkPrintHelp(); return; }
+  if (o.ready && !o.ready()) { window.print(); return; }
+  var d = document.getElementById('mkPask');
+  if (!d) { d = document.createElement('dialog'); d.id = 'mkPask'; d.className = 'mk-pask'; d.setAttribute('aria-labelledby', 'mkPaskT'); document.body.appendChild(d); }
+  d.innerHTML = '<h2 id="mkPaskT">想印哪一份？</h2>'
+    + '<button type="button" class="mk-pask-btn on" data-m="only">' + (o.only || '只印這位客人的情況') + '<small>' + (o.onlyNote || '') + '</small></button>'
+    + '<button type="button" class="mk-pask-btn" data-m="full">' + (o.full || '印全份') + '<small>' + (o.fullNote || '') + '</small></button>'
+    + '<button type="button" class="mk-pask-x" data-m="x">取消</button>';
+  d.onclick = function(e){
+    var b = e.target.closest && e.target.closest('button'); if (!b) return;
+    d.close(); if (b.dataset.m === 'x') return;
+    if (b.dataset.m === 'only') document.body.classList.add(o.onlyClass || 'mk-print-only');
+    setTimeout(function(){ window.print(); }, 60);
+  };
+  d.showModal(); d.querySelector('.mk-pask-btn').focus();
+}
+addEventListener('afterprint', function(){ document.body.classList.remove('mk-print-only'); });
+
+/* 導覽：捲到邊章就亮邊粒 */
+const links = [...document.querySelectorAll("#nav a")];
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  links.forEach(l => { const on = l.getAttribute("href") === "#" + e.target.id; l.classList.toggle("on", on); if (on) l.setAttribute("aria-current", "location"); else l.removeAttribute("aria-current"); });
+  const nav = document.getElementById("nav"), on = nav && nav.querySelector("a.on");
+  if (on && nav.scrollWidth > nav.clientWidth) nav.scrollTo({ left: Math.max(0, on.offsetLeft - nav.offsetLeft - (nav.clientWidth - on.offsetWidth) / 2), behavior: "smooth" });
+}), { rootMargin: "-40% 0px -55% 0px" });
+links.forEach(a => { const s = document.querySelector(a.getAttribute("href")); s && io.observe(s); });
+/* 列印時打開所有 details（包括 .mk-full），印完還原 */
+let openedForPrint = [];
+addEventListener("beforeprint", () => { openedForPrint = [...document.querySelectorAll("details:not([open])")]; openedForPrint.forEach(d => d.open = true); });
+addEventListener("afterprint", () => { openedForPrint.forEach(d => d.open = false); openedForPrint = []; });
+
+render();
+loadPlan();
+addEventListener("hashchange", loadPlan);
+
+</script>
+<script>
+(function(){var d=new Date();
+document.querySelectorAll('.mk-year').forEach(function(e){e.textContent=d.getFullYear();});
+document.querySelectorAll('.mk-print-date').forEach(function(e){e.textContent=d.getFullYear()+' 年 '+(d.getMonth()+1)+' 月 '+d.getDate()+' 日';});})();
+</script>
+<script>
+/* 手機：導覽選中嗰項自動捲入畫面 */
+(function(){var nav=document.getElementById("nav"),last=null;if(!nav)return;
+new MutationObserver(function(){var a=nav.querySelector("a.on");if(!a||a===last)return;last=a;
+var l=a.offsetLeft-nav.offsetLeft,r=l+a.offsetWidth;if(l<nav.scrollLeft||r>nav.scrollLeft+nav.clientWidth)nav.scrollTo({left:l-16,behavior:"smooth"});})
+.observe(nav,{subtree:true,attributes:true,attributeFilter:["class"]});})();
+</script>
+<!-- MKPA 列印保護（由 _standard/snippets.html 複製）：iPhone 主畫面 app 模式、WhatsApp／IG／Facebook／微信等 app 內置瀏覽器唔支援列印，撳「列印」時改為提示用 Safari／Chrome 開 -->
+<script>
+(function(){
+  var ua=navigator.userAgent||"";
+  function blocked(){
+    var inApp=/FBAN|FBAV|FB_IAB|Instagram|Line\/|WhatsApp|MicroMessenger|WeChat|Messenger|Threads|Snapchat|TikTok|BytedanceWebview/i.test(ua);
+    var standalone=window.navigator.standalone===true||(window.matchMedia&&matchMedia("(display-mode: standalone)").matches&&/iPhone|iPad|iPod/i.test(ua));
+    return inApp||standalone;
+  }
+  function help(){
+    var old=document.querySelector(".mk-printhelp"); if(old) old.remove();
+    var d=document.createElement("div"); d.className="mk-printhelp"; d.setAttribute("role","dialog"); d.setAttribute("aria-label","列印提示");
+    d.innerHTML='<p><b>此畫面不支援列印</b>從主畫面圖示或 WhatsApp、IG 等應用程式開啟時，手機無法列印。請按「複製連結」，貼到 Safari 或 Chrome 開啟，再按「列印 / 存 PDF」。</p><div><button type="button" class="mk-printhelp-copy">複製連結</button><button type="button" class="mk-printhelp-close">知道了</button></div>';
+    document.body.appendChild(d);
+    d.querySelector(".mk-printhelp-close").onclick=function(){d.remove();};
+    d.querySelector(".mk-printhelp-copy").onclick=function(){
+      var b=this,u=location.href,ok=function(){b.textContent="已複製";};
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(ok,function(){prompt("請複製這條連結：",u);});}else{prompt("請複製這條連結：",u);}
+    };
+  }
+  window.mkPrintBlocked=blocked; window.mkPrintHelp=help;
+  document.addEventListener("click",function(e){
+    var t=e.target&&e.target.closest&&e.target.closest(".mk-print-btn");
+    if(!t||!blocked()) return;
+    e.preventDefault(); e.stopImmediatePropagation(); help();
+  },true);
+})();
+</script>
+<!-- /MKPA 列印保護 -->
+<!-- MKPA 排版 -->
+<script>/* MKPA 標準：數字同單位之間嘅空格（「60 歲」「2026 年 2 月 1 日」「HKD 100,000」）改做不換行空格，唔會一半喺行尾一半跌落下一行；60 字以內嘅短段落加 .mk-balance（平均分行，唔會得一隻字跌落去）；數字緊貼單位（「75歲」）會補返一個不換行空格（標準要留空格）；JS 後加嘅字自動處理 */
+(function(){var N='\u00a0',U='年月日歲倍萬億個間項次天宗人份頁號元期級組區成類種位條張隻分秒小周星',
+A=new RegExp('(\\d%?) (?=['+U+'%])','g'),D=new RegExp('(\\d)(?=['+U+'])','g'),B=/([年月]) ?(?=\d)/g,C=/(HKD|USD|RMB|CNY|HK\$|US\$|第|約|共|每|逾|滿) (?=[\d$])/g,T=/\d ?[\u4e00-\u9fff%]|[年月] ?\d|(HKD|USD|RMB|CNY|HK\$|US\$|第|約|共|每|逾|滿) [\d$]/,q=0,
+SKIP={SCRIPT:1,STYLE:1,TEXTAREA:1,INPUT:1,CODE:1,PRE:1,NOSCRIPT:1};
+function fix(){q=0;document.querySelectorAll('p:not(.mk-balance)').forEach(function(p){if(p.textContent.trim().length<=60)p.classList.add('mk-balance');});var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,null),n;
+while(n=w.nextNode()){var v=n.nodeValue;if(!T.test(v)||!n.parentNode||SKIP[n.parentNode.nodeName]||n.parentNode.isContentEditable)continue;
+var x=v.replace(A,'$1'+N).replace(D,'$1'+N).replace(B,'$1'+N).replace(C,'$1'+N);if(x!==v)n.nodeValue=x;}}
+fix();new MutationObserver(function(){if(!q)q=requestAnimationFrame(fix);}).observe(document.body,{childList:true,subtree:true,characterData:true});})();</script>
+<!-- /MKPA 排版 -->
+<script>/* MKPA 標準：可捲動框（闊表格等）加 tabindex／role／aria-label，等鍵盤都捲到；新加入嘅表格自動處理 */
+(function(){var SEL='.table-wrap,.table-scroll,.tbl-wrap,.cmpwrap,.mk-scroll',t=0;
+function lab(w){var e=w,h=null;while(e&&e!==document.body&&!h){var p=e.previousElementSibling;while(p&&!h){if(/^H[1-4]$/.test(p.tagName))h=p;else if(p.querySelectorAll){var q=p.querySelectorAll('h1,h2,h3,h4');if(q.length)h=q[q.length-1];}p=p.previousElementSibling;}e=e.parentElement;}
+return (h?h.textContent.replace(/\s+/g,' ').trim().slice(0,40)+'：':'')+'表格，可左右捲動';}
+function fix(){t=0;document.querySelectorAll(SEL).forEach(function(w){if(w.hasAttribute('tabindex'))return;w.tabIndex=0;w.setAttribute('role','region');if(!w.hasAttribute('aria-label'))w.setAttribute('aria-label',lab(w));});}
+fix();new MutationObserver(function(){if(!t)t=requestAnimationFrame(fix);}).observe(document.body,{childList:true,subtree:true});})();</script>
+</body>
+</html>
