@@ -1099,7 +1099,8 @@ details.more[open] .m-o{display:inline}
 .hero{padding-bottom:36px}
 .hero-go{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;margin:22px 0 0}
 .hero-go .q-btn{display:inline-flex;align-items:center;text-decoration:none!important;margin:0}
-.hero-link{font-weight:700;color:var(--mk-brand-ink)}
+.hero-link{font-weight:700;color:var(--mk-brand-ink);display:inline-flex;align-items:center;min-height:44px}
+.q-card .q-more{display:inline-flex;align-items:center;min-height:44px;align-self:flex-start}
 .sale-now{margin:24px 0 0;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 20px;max-width:980px}
 .sale-h{margin:0 0 12px;display:flex;flex-wrap:wrap;gap:2px 12px;align-items:baseline}
 .sale-h b{font-size:18px;color:var(--mk-deep)}
@@ -1121,6 +1122,7 @@ details.more[open] .m-o{display:inline}
 @media (max-width:1023px){.q-grid.q3{grid-template-columns:1fr 1fr}.q-grid.q3 .q-card:last-child{grid-column:1/-1}}
 @media (max-width:680px){.q-grid.q3{grid-template-columns:1fr}.q-grid.q3 .q-card:last-child{grid-column:auto}.q-types{grid-template-columns:1fr 1fr 1fr!important}.q-types button:last-child{grid-column:auto!important}.q-types button{padding:8px 10px}}
 @media (max-width:400px){.q-types{grid-template-columns:1fr!important}}
+.q-grid.q3 .q-big b{font-size:clamp(21px,2.1vw,28px)}
 .q-card a.q-btn{display:inline-flex;align-items:center;text-decoration:none!important}
 .q-big b.txt{font-family:var(--mk-sans);font-size:20px;line-height:1.35}
 .mk-ct-src{font-size:14px;color:var(--mk-muted);margin:10px 0 0}
@@ -1175,6 +1177,8 @@ table.lim td,table.lim th{text-align:left}
 @media (max-width:900px){.form.calc{grid-template-columns:1fr 1fr}}
 @media (max-width:560px){.form.calc{grid-template-columns:1fr}}
 #m_res .mk-kpis{margin-top:4px}
+#m_res .mk-kpi{--c:var(--mk-brand)}
+@media (max-width:480px){#m_res .mk-kpi-v{font-size:21px}}
 #m_res .mk-limit{margin-top:10px}
 .res-h{font-size:15px;font-weight:700;color:var(--mk-deep);margin:14px 0 4px}
 .res-notes{margin:10px 0 0;padding-left:18px;font-size:15px;color:var(--ink2)}
