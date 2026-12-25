@@ -865,6 +865,38 @@ tr.mk-you-row>td:first-child{box-shadow:inset 4px 0 0 var(--mk-brand)}
 /* 倍數旁邊嘅金額 */
 .mk-x{display:inline-block;margin-left:4px;font-weight:700;color:var(--mk-brand-ink);white-space:nowrap}
 @media print{.mk-full::details-content{content-visibility:visible;display:block}.mk-full>summary,.mk-you-k a,.mk-you-pick{display:none!important}.mk-you{border-width:1px;padding:6px 10px}.mk-you-v b{font-size:14pt}}
+/* ---- 資訊頁一眼睇到重點（2026-12-25，長篇指南）：答案卡 .mk-ans、並排卡 .mk-paths > .mk-path、相同標籤 .mk-same ---- */
+.mk-ans{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;align-items:start;background:#fff;border:2px solid var(--mk-brand);border-radius:18px;padding:20px 24px;margin:0 0 22px}
+.mk-ans>.k{grid-column:1/-1;font-size:15px;color:var(--mk-muted)}
+.mk-ans>.k b{color:var(--mk-brand-ink)}
+.mk-ans>.k a{margin-left:10px}
+.mk-ans>.big{font-family:var(--mk-num,"Barlow","Noto Sans HK",sans-serif);font-size:clamp(40px,6vw,60px);font-weight:700;line-height:1;color:var(--mk-deep);font-variant-numeric:tabular-nums}
+.mk-ans>.big small{display:block;font-family:var(--mk-sans,"Noto Sans HK",sans-serif);font-size:15px;font-weight:700;color:var(--mk-muted);margin-top:6px}
+.mk-ans>.say{font-size:clamp(19px,2.2vw,23px);font-weight:700;color:var(--mk-ink);line-height:1.45;margin:2px 0 0}
+.mk-ans>.say em{font-style:normal;color:var(--mk-brand-ink)}
+.mk-ans>.say small{display:block;font-size:15px;font-weight:500;color:var(--mk-muted);margin-top:6px}
+.mk-ans.nobig{grid-template-columns:1fr}
+.mk-same{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;padding:0;list-style:none}
+.mk-same li{font-size:15px;background:var(--mk-bg);border:1px solid var(--mk-line);border-radius:999px;padding:4px 12px}
+.mk-paths{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-bottom:10px}
+.mk-path{--p:var(--mk-brand);--p-ink:var(--mk-brand-ink);background:#fff;border:1px solid var(--mk-line);border-top:6px solid var(--p);border-radius:16px;padding:18px 20px;display:flex;flex-direction:column;gap:10px}
+.mk-path.mk-cat-1,.mk-path.mk-cat-2,.mk-path.mk-cat-3,.mk-path.mk-cat-4,.mk-path.mk-cat-5,.mk-path.mk-cat-6,.mk-path.mk-cat-7,.mk-path.mk-cat-8{--p:var(--c);--p-ink:var(--c-ink)}
+.mk-path>.tag{align-self:flex-start;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--mk-brand-ink);color:#fff}
+.mk-path h3{font-size:21px;color:var(--mk-deep);margin:0}
+.mk-path h3 small{display:block;font-size:14px;font-weight:500;color:var(--mk-muted)}
+.mk-path .p-hero{font-family:var(--mk-num,"Barlow","Noto Sans HK",sans-serif);font-size:30px;font-weight:700;color:var(--p-ink);line-height:1.15}
+.mk-path .p-hero small{display:block;font-family:var(--mk-sans,"Noto Sans HK",sans-serif);font-size:14px;color:var(--mk-muted);font-weight:500;margin-top:2px}
+.mk-path dl{margin:0;display:grid;gap:8px}
+.mk-path dl>div{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--mk-line);padding-top:8px;font-size:16px}
+.mk-path dt{color:var(--mk-muted)}
+.mk-path dd{margin:0;font-weight:700;text-align:right}
+.mk-path dl>div.diff{background:var(--mk-warn-soft);border-top-color:transparent;border-radius:8px;padding:6px 10px;margin:0 -10px}
+.mk-path dl>div.diff dt::after{content:"不同";margin-left:6px;font-size:12px;font-weight:700;color:var(--mk-warn);border:1px solid currentColor;border-radius:999px;padding:0 6px}
+.mk-paths-note{font-size:15px;color:var(--mk-muted);margin:0 0 18px}
+.mk-paths-note b{background:var(--mk-warn-soft);color:var(--mk-warn);padding:0 6px;border-radius:6px}
+@media (max-width:680px){.mk-ans{grid-template-columns:1fr}}
+@media print{.mk-ans,.mk-path{break-inside:avoid}.mk-ans{border-width:1.5pt}}
+
 /* ---- 排版（2026 年 12 月）：唔好有孤字、數字同單位唔拆開（數字同單位嘅不換行空格由 snippets.html 第 10 段「排版」script 處理）---- */
 /* 標題、細標籤：摺行時兩行差唔多長，唔會得一隻字跌落去 */
 h1,h2,h3,h4,h5,figcaption,.mk-kpi-t,.mk-kpi-s,.mk-lead,.lead,.mk-balance{text-wrap:balance}
@@ -1393,7 +1425,10 @@ i.nb{font-style:normal;white-space:nowrap}
 <section id="compare" class="ph c2">
   <div class="sec-head mk-chap"><div class="sec-no">02 分別</div><div><h2>綠表、白表、白居二、綠置居有甚麼分別</h2><p class="mk-chap-q">哪一條路適合我？</p><p>同樣是「居屋」，買新樓還是二手、要不要審查入息、按揭借幾成，都不一樣。</p></div></div>
 
-  <div class="mk-you" id="you_paths" aria-live="polite"></div>
+  <div class="mk-ans" id="ans_paths" aria-live="polite"></div>
+  <div class="mk-paths" id="paths"></div>
+  <p class="mk-paths-note" id="paths_note"></p>
+  <details class="mk-full"><summary>看五條路的完整比較表</summary>
 
   <div class="tbl-wrap" tabindex="0" role="region" aria-label="五種途徑比較表，可左右捲動">
     <table class="txt cmp">
@@ -1409,6 +1444,7 @@ i.nb{font-style:normal;white-space:nowrap}
       </tbody>
     </table>
   </div>
+  </details>
   <p class="tnote">出處：房委會文件 SHC 25/2025（居屋 2025、綠置居 2025、白居二 2025 的定價、配額及申請費）；房委會 2023 年 11 月公布的資助出售單位按揭安排（按揭成數）。綠置居單位日後在第二市場只可以賣給綠表買家。</p>
 </section>
 
@@ -1710,6 +1746,32 @@ function draws(){ /* 抽籤號碼：居屋／綠置居各自計 */
 function youK(){
   return `按你揀的情況：<b>${TYPES[S.t].name}・${sz(S.n)}${S.n === 1 ? "（一人申請）" : ""}${S.y && S.t !== "green" ? "・40 歲以下" : ""}</b><a href="#quick">改情況 ↑</a>`;
 }
+/* 02 並排卡（標準「資訊頁一眼睇到重點」）：數字全部由 LTV、PRICE、QUOTA、FEE 計；「不同」「相同」自動計 */
+const zhe = d => "市值 " + Math.round((1 - d) * 10) + " 折";
+const PATHS = {
+  hosG: { name:"新居屋", who:"綠表", hero:zhe(PRICE.hosDisc), heroS:"一手新樓", cat:1, rows:{ buy:"一手新樓", test:"不設", ltv:pct(LTV.green), queue:"攪珠", when:"跟每期銷售" } },
+  gsh:  { name:"綠置居", who:"只限綠表", hero:zhe(PRICE.gshDisc), heroS:"一手新樓，最便宜", cat:4, rows:{ buy:"一手新樓", test:"不設", ltv:pct(LTV.green), queue:"攪珠", when:"跟每期銷售" } },
+  sms:  { name:"二手居屋", who:"綠表（居屋第二市場）", hero:"全年可買", heroS:"二手居屋，同業主議價", cat:6, rows:{ buy:"二手（未補價）", test:"不設", ltv:pct(LTV.green), queue:"不用攪珠", when:"全年" } },
+  hosW: { name:"新居屋", who:"白表", hero:zhe(PRICE.hosDisc), heroS:"一手新樓", cat:1, rows:{ buy:"一手新樓", test:"要", ltv:pct(LTV.white), queue:"攪珠", when:"跟每期銷售" } },
+  wsm:  { name:"白居二", who:"白表買二手", hero:"同業主議價", heroS:"二手居屋；今期配額 " + QUOTA.wsm.toLocaleString("en-US") + " 個", cat:2, rows:{ buy:"二手（未補價）", test:"要", ltv:pct(LTV.wsm), queue:"攪珠分配額", when:"跟每期銷售" } }
+};
+const PLBL = { buy:"買甚麼", test:"入息資產審查", ltv:"最高按揭", queue:"怎樣排隊", when:"幾時申請" };
+function drawPaths(green, mine){
+  const other = Object.keys(PATHS).filter(k => !mine.includes(k)), keys = Object.keys(PLBL);
+  const diff = keys.filter(k => new Set(mine.map(m => PATHS[m].rows[k])).size > 1), same = keys.filter(k => !diff.includes(k));
+  const all = mine.length > 2 ? "全部" : "兩條";
+  const say = green
+    ? `你有<em>三條路</em>：新居屋、綠置居跟每期銷售攪珠；<em>二手居屋全年都可以買</em>，不用等。<small>一份綠表申請可以同時參加居屋同綠置居，申請費 ${f(FEE.hos)}。</small>`
+    : `你有<em>兩條路</em>：買<em>新居屋</em>（${zhe(PRICE.hosDisc)}）或用<em>白居二</em>買二手。<small>可以一份白表一齊申請，申請費共 ${f(FEE.both)}。</small>`;
+  $("#ans_paths").innerHTML = `<div class="k">${youK()}</div><div class="big">${mine.length}<small>條路適合你</small></div><p class="say">${say}</p>`
+    + `<ul class="mk-same">${same.map(k => `<li>${PLBL[k]}：<b>${PATHS[mine[0]].rows[k]}</b>（${all}一樣）</li>`).join("")}</ul>`;
+  $("#paths").innerHTML = mine.map(id => { const o = PATHS[id];
+    return `<article class="mk-path mk-cat-${o.cat}"><span class="tag">適合你</span><h3>${o.name}<small>${o.who}</small></h3>`
+      + `<div class="p-hero">${o.hero}<small>${o.heroS}</small></div>`
+      + `<dl>${diff.map(k => `<div class="diff"><dt>${PLBL[k]}</dt><dd>${o.rows[k]}</dd></div>`).join("")}</dl></article>`; }).join("");
+  $("#paths_note").innerHTML = (diff.length ? `卡上只列出幾條路<b>不同</b>的地方；一樣的放在上面。` : "")
+    + `<br>不適用於你：${other.map(k => `${PATHS[k].name}（${PATHS[k].who}）`).join("、")}。想看全部，打開下面的完整比較表。`;
+}
 function render(){
   const T = TYPES[S.t], L = lim(S.n), green = S.t === "green";
   $("#q_y_wrap").hidden = green;
@@ -1750,11 +1812,7 @@ function render(){
     const key = document.querySelectorAll("table.cmp thead th")[i]; const col = key && key.dataset.col;
     c.classList.toggle("you-col", !!col && cols.includes(col));
   }));
-  $("#you_paths").innerHTML = `<div class="mk-you-k">${youK()}</div><div class="mk-you-v">`
-    + (green
-      ? `<div><span>下一期可同時申請</span><b>居屋＋綠置居</b><small>一份綠表申請，申請費 ${f(FEE.hos)}</small></div><div><span>不用等下一期</span><b>二手居屋</b><small>居屋第二市場全年可申請購買資格證明書</small></div>`
-      : `<div><span>下一期可同時申請</span><b>居屋＋白居二</b><small>一份白表申請，申請費共 ${f(FEE.both)}</small></div><div><span>最高按揭</span><b>${pct(LTV.white)}</b><small>新居屋、白居二買二手都是</small></div>`)
-    + `</div><p class="mk-you-o">表中綠色的欄是你可以走的路${green ? "；白表的欄不適用於你" : "；綠表、綠置居的欄不適用於你"}。</p>`;
+  drawPaths(green, cols);
 
   /* 03 你的抽籤號碼 */
   $("#you_draw").innerHTML = `<div class="mk-you-k">${youK()}</div><div class="mk-you-v">`
